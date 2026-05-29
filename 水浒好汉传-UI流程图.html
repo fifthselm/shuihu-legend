@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水浒好汉传 — UI/UX 界面流程图 V1.5.6</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #0a0e1a;
+    color: #e8e8e8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── 顶部标题 ─── */
+  .top-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-bottom: 2px solid #e2b96f;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .top-header h1 {
+    font-size: 22px;
+    color: #e2b96f;
+    letter-spacing: 2px;
+  }
+  .top-header .version {
+    background: #e2b96f;
+    color: #1a1a2e;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  /* ─── 图例 ─── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 12px 24px;
+    background: #12172a;
+    border-bottom: 1px solid #2a3050;
+    font-size: 12px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-box {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ─── 主体 ─── */
+  .flow-container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ─── 层级标签 ─── */
+  .layer-title {
+    text-align: center;
+    margin: 16px 0 12px;
+    font-size: 13px;
+    color: #7f8c9a;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .layer-title::before, .layer-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #2a3050, transparent);
+  }
+
+  /* ─── 节点卡片 ─── */
+  .screen-node {
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    user-select: none;
+  }
+  .screen-node:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .screen-node.active {
+    ring: 2px solid #e2b96f;
+    filter: brightness(1.3);
+  }
+  .node-icon { font-size: 20px; }
+  .node-title {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 4px 0 2px;
+    color: #ffffff;
+  }
+  .node-sub {
+    font-size: 11px;
+    opacity: 0.75;
+    line-height: 1.4;
+  }
+  .node-badge {
+    position: absolute;
+    top: -6px; right: -6px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+  }
+
+  /* ─── 颜色分类 ─── */
+  .c-entry    { background: linear-gradient(135deg, #1a1a2e, #0f3460); border: 1px solid #e2b96f; }
+  .c-main     { background: linear-gradient(135deg, #0d2137, #1a4a6e); border: 1px solid #2980b9; }
+  .c-battle   { background: linear-gradient(135deg, #2d0d0d, #6e1a1a); border: 1px solid #e74c3c; }
+  .c-hero     { background: linear-gradient(135deg, #1a0d2e, #4a1a6e); border: 1px solid #8e44ad; }
+  .c-equip    { background: linear-gradient(135deg, #0d1f0d, #1a4e1a); border: 1px solid #27ae60; }
+  .c-pet      { background: linear-gradient(135deg, #17210d, #355c1f); border: 1px solid #8bc34a; }
+  .c-social   { background: linear-gradient(135deg, #1e1a0d, #4e441a); border: 1px solid #e2b96f; }
+  .c-shop     { background: linear-gradient(135deg, #0d1a1e, #1a3e4e); border: 1px solid #1abc9c; }
+  .c-setting  { background: linear-gradient(135deg, #1a1a1a, #2e2e2e); border: 1px solid #95a5a6; }
+
+  /* ─── SVG连接线容器 ─── */
+  .svg-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── 弹窗详情 ─── */
+  .detail-panel {
+    position: fixed;
+    right: 24px; bottom: 24px;
+    width: 320px;
+    background: #12172a;
+    border: 1px solid #e2b96f;
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 200;
+    transform: translateX(360px);
+    transition: transform 0.3s ease;
+    box-shadow: -4px 4px 32px rgba(0,0,0,0.6);
+  }
+  .detail-panel.open { transform: translateX(0); }
+  .detail-title {
+    font-size: 16px;
+    color: #e2b96f;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .detail-close {
+    cursor: pointer;
+    font-size: 18px;
+    color: #95a5a6;
+    line-height: 1;
+  }
+  .detail-close:hover { color: #e2b96f; }
+  .detail-section { margin-top: 10px; }
+  .detail-section h4 {
+    font-size: 11px;
+    color: #7f8c9a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .detail-item::before { content: "▸"; color: #e2b96f; flex-shrink: 0; }
+
+  /* ─── 流程图网格 ─── */
+  .flow-grid {
+    display: grid;
+    gap: 12px;
+    position: relative;
+  }
+  .flow-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .flow-row .screen-node {
+    flex: 0 0 auto;
+    width: 140px;
+  }
+  .flow-row .screen-node.wide {
+    width: 180px;
+  }
+
+  /* ─── 箭头 ─── */
+  .arrow-group {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 2px 0;
+    font-size: 18px;
+    color: #e2b96f;
+    opacity: 0.6;
+  }
+
+  /* ─── 详情区块 ─── */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .detail-card {
+    background: #12172a;
+    border: 1px solid #2a3050;
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .detail-card h3 {
+    font-size: 13px;
+    color: #e2b96f;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #2a3050;
+  }
+  .detail-card ul {
+    list-style: none;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .detail-card ul li::before {
+    content: "• ";
+    color: #e2b96f;
+  }
+
+  /* ─── 底部注释 ─── */
+  .footer-note {
+    margin: 24px;
+    padding: 14px 18px;
+    background: #12172a;
+    border-left: 3px solid #e2b96f;
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: #95a5a6;
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <h1>🎮 水浒好汉传 · UI/UX 界面流程图</h1>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span style="font-size:12px;color:#95a5a6">点击任意模块查看详细说明</span>
+    <span class="version">V1.5.6</span>
+  </div>
+</div>
+
+<!-- 图例 -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-box" style="background:#0f3460;border:1px solid #e2b96f"></div>入口/登录层</div>
+  <div class="legend-item"><div class="legend-box" style="background:#1a4a6e;border:1px solid #2980b9"></div>主界面层</div>
+  <div class="legend-item"><div class="legend-box" style="background:#6e1a1a;border:1px solid #e74c3c"></div>战斗系统</div>
+  <div class="legend-item"><div class="legend-box" style="background:#4a1a6e;border:1px solid #8e44ad"></div>好汉系统</div>
+  <div class="legend-item"><div class="legend-box" style="background:#1a4e1a;border:1px solid #27ae60"></div>装备系统</div>
+  <div class="legend-item"><div class="legend-box" style="background:#355c1f;border:1px solid #8bc34a"></div>宠物/羁绊链</div>
+  <div class="legend-item"><div class="legend-box" style="background:#4e441a;border:1px solid #e2b96f"></div>社交/排行</div>
+  <div class="legend-item"><div class="legend-box" style="background:#1a3e4e;border:1px solid #1abc9c"></div>商城/活动</div>
+  <div class="legend-item"><div class="legend-box" style="background:#2e2e2e;border:1px solid #95a5a6"></div>设置/账户</div>
+</div>
+
+<div class="flow-container">
+
+  <!-- ════ 层1：入口层 ════ -->
+  <div class="layer-title">[ 入口层 · 首次启动流程 ]</div>
+  <div class="flow-row">
+    <div class="screen-node c-entry" onclick="showDetail('launch')" id="n-launch">
+      <div class="node-icon">📱</div>
+      <div class="node-title">启动画面</div>
+      <div class="node-sub">加载资源<br>版本检测</div>
+    </div>
+    <div class="screen-node c-entry" onclick="showDetail('login')" id="n-login">
+      <div class="node-icon">🔑</div>
+      <div class="node-title">登录/注册</div>
+      <div class="node-sub">微信/手机号<br>游客模式</div>
+    </div>
+    <div class="screen-node c-entry" onclick="showDetail('tutorial')" id="n-tutorial">
+      <div class="node-icon">🎓</div>
+      <div class="node-title">新手引导</div>
+      <div class="node-sub">前3关叙事<br>52节点解锁</div>
+    </div>
+    <div class="screen-node c-entry" onclick="showDetail('offline_popup')" id="n-offline">
+      <div class="node-icon">🌙</div>
+      <div class="node-title">离线收益弹窗</div>
+      <div class="node-sub">展示银两/装备<br>江湖问候文案</div>
+    </div>
+  </div>
+
+  <div class="arrow-group">↓</div>
+
+  <!-- ════ 层2：主界面 ════ -->
+  <div class="layer-title">[ 主界面层 · 核心导航 ]</div>
+  <div class="flow-row">
+    <div class="screen-node c-main wide" onclick="showDetail('main')" id="n-main">
+      <div class="node-icon">🏯</div>
+      <div class="node-title">主界面（梁山大本营）</div>
+      <div class="node-sub">挂机状态显示 · 当前关卡 · 银两/将魂数字 · 底部Tab栏</div>
+    </div>
+  </div>
+
+  <!-- 主界面 → 各模块 -->
+  <div class="arrow-group" style="gap:100px;opacity:0.4;font-size:14px">↙&nbsp;&nbsp;&nbsp;↙&nbsp;&nbsp;&nbsp;↓&nbsp;&nbsp;&nbsp;↘&nbsp;&nbsp;&nbsp;↘</div>
+
+  <!-- ════ 层3：一级功能模块 ════ -->
+  <div class="layer-title">[ 功能层 · 一级模块 ]</div>
+  <div class="flow-row">
+    <div class="screen-node c-battle" onclick="showDetail('battle')" id="n-battle">
+      <div class="node-icon">⚔️</div>
+      <div class="node-title">战斗</div>
+      <div class="node-sub">关卡推图<br>布阵选人</div>
+    </div>
+    <div class="screen-node c-hero" onclick="showDetail('hero')" id="n-hero">
+      <div class="node-icon">👤</div>
+      <div class="node-title">好汉</div>
+      <div class="node-sub">收集/养成<br>技能/星级</div>
+    </div>
+    <div class="screen-node c-equip" onclick="showDetail('equip')" id="n-equip">
+      <div class="node-icon">🗡️</div>
+      <div class="node-title">装备</div>
+      <div class="node-sub">背包/强化<br>洗炼/套装</div>
+    </div>
+    <div class="screen-node c-social" onclick="showDetail('rank')" id="n-rank">
+      <div class="node-icon">🏆</div>
+      <div class="node-title">排行榜</div>
+      <div class="node-sub">7种榜单<br>个人段位</div>
+    </div>
+    <div class="screen-node c-shop" onclick="showDetail('shop')" id="n-shop">
+      <div class="node-icon">🛒</div>
+      <div class="node-title">商城/活动</div>
+      <div class="node-sub">通行证/外观<br>月卡+终身卡</div>
+    </div>
+    <div class="screen-node c-main" onclick="showDetail('build')" id="n-build">
+      <div class="node-icon">🏗️</div>
+      <div class="node-title">梁山建设</div>
+      <div class="node-sub">建筑升级<br>设施管理</div>
+    </div>
+    <div class="screen-node c-social" onclick="showDetail('guild')" id="n-guild">
+      <div class="node-icon">🚩</div>
+      <div class="node-title">公会</div>
+      <div class="node-sub">副本/公会战<br>排行/聊天</div>
+    </div>
+  </div>
+
+  <div class="arrow-group" style="gap:60px;opacity:0.35;font-size:13px">↓&nbsp;&nbsp;&nbsp;&nbsp;↓&nbsp;&nbsp;&nbsp;&nbsp;↓&nbsp;&nbsp;&nbsp;&nbsp;↓&nbsp;&nbsp;&nbsp;&nbsp;↓&nbsp;&nbsp;&nbsp;&nbsp;↓&nbsp;&nbsp;&nbsp;&nbsp;↓</div>
+
+  <!-- ════ 层4：二级子页面 ════ -->
+  <div class="layer-title">[ 子页面层 · 二级界面 ]</div>
+  <div class="flow-row" style="flex-wrap:wrap;justify-content:flex-start;gap:8px;">
+
+    <!-- 战斗子页面 -->
+    <div class="screen-node c-battle" onclick="showDetail('map')" style="width:130px">
+      <div class="node-icon">🗺️</div>
+      <div class="node-title">关卡地图</div>
+      <div class="node-sub">章节/关卡列表</div>
+    </div>
+    <div class="screen-node c-battle" onclick="showDetail('form')" style="width:130px">
+      <div class="node-icon">⚙️</div>
+      <div class="node-title">布阵页面</div>
+      <div class="node-sub">拖拽6人阵位<br>阵型选择</div>
+    </div>
+    <div class="screen-node c-battle" onclick="showDetail('battle_text')" style="width:130px">
+      <div class="node-icon">📜</div>
+      <div class="node-title">文字战斗</div>
+      <div class="node-sub">回合文字流<br>技能特效描述</div>
+    </div>
+    <div class="screen-node c-battle" onclick="showDetail('result')" style="width:130px">
+      <div class="node-icon">🎉</div>
+      <div class="node-title">结算页面</div>
+      <div class="node-sub">奖励展示<br>下一关预告</div>
+    </div>
+
+    <!-- 好汉子页面 -->
+    <div class="screen-node c-hero" onclick="showDetail('hero_list')" style="width:130px">
+      <div class="node-icon">📋</div>
+      <div class="node-title">好汉图鉴</div>
+      <div class="node-sub">108将收集进度</div>
+    </div>
+    <div class="screen-node c-hero" onclick="showDetail('hero_detail')" style="width:130px">
+      <div class="node-icon">🎴</div>
+      <div class="node-title">好汉详情</div>
+      <div class="node-sub">属性/技能/升级<br>升星/羁绊</div>
+    </div>
+    <div class="screen-node c-hero" onclick="showDetail('gacha')" style="width:130px">
+      <div class="node-icon">🎲</div>
+      <div class="node-title">招募（抽卡）</div>
+      <div class="node-sub">单抽/10连<br>保底计数</div>
+    </div>
+    <div class="screen-node c-hero" onclick="showDetail('bond')" style="width:130px">
+      <div class="node-icon">🔗</div>
+      <div class="node-title">基础羁绊</div>
+      <div class="node-sub">固定组合<br>已知目标</div>
+    </div>
+    <div class="screen-node c-pet" onclick="showDetail('pet')" style="width:130px">
+      <div class="node-icon">🐾</div>
+      <div class="node-title">宠物系统</div>
+      <div class="node-sub">兽栏/上阵<br>升级/合成</div>
+    </div>
+    <div class="screen-node c-pet" onclick="showDetail('pet_resonance')" style="width:130px">
+      <div class="node-icon">🌀</div>
+      <div class="node-title">兽魂共鸣</div>
+      <div class="node-sub">取前3强<br>团队技能</div>
+    </div>
+    <div class="screen-node c-pet" onclick="showDetail('bond_chain')" style="width:130px">
+      <div class="node-icon">🕸️</div>
+      <div class="node-title">羁绊链</div>
+      <div class="node-sub">发现式关系<br>图谱/故事</div>
+    </div>
+    <div class="screen-node c-pet" onclick="showDetail('council')" style="width:130px">
+      <div class="node-icon">🏛️</div>
+      <div class="node-title">梁山议事厅</div>
+      <div class="node-sub">每日对话<br>羁绊线索</div>
+    </div>
+
+    <!-- 装备子页面 -->
+    <div class="screen-node c-equip" onclick="showDetail('bag')" style="width:130px">
+      <div class="node-icon">🎒</div>
+      <div class="node-title">背包</div>
+      <div class="node-sub">装备管理<br>筛选/排序</div>
+    </div>
+    <div class="screen-node c-equip" onclick="showDetail('refine')" style="width:130px">
+      <div class="node-icon">✨</div>
+      <div class="node-title">洗炼</div>
+      <div class="node-sub">基础/套装洗炼<br>词条锁定</div>
+    </div>
+    <div class="screen-node c-equip" onclick="showDetail('enhance')" style="width:130px">
+      <div class="node-icon">⬆️</div>
+      <div class="node-title">强化/突破</div>
+      <div class="node-sub">装备升级<br>品质突破</div>
+    </div>
+    <div class="screen-node c-equip" onclick="showDetail('smelt')" style="width:130px">
+      <div class="node-icon">🔥</div>
+      <div class="node-title">熔炼</div>
+      <div class="node-sub">装备合成<br>品质提升</div>
+    </div>
+
+    <!-- 排行榜子页面 -->
+    <div class="screen-node c-social" onclick="showDetail('rank_hero')" style="width:130px">
+      <div class="node-icon">📊</div>
+      <div class="node-title">梁山英雄榜</div>
+      <div class="node-sub">总战力榜<br>本周结算</div>
+    </div>
+    <div class="screen-node c-social" onclick="showDetail('pvp')" style="width:130px">
+      <div class="node-icon">🥊</div>
+      <div class="node-title">梁山擂台(PVP)</div>
+      <div class="node-sub">异步PVP<br>段位积分</div>
+    </div>
+    <div class="screen-node c-social" onclick="showDetail('rank_more')" style="width:130px">
+      <div class="node-icon">📈</div>
+      <div class="node-title">更多榜单</div>
+      <div class="node-sub">收集/装备/<br>闯关/效率榜</div>
+    </div>
+    <div class="screen-node c-social" onclick="showDetail('friend')" style="width:130px">
+      <div class="node-icon">👥</div>
+      <div class="node-title">好友</div>
+      <div class="node-sub">好友列表<br>助战/赠送</div>
+    </div>
+
+    <!-- 商城子页面 -->
+    <div class="screen-node c-shop" onclick="showDetail('event')" style="width:130px">
+      <div class="node-icon">🎭</div>
+      <div class="node-title">限时活动</div>
+      <div class="node-sub">剧情副本<br>排座次赛季</div>
+    </div>
+    <div class="screen-node c-shop" onclick="showDetail('shop_mall')" style="width:130px">
+      <div class="node-icon">💰</div>
+      <div class="node-title">商城</div>
+      <div class="node-sub">月卡/通行证<br>称号/头像框</div>
+    </div>
+    <div class="screen-node c-shop" onclick="showDetail('title_frame')" style="width:130px">
+      <div class="node-icon">🏷️</div>
+      <div class="node-title">称号/头像框</div>
+      <div class="node-sub">佩戴展示<br>PVP/排行可见</div>
+    </div>
+    <div class="screen-node c-shop" onclick="showDetail('monetization')" style="width:130px">
+      <div class="node-icon">🎟️</div>
+      <div class="node-title">商业化入口</div>
+      <div class="node-sub">通行证/命名权<br>广播/冠名</div>
+    </div>
+    <div class="screen-node c-shop" onclick="showDetail('daily')" style="width:130px">
+      <div class="node-icon">📅</div>
+      <div class="node-title">每日任务</div>
+      <div class="node-sub">签到/任务<br>成就系统</div>
+    </div>
+
+    <!-- 公会子页面 -->
+    <div class="screen-node c-social" onclick="showDetail('guild_hall')" style="width:130px">
+      <div class="node-icon">🏰</div>
+      <div class="node-title">公会大厅</div>
+      <div class="node-sub">成员/公告<br>仓库/聊天</div>
+    </div>
+    <div class="screen-node c-social" onclick="showDetail('guild_boss')" style="width:130px">
+      <div class="node-icon">👹</div>
+      <div class="node-title">公会副本</div>
+      <div class="node-sub">每日BOSS<br>累积伤害</div>
+    </div>
+    <div class="screen-node c-social" onclick="showDetail('guild_war')" style="width:130px">
+      <div class="node-icon">🏹</div>
+      <div class="node-title">攻城掠地</div>
+      <div class="node-sub">公会战<br>城墙攻防</div>
+    </div>
+
+    <!-- 设置 -->
+    <div class="screen-node c-setting" onclick="showDetail('setting')" style="width:130px">
+      <div class="node-icon">⚙️</div>
+      <div class="node-title">设置</div>
+      <div class="node-sub">账号/音效<br>存档/帮助</div>
+    </div>
+  </div>
+
+  <!-- ════ 详情展示区 ════ -->
+  <div class="layer-title" style="margin-top:32px">[ 关键页面内容说明 ]</div>
+  <div class="detail-grid" id="detail-section">
+
+    <div class="detail-card">
+      <h3>🏯 主界面（核心Hub）</h3>
+      <ul>
+        <li>顶部：银两/将魂余额 + 体力值（如有）</li>
+        <li>中部：梁山大本营像素风场景，好汉巡逻动画</li>
+        <li>中部：当前挂机关卡名 + 每小时收益</li>
+        <li>中部：进行中的战斗实时简报（文字滚动）</li>
+        <li>底部Tab：战斗/好汉/装备/排行/商城（5项）</li>
+        <li>右侧快捷：活动入口/公会通知/每日任务红点</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>📜 文字战斗界面</h3>
+      <ul>
+        <li>上方：双方好汉头像阵列（像素风，6v6）</li>
+        <li>中部：战斗文字流（滚动显示，MUD风格）</li>
+        <li>中部文字示例："鲁智深大喝一声，使出倒拔垂杨柳…"</li>
+        <li>底部：技能冷却进度条（可视化，非操作）</li>
+        <li>右上：战斗速度切换（1x/2x/3x/跳过）</li>
+        <li>挂机时：战斗在后台自动进行，仅显示结果</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>🎴 好汉详情页</h3>
+      <ul>
+        <li>大头像（像素风，动态闪光边框）</li>
+        <li>属性面板：武力/体质/智谋/魅力四边形雷达图</li>
+        <li>技能栏：主动技能+被动技能，点击查看描述</li>
+        <li>成长面板：当前等级/升级消耗/经验条</li>
+        <li>升星：消耗碎片，星级视觉变化</li>
+        <li>装备栏：6个装备格，点击进入背包选择</li>
+        <li>羁绊展示：当前已激活羁绊高亮显示</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>✨ 装备洗炼页面</h3>
+      <ul>
+        <li>装备展示区（左：当前属性，右：洗炼预览）</li>
+        <li>「锁定」按钮：选择不想改变的词条</li>
+        <li>「洗炼」按钮：消耗洗炼石，右侧显示新词条</li>
+        <li>「确认」/「取消」：确认才真正替换属性</li>
+        <li>套装洗炼入口：单独按钮，消耗套装洗炼石</li>
+        <li>洗炼历史：显示最近5次洗炼结果</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>🏆 排行榜总览页</h3>
+      <ul>
+        <li>Tab切换：7种榜单（英雄/收集/装备/闯关/效率/武力/段位）</li>
+        <li>前3名特殊展示（金银铜底座+名字光效）</li>
+        <li>自己的排名始终固定在底部可见</li>
+        <li>本榜单结算倒计时</li>
+        <li>点击他人查看其好汉阵容（只读）</li>
+        <li>奖励预览：当前名次对应本赛季奖励</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>🥊 梁山擂台（PVP）</h3>
+      <ul>
+        <li>我的防守阵容设置（独立于进攻阵容）</li>
+        <li>推荐挑战列表（系统匹配积分相近对手）</li>
+        <li>战斗发起 → 观战动画（我的进攻 vs 对方AI防守）</li>
+        <li>本日已挑战次数/今日成绩</li>
+        <li>积分变化动态显示</li>
+        <li>特殊规则本周提示（如「地煞周」）</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>🌙 离线收益弹窗</h3>
+      <ul>
+        <li>触发时机：登录时若离线超过1分钟</li>
+        <li>展示：离线时长、银两收益、装备件数、经验</li>
+        <li>水浒文案：随机抽取好汉问候语</li>
+        <li>「收下，继续出发！」一键领取</li>
+        <li>若仓库已满（12h上限）：提示升级仓库</li>
+        <li>领取后自动进入主界面</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>🎭 限时活动大厅</h3>
+      <ul>
+        <li>活动列表：当前进行中的活动（卡片展示）</li>
+        <li>活动倒计时（到期前24h变红）</li>
+        <li>「梁山排座次」专属入口（每季度活动）</li>
+        <li>「替天行道月度BOSS」全服进度条</li>
+        <li>活动完成度展示（进度条+已领奖励）</li>
+        <li>历史活动记录（可查看已结束活动奖励）</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>🏰 公会大厅</h3>
+      <ul>
+        <li>公会名称/旗帜/等级展示</li>
+        <li>成员列表：在线状态/个人战力/本周贡献</li>
+        <li>公会副本入口（每日可打3次）</li>
+        <li>公会战入口（仅周五~周日开放）</li>
+        <li>公会聊天频道（异步，留言板风格）</li>
+        <li>公会仓库：领取共享资源（每日1次）</li>
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h3>⚙️ 设置页面</h3>
+      <ul>
+        <li>账号管理：绑定微信/Apple/手机号</li>
+        <li>音效设置：BGM/音效/战斗文字速度</li>
+        <li>存档：手动云存档/存档时间显示</li>
+        <li>帮助中心：新手引导重播/FAQ</li>
+        <li>关于游戏：版本号/更新日志</li>
+        <li>客服入口（H5内嵌）</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- 流程说明 -->
+  <div class="footer-note">
+    📌 <strong>流程说明：</strong>
+    主界面作为「核心Hub」，所有功能均通过底部Tab栏或快捷入口访问，层级最深不超过3层。
+    战斗系统（挂机自动）在后台持续运行，玩家可以随时查看当前战斗进度。
+    离线收益在每次登录时弹出，是玩家最高频的「惊喜触点」。
+    所有弹窗/子页面均支持滑动返回或右上角X关闭，确保操作流畅。
+    PVP/公会战采用「异步」模式，玩家不需要同时在线，降低联网依赖。
+    <br><br>
+    🔖 <strong>版本：</strong> V1.5.6 | <strong>设计日期：</strong> 2026-05-21 | <strong>冻结说明：</strong> 本流程图同步GDD V1.5.6制作前口径，V2.0新增系统暂不展开。
+  </div>
+</div>
+
+<!-- 弹窗详情面板 -->
+<div class="detail-panel" id="detail-panel">
+  <div class="detail-title">
+    <span id="panel-title">页面详情</span>
+    <span class="detail-close" onclick="closePanel()">×</span>
+  </div>
+  <div id="panel-content"></div>
+</div>
+
+<script>
+const details = {
+  launch: {
+    title: "📱 启动画面",
+    sections: [
+      { title: "内容", items: ["游戏Logo + 水墨动效", "资源加载进度条", "版本号显示", "版本更新检测（有更新则提示）"] },
+      { title: "跳转", items: ["首次安装 → 新手引导", "已有账号 → 登录页或直接进主界面", "更新提示 → 应用商店"] },
+    ]
+  },
+  login: {
+    title: "🔑 登录/注册",
+    sections: [
+      { title: "登录方式", items: ["微信一键登录（主要）", "手机号登录/注册", "游客模式（临时，提示绑定）", "Apple ID（iOS专属）"] },
+      { title: "注意事项", items: ["游客数据不同步，提示尽早绑定", "已绑定账号可多设备同步", "忘记密码 → 手机号找回"] },
+    ]
+  },
+  tutorial: {
+    title: "🎓 新手引导",
+    sections: [
+      { title: "前3关叙事弧线", items: ["第1关：初入梁山，被宋江接纳", "第2关：小试牛刀，完成首次文字战斗", "第3关：招兵买马，触发首次AVG选择"] },
+      { title: "52节点原则", items: ["前30关只展示入门层功能", "宠物/羁绊链/称号等深度系统在31关后逐步出现", "未解锁功能不在主界面提前露出，避免认知过载"] },
+      { title: "设计原则", items: ["前30秒内获得第一次胜利", "每次只教学1个动作", "可跳过，可在设置中重播"] },
+    ]
+  },
+  offline_popup: {
+    title: "🌙 离线收益弹窗",
+    sections: [
+      { title: "触发条件", items: ["登录时离线超过1分钟即触发", "显示离线时长（最多12小时）", "累积的银两/装备/经验一键领取"] },
+      { title: "水浒文案库（示例）", items: ["宋江：兄弟，江湖等你回来！", "鲁智深：俺在这儿守着，你拿好！", "燕青：银子都给你攒好了~"] },
+    ]
+  },
+  main: {
+    title: "🏯 主界面（梁山大本营）",
+    sections: [
+      { title: "UI区域划分", items: ["顶部：货币栏（银两/将魂/精力）", "左侧：头像+昵称+等级", "中部：梁山场景（可互动建筑）", "下方：战斗实时简报文字滚动", "底部：5个Tab（战斗/好汉/装备/排行/商城）"] },
+      { title: "快捷入口", items: ["红点提醒：活动/每日任务", "右侧：公会通知/聊天快捷", "左下：设置齿轮"] },
+    ]
+  },
+  battle: {
+    title: "⚔️ 战斗系统",
+    sections: [
+      { title: "子页面", items: ["关卡地图", "布阵页面", "文字战斗界面", "战斗结算页"] },
+      { title: "核心流程", items: ["选关卡 → 选阵容 → 开始 → 战斗文字 → 结算"] },
+    ]
+  },
+  hero: {
+    title: "👤 好汉系统",
+    sections: [
+      { title: "子页面", items: ["好汉图鉴（108将收集）", "好汉详情（属性/技能/装备/宠物）", "招募页（抽卡）", "基础羁绊入口", "羁绊链标签"] },
+      { title: "关键操作", items: ["升级/升星/技能升级", "装备到好汉", "查看固定羁绊条件", "进入羁绊链图谱查看已发现关系"] },
+    ]
+  },
+  equip: {
+    title: "🗡️ 装备系统",
+    sections: [
+      { title: "子页面", items: ["背包（装备列表）", "洗炼页面", "强化/突破", "熔炼（合成）", "装备图鉴"] },
+      { title: "核心操作流程", items: ["掉落装备 → 背包 → 装备到好汉", "收集好装备 → 洗炼词条 → 套装激活", "垃圾装备 → 熔炼 → 合成高品质"] },
+    ]
+  },
+  rank: {
+    title: "🏆 排行榜",
+    sections: [
+      { title: "7种榜单", items: ["梁山英雄榜（总战力）", "好汉收集榜", "装备大师榜", "闯关榜", "效率榜（每日银两）", "武力榜（单体最强）", "段位积分榜（PVP）"] },
+      { title: "功能", items: ["查看他人阵容", "自己名次始终可见", "奖励预览", "好友专属榜"] },
+    ]
+  },
+  shop: {
+    title: "🛒 商城/活动",
+    sections: [
+      { title: "商城内容", items: ["月卡（30元/月，挂机收益+50%）", "终身卡（98元，挂机收益+30%）", "月卡+终身卡加法叠加，合计+80%", "水浒通行证", "称号/头像框/动态框（展示向）"] },
+      { title: "活动入口", items: ["限时剧情副本", "梁山排座次赛季", "替天行道月度BOSS", "节日主题活动"] },
+    ]
+  },
+  build: {
+    title: "🏗️ 梁山建设",
+    sections: [
+      { title: "建筑列表", items: ["聚义厅（好汉上阵数+）", "铁匠铺（装备强化/洗炼）", "酒馆（挂机银两+）", "校场（经验获取+）", "忠义堂（基础羁绊）", "梁山兽栏（宠物）", "梁山议事厅（羁绊链线索）"] },
+      { title: "操作", items: ["点击建筑查看详情和升级", "升级需要银两（指数增长）", "最高级建筑有外观变化"] },
+    ]
+  },
+  pet: {
+    title: "🐾 宠物系统",
+    sections: [
+      { title: "解锁节奏", items: ["40关：第一只宠物蛋", "42关：梁山兽栏建筑解锁", "45关：宠物上阵与基础加成", "72关：宠物合成入门"] },
+      { title: "核心操作", items: ["查看宠物图鉴", "宠物上阵/卸下", "消耗兽肉升级", "3合1合成更高品质", "使用灵兽丹选择合成意向"] },
+    ]
+  },
+  pet_resonance: {
+    title: "🌀 兽魂共鸣",
+    sections: [
+      { title: "展示内容", items: ["当前上阵宠物组合", "已激活共鸣", "未激活共鸣的缺口提示", "共鸣效果归入全局属性池"] },
+      { title: "平衡规则", items: ["同时激活多个共鸣时只取前3强", "其余共鸣只做收集展示或弱化显示", "PVP中按归一化规则处理"] },
+    ]
+  },
+  bond_chain: {
+    title: "🕸️ 好汉羁绊链",
+    sections: [
+      { title: "与基础羁绊区别", items: ["基础羁绊：玩家知道目标，凑齐组合激活", "羁绊链：玩家通过剧情、同阵、碎片线索和议事厅逐步发现", "羁绊链以关系图谱和故事为核心体验"] },
+      { title: "页面组成", items: ["好汉关系图谱", "已发现/未发现关系边", "线索提示", "羁绊故事入口", "当前双人上阵效果"] },
+    ]
+  },
+  council: {
+    title: "🏛️ 梁山议事厅",
+    sections: [
+      { title: "定位", items: ["羁绊链对话触发的唯一建筑入口", "每日1~2次短对话，提供惊喜感", "产出好感度、羁绊线索和隐藏剧情提示"] },
+      { title: "对话模板", items: ["闲聊", "争执", "切磋", "仗义疏财", "特殊条件对话（100%发现指定羁绊）"] },
+    ]
+  },
+  title_frame: {
+    title: "🏷️ 称号与头像框",
+    sections: [
+      { title: "获取方式", items: ["成就称号", "排名称号", "活动称号", "付费称号", "羁绊称号", "隐藏称号"] },
+      { title: "展示位置", items: ["主界面头像区", "排行榜", "PVP对手信息", "公会成员列表", "江湖传闻板发帖"] },
+      { title: "平衡原则", items: ["付费称号不提供属性", "成就/排名/羁绊类称号可有少量属性", "同一时间仅1个属性称号生效"] },
+    ]
+  },
+  monetization: {
+    title: "🎟️ 商业化入口",
+    sections: [
+      { title: "付费项", items: ["月卡+终身卡：加法叠加，最高+80%挂机收益", "水浒通行证：称号/头像框/可肝资源提前拿", "头像框特效升级", "宠物命名权", "广播特权", "梁山冠名权", "限定复刻商店"] },
+      { title: "红线", items: ["不直接售卖不可替代战力", "付费内容以展示、加速、提前获得为主", "所有资源型奖励必须能通过长期玩法获得"] },
+    ]
+  },
+  guild: {
+    title: "🚩 公会系统",
+    sections: [
+      { title: "功能模块", items: ["公会大厅（成员/聊天/仓库）", "公会副本（每日BOSS，累积伤害）", "攻城掠地（周末公会战）"] },
+      { title: "特点", items: ["完全异步，不要求实时在线", "每成员每天3次副本机会", "公会战结果按积分判定"] },
+    ]
+  },
+};
+
+function showDetail(key) {
+  const data = details[key];
+  if (!data) return;
+
+  const panel = document.getElementById('detail-panel');
+  const title = document.getElementById('panel-title');
+  const content = document.getElementById('panel-content');
+
+  title.textContent = data.title;
+  let html = '';
+  data.sections.forEach(sec => {
+    html += `<div class="detail-section"><h4>${sec.title}</h4>`;
+    sec.items.forEach(item => {
+      html += `<div class="detail-item">${item}</div>`;
+    });
+    html += '</div>';
+  });
+  content.innerHTML = html;
+  panel.classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('detail-panel').classList.remove('open');
+}
+
+// 点击空白处关闭
+document.addEventListener('click', function(e) {
+  const panel = document.getElementById('detail-panel');
+  if (panel.classList.contains('open') && !panel.contains(e.target) && !e.target.closest('.screen-node')) {
+    closePanel();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.7.0",
+  "generated_at": "2026-05-21T10:44:48.948Z",
+  "equipment": [
+    {
+      "quality": "凡品",
+      "color": "白色",
+      "min_level": 1,
+      "fixed_affix_count": 1,
+      "random_affix_count": 0,
+      "stat_min": 50,
+      "stat_max": 100,
+      "max_enhance_multiplier": "×2.0",
+      "star_cap": 3,
+      "max_full_estimate": "~400",
+      "drop_source": "任意关卡"
+    },
+    {
+      "quality": "良品",
+      "color": "绿色",
+      "min_level": 10,
+      "fixed_affix_count": 2,
+      "random_affix_count": 1,
+      "stat_min": 120,
+      "stat_max": 200,
+      "max_enhance_multiplier": "×2.5",
+      "star_cap": 5,
+      "max_full_estimate": "~1200",
+      "drop_source": "关卡10+"
+    },
+    {
+      "quality": "精品",
+      "color": "蓝色",
+      "min_level": 30,
+      "fixed_affix_count": 2,
+      "random_affix_count": 2,
+      "stat_min": 250,
+      "stat_max": 400,
+      "max_enhance_multiplier": "×3.0",
+      "star_cap": 7,
+      "max_full_estimate": "~2800",
+      "drop_source": "关卡30+"
+    },
+    {
+      "quality": "极品",
+      "color": "紫色",
+      "min_level": 60,
+      "fixed_affix_count": 3,
+      "random_affix_count": 3,
+      "stat_min": 450,
+      "stat_max": 700,
+      "max_enhance_multiplier": "×3.5",
+      "star_cap": 9,
+      "max_full_estimate": "~6000",
+      "drop_source": "关卡60+/BOSS"
+    },
+    {
+      "quality": "传说",
+      "color": "橙色",
+      "min_level": 100,
+      "fixed_affix_count": 3,
+      "random_affix_count": 4,
+      "stat_min": 750,
+      "stat_max": 1100,
+      "max_enhance_multiplier": "×4.0",
+      "star_cap": 10,
+      "max_full_estimate": "~10000",
+      "drop_source": "关卡100+/活动"
+    },
+    {
+      "quality": "神话",
+      "color": "红色",
+      "min_level": 120,
+      "fixed_affix_count": 4,
+      "random_affix_count": 5,
+      "stat_min": 1200,
+      "stat_max": 1800,
+      "max_enhance_multiplier": "×4.5",
+      "star_cap": 10,
+      "max_full_estimate": "~17000",
+      "drop_source": "全服BOSS/礼包"
+    },
+    {
+      "quality": "水浒神兵",
+      "color": "金色",
+      "min_level": 120,
+      "fixed_affix_count": 5,
+      "random_affix_count": 6,
+      "stat_min": 2000,
+      "stat_max": 3000,
+      "max_enhance_multiplier": "×5.0",
+      "star_cap": 10,
+      "max_full_estimate": "~28000",
+      "drop_source": "排行榜/限时活动"
+    }
+  ],
+  "affixes": [
+    {
+      "type": "武力加成",
+      "min_value": "+10",
+      "max_value": "+150",
+      "category": "攻击",
+      "note": ""
+    },
+    {
+      "type": "体质加成",
+      "min_value": "+10",
+      "max_value": "+150",
+      "category": "防御",
+      "note": ""
+    },
+    {
+      "type": "智谋加成",
+      "min_value": "+10",
+      "max_value": "+120",
+      "category": "法术",
+      "note": ""
+    },
+    {
+      "type": "魅力加成",
+      "min_value": "+10",
+      "max_value": "+100",
+      "category": "经济",
+      "note": "影响银两收益"
+    },
+    {
+      "type": "暴击率",
+      "min_value": "+1%",
+      "max_value": "+8%",
+      "category": "攻击",
+      "note": "上限30%"
+    },
+    {
+      "type": "暴击伤害",
+      "min_value": "+5%",
+      "max_value": "+40%",
+      "category": "攻击",
+      "note": ""
+    },
+    {
+      "type": "格挡率",
+      "min_value": "+1%",
+      "max_value": "+8%",
+      "category": "防御",
+      "note": "上限25%"
+    },
+    {
+      "type": "反伤比例",
+      "min_value": "+3%",
+      "max_value": "+15%",
+      "category": "防御",
+      "note": ""
+    },
+    {
+      "type": "生命回复",
+      "min_value": "+0.5%",
+      "max_value": "+3%",
+      "category": "辅助",
+      "note": "每回合"
+    },
+    {
+      "type": "技能冷却",
+      "min_value": "-1%",
+      "max_value": "-8%",
+      "category": "辅助",
+      "note": ""
+    },
+    {
+      "type": "义气（特殊）",
+      "min_value": "+3%全队攻击",
+      "max_value": "+8%全队攻击",
+      "category": "水浒专属",
+      "note": "组队时生效"
+    },
+    {
+      "type": "酒量（特殊）",
+      "min_value": "+5%银两",
+      "max_value": "+20%银两",
+      "category": "水浒专属",
+      "note": "影响挂机收益"
+    }
+  ]
+}

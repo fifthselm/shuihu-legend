@@ -1,0 +1,822 @@
+{
+  "configVersion": "v1.7.0-mvp",
+  "generatedFrom": "灵兽图鉴 + 兽魂共鸣",
+  "starterPetIds": [
+    "pet_001"
+  ],
+  "pets": [
+    {
+      "id": "pet_001",
+      "sourceNo": 1,
+      "name": "黄斑虎",
+      "rarity": "凡品",
+      "type": "猛兽",
+      "lore": "景阳冈猛虎",
+      "statText": "HP+5%, ATK+3%",
+      "statBonuses": {
+        "hpPct": 0.05,
+        "attackPct": 0.03
+      },
+      "acquisition": "关卡掉落/兽栏",
+      "relatedHero": "武松关联",
+      "qualityMultiplier": 1
+    },
+    {
+      "id": "pet_002",
+      "sourceNo": 2,
+      "name": "金钱豹",
+      "rarity": "凡品",
+      "type": "猛兽",
+      "lore": "锦毛虎燕顺",
+      "statText": "SPD+5%, ATK+3%",
+      "statBonuses": {
+        "speedPct": 0.05,
+        "attackPct": 0.03
+      },
+      "acquisition": "关卡掉落/兽栏",
+      "relatedHero": "燕顺关联",
+      "qualityMultiplier": 1
+    },
+    {
+      "id": "pet_003",
+      "sourceNo": 3,
+      "name": "吊睛白额虎",
+      "rarity": "良品",
+      "type": "猛兽",
+      "lore": "武松打虎",
+      "statText": "HP+10%, ATK+8%",
+      "statBonuses": {
+        "hpPct": 0.1,
+        "attackPct": 0.08
+      },
+      "acquisition": "精英关卡",
+      "relatedHero": "武松传记",
+      "qualityMultiplier": 2.5
+    },
+    {
+      "id": "pet_004",
+      "sourceNo": 4,
+      "name": "青面兽",
+      "rarity": "良品",
+      "type": "猛兽",
+      "lore": "杨志绰号",
+      "statText": "DEF+10%, HP+8%",
+      "statBonuses": {
+        "defensePct": 0.1,
+        "hpPct": 0.08
+      },
+      "acquisition": "精英关卡",
+      "relatedHero": "杨志关联",
+      "qualityMultiplier": 2.5
+    },
+    {
+      "id": "pet_005",
+      "sourceNo": 5,
+      "name": "锦毛虎",
+      "rarity": "良品",
+      "type": "猛兽",
+      "lore": "燕顺绰号",
+      "statText": "ATK+12%, SPD+5%",
+      "statBonuses": {
+        "attackPct": 0.12,
+        "speedPct": 0.05
+      },
+      "acquisition": "精英关卡",
+      "relatedHero": "燕顺传记",
+      "qualityMultiplier": 2.5
+    },
+    {
+      "id": "pet_006",
+      "sourceNo": 6,
+      "name": "火眼狻猊",
+      "rarity": "珍品",
+      "type": "猛兽",
+      "lore": "邓飞绰号（狻猊=狮子）",
+      "statText": "ATK+15%, HP+10%",
+      "statBonuses": {
+        "attackPct": 0.15,
+        "hpPct": 0.1
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "邓飞关联",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_007",
+      "sourceNo": 7,
+      "name": "白花蛇",
+      "rarity": "珍品",
+      "type": "猛兽",
+      "lore": "杨春绰号",
+      "statText": "SPD+15%, ATK+10%",
+      "statBonuses": {
+        "speedPct": 0.15,
+        "attackPct": 0.1
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "杨春关联",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_008",
+      "sourceNo": 8,
+      "name": "旱地忽律",
+      "rarity": "珍品",
+      "type": "猛兽",
+      "lore": "朱贵绰号（忽律=鳄鱼）",
+      "statText": "DEF+15%, HP+12%",
+      "statBonuses": {
+        "defensePct": 0.15,
+        "hpPct": 0.12
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "朱贵关联",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_009",
+      "sourceNo": 9,
+      "name": "跳涧虎",
+      "rarity": "灵品",
+      "type": "猛兽",
+      "lore": "陈达绰号",
+      "statText": "HP+20%, ATK+15%",
+      "statBonuses": {
+        "hpPct": 0.2,
+        "attackPct": 0.15
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "陈达传记",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_010",
+      "sourceNo": 10,
+      "name": "插翅虎",
+      "rarity": "灵品",
+      "type": "猛兽",
+      "lore": "雷横绰号",
+      "statText": "SPD+20%, ATK+15%",
+      "statBonuses": {
+        "speedPct": 0.2,
+        "attackPct": 0.15
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "雷横传记",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_011",
+      "sourceNo": 11,
+      "name": "混江龙",
+      "rarity": "神品",
+      "type": "猛兽",
+      "lore": "李俊绰号",
+      "statText": "HP+25%, ATK+20%, SPD+10%",
+      "statBonuses": {
+        "hpPct": 0.25,
+        "attackPct": 0.2,
+        "speedPct": 0.1
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "李俊专属",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_012",
+      "sourceNo": 12,
+      "name": "九纹龙",
+      "rarity": "神品",
+      "type": "猛兽",
+      "lore": "史进绰号（龙纹刺青）",
+      "statText": "ATK+30%, HP+15%, DEF+10%",
+      "statBonuses": {
+        "attackPct": 0.3,
+        "hpPct": 0.15,
+        "defensePct": 0.1
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "史进专属",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_013",
+      "sourceNo": 13,
+      "name": "黄膘马",
+      "rarity": "凡品",
+      "type": "神驹",
+      "lore": "通用坐骑",
+      "statText": "SPD+5%",
+      "statBonuses": {
+        "speedPct": 0.05
+      },
+      "acquisition": "关卡掉落/兽栏",
+      "relatedHero": "",
+      "qualityMultiplier": 1
+    },
+    {
+      "id": "pet_014",
+      "sourceNo": 14,
+      "name": "乌骓马",
+      "rarity": "良品",
+      "type": "神驹",
+      "lore": "项羽坐骑/常见战马",
+      "statText": "SPD+10%, ATK+5%",
+      "statBonuses": {
+        "speedPct": 0.1,
+        "attackPct": 0.05
+      },
+      "acquisition": "精英关卡",
+      "relatedHero": "",
+      "qualityMultiplier": 2.5
+    },
+    {
+      "id": "pet_015",
+      "sourceNo": 15,
+      "name": "踢雪乌骓",
+      "rarity": "珍品",
+      "type": "神驹",
+      "lore": "呼延灼坐骑",
+      "statText": "SPD+15%, ATK+10%",
+      "statBonuses": {
+        "speedPct": 0.15,
+        "attackPct": 0.1
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "呼延灼传记",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_016",
+      "sourceNo": 16,
+      "name": "照夜玉狮子",
+      "rarity": "珍品",
+      "type": "神驹",
+      "lore": "史进坐骑",
+      "statText": "SPD+12%, DEF+12%",
+      "statBonuses": {
+        "speedPct": 0.12,
+        "defensePct": 0.12
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "史进关联",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_017",
+      "sourceNo": 17,
+      "name": "赤兔马",
+      "rarity": "灵品",
+      "type": "神驹",
+      "lore": "关胜/吕布坐骑",
+      "statText": "SPD+20%, ATK+15%",
+      "statBonuses": {
+        "speedPct": 0.2,
+        "attackPct": 0.15
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "关胜传记",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_018",
+      "sourceNo": 18,
+      "name": "的卢马",
+      "rarity": "灵品",
+      "type": "神驹",
+      "lore": "刘备坐骑/的卢跃檀溪",
+      "statText": "SPD+18%, HP+15%",
+      "statBonuses": {
+        "speedPct": 0.18,
+        "hpPct": 0.15
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_019",
+      "sourceNo": 19,
+      "name": "五明马",
+      "rarity": "灵品",
+      "type": "神驹",
+      "lore": "佛门神驹",
+      "statText": "SPD+15%, 全属性+5%",
+      "statBonuses": {
+        "speedPct": 0.15
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "公孙胜关联",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_020",
+      "sourceNo": 20,
+      "name": "万里乌",
+      "rarity": "神品",
+      "type": "神驹",
+      "lore": "传说中的千里神驹",
+      "statText": "SPD+30%, ATK+15%, 闪避+10%",
+      "statBonuses": {
+        "speedPct": 0.3,
+        "attackPct": 0.15
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_021",
+      "sourceNo": 21,
+      "name": "爪黄飞电",
+      "rarity": "神品",
+      "type": "神驹",
+      "lore": "曹操坐骑",
+      "statText": "SPD+25%, ATK+20%, 暴击+10%",
+      "statBonuses": {
+        "speedPct": 0.25,
+        "attackPct": 0.2
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_022",
+      "sourceNo": 22,
+      "name": "绝影",
+      "rarity": "神品",
+      "type": "神驹",
+      "lore": "曹操另一神驹",
+      "statText": "SPD+35%, 闪避+15%",
+      "statBonuses": {
+        "speedPct": 0.35
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_023",
+      "sourceNo": 23,
+      "name": "信鸽",
+      "rarity": "凡品",
+      "type": "灵禽",
+      "lore": "梁山通信",
+      "statText": "SPD+3%, 获取情报+5%",
+      "statBonuses": {
+        "speedPct": 0.03
+      },
+      "acquisition": "关卡掉落/兽栏",
+      "relatedHero": "",
+      "qualityMultiplier": 1
+    },
+    {
+      "id": "pet_024",
+      "sourceNo": 24,
+      "name": "苍鹰",
+      "rarity": "良品",
+      "type": "灵禽",
+      "lore": "猎鹰",
+      "statText": "ATK+10%, 暴击+5%",
+      "statBonuses": {
+        "attackPct": 0.1
+      },
+      "acquisition": "精英关卡",
+      "relatedHero": "",
+      "qualityMultiplier": 2.5
+    },
+    {
+      "id": "pet_025",
+      "sourceNo": 25,
+      "name": "海东青",
+      "rarity": "珍品",
+      "type": "灵禽",
+      "lore": "神鹰",
+      "statText": "ATK+15%, 暴击+10%",
+      "statBonuses": {
+        "attackPct": 0.15
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_026",
+      "sourceNo": 26,
+      "name": "扑天雕",
+      "rarity": "珍品",
+      "type": "灵禽",
+      "lore": "李应绰号",
+      "statText": "ATK+18%, SPD+8%",
+      "statBonuses": {
+        "attackPct": 0.18,
+        "speedPct": 0.08
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "李应关联",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_027",
+      "sourceNo": 27,
+      "name": "摩云金翅",
+      "rarity": "珍品",
+      "type": "灵禽",
+      "lore": "欧鹏绰号（大鹏金翅鸟）",
+      "statText": "SPD+15%, ATK+12%",
+      "statBonuses": {
+        "speedPct": 0.15,
+        "attackPct": 0.12
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "欧鹏关联",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_028",
+      "sourceNo": 28,
+      "name": "玉臂金雕",
+      "rarity": "灵品",
+      "type": "灵禽",
+      "lore": "金大坚驯养",
+      "statText": "ATK+20%, 暴击+15%",
+      "statBonuses": {
+        "attackPct": 0.2
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_029",
+      "sourceNo": 29,
+      "name": "青鸾",
+      "rarity": "灵品",
+      "type": "灵禽",
+      "lore": "神话灵鸟",
+      "statText": "SPD+20%, 暴击+12%, 回复+8%",
+      "statBonuses": {
+        "speedPct": 0.2
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_030",
+      "sourceNo": 30,
+      "name": "火凤雏",
+      "rarity": "神品",
+      "type": "灵禽",
+      "lore": "幼年凤凰",
+      "statText": "ATK+25%, 暴击+20%, SPD+10%",
+      "statBonuses": {
+        "attackPct": 0.25,
+        "speedPct": 0.1
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_031",
+      "sourceNo": 31,
+      "name": "毕方",
+      "rarity": "神品",
+      "type": "灵禽",
+      "lore": "火神之鸟",
+      "statText": "ATK+30%, 暴击+15%, 灼烧概率+5%",
+      "statBonuses": {
+        "attackPct": 0.3
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_032",
+      "sourceNo": 32,
+      "name": "大鹏金翅",
+      "rarity": "神品",
+      "type": "灵禽",
+      "lore": "欧鹏绰号终极版",
+      "statText": "ATK+35%, SPD+20%, 暴击+15%",
+      "statBonuses": {
+        "attackPct": 0.35,
+        "speedPct": 0.2
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "欧鹏传记",
+      "qualityMultiplier": 7
+    },
+    {
+      "id": "pet_033",
+      "sourceNo": 33,
+      "name": "银鲤鱼",
+      "rarity": "凡品",
+      "type": "水灵",
+      "lore": "梁山泊渔获",
+      "statText": "HP+5%, 回复+3%",
+      "statBonuses": {
+        "hpPct": 0.05
+      },
+      "acquisition": "关卡掉落/兽栏",
+      "relatedHero": "",
+      "qualityMultiplier": 1
+    },
+    {
+      "id": "pet_034",
+      "sourceNo": 34,
+      "name": "乌龟",
+      "rarity": "良品",
+      "type": "水灵",
+      "lore": "水泊常见",
+      "statText": "DEF+10%, HP+5%",
+      "statBonuses": {
+        "defensePct": 0.1,
+        "hpPct": 0.05
+      },
+      "acquisition": "精英关卡",
+      "relatedHero": "",
+      "qualityMultiplier": 2.5
+    },
+    {
+      "id": "pet_035",
+      "sourceNo": 35,
+      "name": "鼋将军",
+      "rarity": "珍品",
+      "type": "水灵",
+      "lore": "梁山水泊大鼋",
+      "statText": "DEF+15%, HP+12%",
+      "statBonuses": {
+        "defensePct": 0.15,
+        "hpPct": 0.12
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_036",
+      "sourceNo": 36,
+      "name": "浪里白条",
+      "rarity": "珍品",
+      "type": "水灵",
+      "lore": "张顺绰号",
+      "statText": "SPD+15%, 闪避+10%",
+      "statBonuses": {
+        "speedPct": 0.15
+      },
+      "acquisition": "Boss首通/活动",
+      "relatedHero": "张顺传记",
+      "qualityMultiplier": 4
+    },
+    {
+      "id": "pet_037",
+      "sourceNo": 37,
+      "name": "出洞蛟",
+      "rarity": "灵品",
+      "type": "水灵",
+      "lore": "童威绰号",
+      "statText": "ATK+18%, SPD+12%, 水战+15%",
+      "statBonuses": {
+        "attackPct": 0.18,
+        "speedPct": 0.12
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "童威关联",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_038",
+      "sourceNo": 38,
+      "name": "翻江蜃",
+      "rarity": "灵品",
+      "type": "水灵",
+      "lore": "童猛绰号",
+      "statText": "DEF+18%, HP+15%, 水战+15%",
+      "statBonuses": {
+        "defensePct": 0.18,
+        "hpPct": 0.15
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "童猛关联",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_039",
+      "sourceNo": 39,
+      "name": "玉幡竿",
+      "rarity": "灵品",
+      "type": "水灵",
+      "lore": "孟康绰号（水中旗杆）",
+      "statText": "DEF+20%, SPD+10%, 水战+20%",
+      "statBonuses": {
+        "defensePct": 0.2,
+        "speedPct": 0.1
+      },
+      "acquisition": "聚义商店/活动",
+      "relatedHero": "孟康关联",
+      "qualityMultiplier": 5.5
+    },
+    {
+      "id": "pet_040",
+      "sourceNo": 40,
+      "name": "混江龙鼋",
+      "rarity": "神品",
+      "type": "水灵",
+      "lore": "水泊终极霸主",
+      "statText": "HP+30%, DEF+20%, 回复+15%, 水战+25%",
+      "statBonuses": {
+        "hpPct": 0.3,
+        "defensePct": 0.2
+      },
+      "acquisition": "好汉传记/碎片",
+      "relatedHero": "张顺专属",
+      "qualityMultiplier": 7
+    }
+  ],
+  "resonance": [
+    {
+      "id": "pet_resonance_001",
+      "sourceNo": 1,
+      "name": "百兽之王",
+      "type": "同类",
+      "condition": "2只猛兽",
+      "effect": "全队ATK+8%",
+      "note": "入门组合，猛兽玩家首选"
+    },
+    {
+      "id": "pet_resonance_002",
+      "sourceNo": 2,
+      "name": "万马奔腾",
+      "type": "同类",
+      "condition": "2只神驹",
+      "effect": "全队SPD+10%，首回合先手概率+20%",
+      "note": "先手压制型"
+    },
+    {
+      "id": "pet_resonance_003",
+      "sourceNo": 3,
+      "name": "百鸟朝凤",
+      "type": "同类",
+      "condition": "2只灵禽",
+      "effect": "全队暴击率+8%，暴击伤害+15%",
+      "note": "暴击流核心"
+    },
+    {
+      "id": "pet_resonance_004",
+      "sourceNo": 4,
+      "name": "水漫金山",
+      "type": "同类",
+      "condition": "2只水灵",
+      "effect": "全队DEF+10%，每回合回复2%HP",
+      "note": "防御续航型"
+    },
+    {
+      "id": "pet_resonance_005",
+      "sourceNo": 5,
+      "name": "万兽之王",
+      "type": "同类升级",
+      "condition": "3只猛兽",
+      "effect": "全队ATK+15%，每回合首击伤害+20%",
+      "note": "覆盖基础版，取高值"
+    },
+    {
+      "id": "pet_resonance_006",
+      "sourceNo": 6,
+      "name": "千军万马",
+      "type": "同类升级",
+      "condition": "3只神驹",
+      "effect": "全队SPD+18%，前2回合行动速度翻倍",
+      "note": "速度极限流"
+    },
+    {
+      "id": "pet_resonance_007",
+      "sourceNo": 7,
+      "name": "凤凰涅槃",
+      "type": "同类升级",
+      "condition": "3只灵禽",
+      "effect": "全队暴击率+15%，死亡好汉50%概率复活（每场1次）",
+      "note": "复活机制，高价值"
+    },
+    {
+      "id": "pet_resonance_008",
+      "sourceNo": 8,
+      "name": "龙王归位",
+      "type": "同类升级",
+      "condition": "3只水灵",
+      "effect": "全队DEF+18%，水战关卡全属性额外+20%",
+      "note": "水战特化，推图利器"
+    },
+    {
+      "id": "pet_resonance_009",
+      "sourceNo": 9,
+      "name": "鹰虎同盟",
+      "type": "异类",
+      "condition": "1猛兽+1灵禽",
+      "effect": "全队ATK+10%，暴击+5%",
+      "note": "攻暴双加，新手友好"
+    },
+    {
+      "id": "pet_resonance_010",
+      "sourceNo": 10,
+      "name": "龙腾虎跃",
+      "type": "异类",
+      "condition": "1猛兽+1水灵",
+      "effect": "全队ATK+8%，DEF+8%，HP+5%",
+      "note": "均衡型，万金油组合"
+    },
+    {
+      "id": "pet_resonance_011",
+      "sourceNo": 11,
+      "name": "天马行空",
+      "type": "异类",
+      "condition": "1神驹+1灵禽",
+      "effect": "全队SPD+15%，闪避+8%",
+      "note": "速度闪避流"
+    },
+    {
+      "id": "pet_resonance_012",
+      "sourceNo": 12,
+      "name": "铁骑渡江",
+      "type": "异类",
+      "condition": "1神驹+1水灵",
+      "effect": "全队SPD+8%，DEF+12%",
+      "note": "高防速度型"
+    },
+    {
+      "id": "pet_resonance_013",
+      "sourceNo": 13,
+      "name": "飞禽走兽",
+      "type": "异类",
+      "condition": "1猛兽+1神驹+1灵禽",
+      "effect": "全队ATK+12%，SPD+10%",
+      "note": "三灵凑齐，中期目标"
+    },
+    {
+      "id": "pet_resonance_014",
+      "sourceNo": 14,
+      "name": "水陆大军",
+      "type": "异类",
+      "condition": "1猛兽+1水灵+1神驹",
+      "effect": "全队DEF+12%，HP+10%",
+      "note": "肉盾流核心"
+    },
+    {
+      "id": "pet_resonance_015",
+      "sourceNo": 15,
+      "name": "海天一色",
+      "type": "异类",
+      "condition": "1灵禽+1水灵+1神驹",
+      "effect": "全队SPD+15%，暴击+8%，回复+5%",
+      "note": "三灵均衡型"
+    },
+    {
+      "id": "pet_resonance_016",
+      "sourceNo": 16,
+      "name": "四灵归一",
+      "type": "异类",
+      "condition": "4种类型各1只",
+      "effect": "全队全属性+12%，解锁隐藏技能「四灵阵」",
+      "note": "终极组合目标，隐藏技能"
+    },
+    {
+      "id": "pet_resonance_017",
+      "sourceNo": 17,
+      "name": "四海龙王",
+      "type": "传奇",
+      "condition": "3只神品宠物+至少1只水灵",
+      "effect": "全队全属性+18%，开场「龙王护盾」减伤30%持续3回合",
+      "note": "需要3只神品，后期追求"
+    },
+    {
+      "id": "pet_resonance_018",
+      "sourceNo": 18,
+      "name": "百兽朝凤",
+      "type": "传奇",
+      "condition": "3只神品宠物+至少1只灵禽",
+      "effect": "全队ATK+25%，每回合随机1好汉释放「凤火」额外伤害",
+      "note": "极致输出型"
+    },
+    {
+      "id": "pet_resonance_019",
+      "sourceNo": 19,
+      "name": "龙虎风云",
+      "type": "传奇",
+      "condition": "3只神品宠物+至少1只猛兽",
+      "effect": "全队ATK+20%，DEF+15%，暴击伤害+30%",
+      "note": "攻防一体型"
+    },
+    {
+      "id": "pet_resonance_020",
+      "sourceNo": 20,
+      "name": "天下无双",
+      "type": "传奇",
+      "condition": "5只全神品宠物",
+      "effect": "全队全属性+25%，每回合随机触发1种四灵效果",
+      "note": "全图鉴毕业目标"
+    }
+  ]
+}

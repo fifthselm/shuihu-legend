@@ -1,0 +1,1897 @@
+:root {
+  color-scheme: dark;
+  --bg: #1a1a2e;
+  --bg-card: #16213e;
+  --text: #e0e0e0;
+  --text-muted: #a0a0b0;
+  --border: rgba(212, 165, 116, 0.2);
+  --panel: rgba(22, 33, 62, 0.94);
+  --panel-soft: rgba(30, 45, 80, 0.86);
+  --accent: #d4a574;
+  --accent-strong: #e8c97a;
+  --red: #c0392b;
+  --red-hover: #d94040;
+  --green: #7fa46a;
+  --green-terminal: #33ff33;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+/* --- 全局移动端优化 --- */
+html, body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+/* 按钮最小触摸目标 44px */
+button, .tab-button, .header-tab {
+  min-height: 32px;
+  touch-action: manipulation;
+}
+
+/* 防止iOS橡皮筋效果导致的误触 */
+.app-shell, .phone-frame {
+  overscroll-behavior-y: contain;
+}
+  --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+  --transition-speed: 0.3s;
+
+  /* UX v2 — 设计Token */
+  --color-gold-primary: #fbbf24;
+  --color-gold-soft: rgba(251, 191, 36, 0.12);
+  --color-purple-story: #a78bfa;
+  --color-green-success: #4ade80;
+  --color-red-alert: #ef4444;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  transition: all var(--transition-speed) ease;
+}
+
+/* -------------------- 加载提示 -------------------- */
+.load-hint {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  color: var(--accent);
+  font-size: 20px;
+  animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+.load-hint span {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  animation: none;
+}
+
+@keyframes loadingPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* -------------------- 动画 -------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-24px); }
+}
+
+@keyframes numberJump {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); color: var(--accent-strong); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+/* -------------------- App Shell -------------------- */
+.app-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.phone-frame {
+  position: relative;
+  width: min(100vw, 414px);
+  min-height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* -------------------- 启动画面 -------------------- */
+.boot-screen {
+  display: grid;
+  align-content: space-between;
+  padding: max(28px, env(safe-area-inset-top)) 20px max(26px, env(safe-area-inset-bottom));
+}
+
+.boot-screen--anim .brand-lockup {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.boot-screen--anim .boot-panel {
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.brand-lockup {
+  padding-top: 10dvh;
+  text-align: center;
+}
+
+.seal {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border: 3px solid var(--red);
+  color: #ffd6c9;
+  font-size: 34px;
+  font-weight: 800;
+  transform: rotate(-8deg);
+  animation: fadeIn 0.6s ease-out 0.1s both;
+}
+
+.overline,
+.subtitle,
+.panel-heading p,
+.card-body p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.overline {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.brand-lockup h1 {
+  margin-top: 8px;
+  font-size: 42px;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.boot-panel,
+.panel,
+.summary-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.boot-panel {
+  padding: 16px;
+}
+
+.boot-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.boot-row strong {
+  color: var(--text);
+  text-align: right;
+}
+
+/* 离线时长高亮 */
+.offline-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(212, 165, 116, 0.18);
+  color: var(--accent-strong);
+  font-size: 12px;
+}
+
+/* -------------------- 按钮 -------------------- */
+.primary-action,
+.text-button,
+.icon-button,
+.tab-button {
+  min-height: 44px;
+  border: 0;
+  cursor: pointer;
+}
+
+.primary-action {
+  width: 100%;
+  margin-top: 16px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--red-hover), var(--red));
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+}
+
+.primary-action:hover {
+  background: linear-gradient(180deg, #e05050, var(--red-hover));
+  box-shadow: 0 6px 16px rgba(192, 57, 43, 0.4);
+  transform: translateY(-1px);
+}
+
+.primary-action:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(192, 57, 43, 0.2);
+}
+
+/* -------------------- 游戏主画面 -------------------- */
+.game-screen {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  padding: max(14px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+  gap: 10px;
+}
+
+.top-bar,
+.panel-heading,
+.name-line,
+.stat-line,
+.bottom-tabs,
+.resource-bar {
+  display: flex;
+  align-items: center;
+}
+
+.top-bar {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.top-bar h1 {
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.icon-button {
+  width: 44px;
+  border-radius: 8px;
+  background: var(--panel-soft);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+  font-size: 16px;
+}
+
+.icon-button:hover {
+  background: rgba(212, 165, 116, 0.15);
+  color: #fff;
+}
+
+.icon-button:active {
+  background: rgba(212, 165, 116, 0.25);
+  transform: scale(0.96);
+}
+
+/* -------------------- 资源栏 -------------------- */
+.resource-bar {
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.resource-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.resource-pill {
+  flex: 1 0 58px;
+  padding: 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.resource-pill span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.resource-pill strong {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  transition: none;
+}
+
+.resource-pill .number-animate {
+  animation: numberJump 0.4s ease-out;
+}
+
+/* 局部刷新资源栏数值跳动 */
+.res-item.number-jump {
+  animation: numberJump 0.4s ease-out;
+}
+
+/* 体力倒计时 */
+.stamina-countdown {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--accent-strong);
+}
+
+/* ===== P2-03 体力闪烁 ===== */
+.stamina-countdown.pulse-warn {
+  animation: staminaPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes staminaPulse {
+  0%, 100% {
+    color: #ef4444;
+    text-shadow: 0 0 4px rgba(239, 68, 68, 0.5);
+  }
+  50% {
+    color: #fca5a5;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+  }
+}
+
+/* -------------------- 内容区域 -------------------- */
+.content-stack {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.content-stack::-webkit-scrollbar {
+  width: 4px;
+}
+
+.content-stack::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* Tab 面板过渡 */
+.tab-panel {
+  animation: fadeIn 0.35s ease-out;
+}
+
+/* -------------------- 首页 -------------------- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.summary-card {
+  padding: 14px;
+}
+
+.summary-card span,
+.panel-note {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.summary-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  color: var(--accent-strong);
+}
+
+.summary-card .offline-badge {
+  margin: 8px 0 0;
+}
+
+/* -------------------- 通用面板 -------------------- */
+.panel {
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.panel-heading {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* 文字按钮（金色边框） */
+.text-button {
+  padding: 0 14px;
+  border-radius: 8px;
+  background: rgba(212, 165, 116, 0.14);
+  color: var(--accent-strong);
+  border: 1px solid rgba(212, 165, 116, 0.32);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.text-button:hover {
+  background: rgba(212, 165, 116, 0.24);
+  border-color: rgba(212, 165, 116, 0.5);
+}
+
+.text-button:active {
+  background: rgba(212, 165, 116, 0.35);
+  transform: scale(0.96);
+}
+
+/* 红色次要按钮 */
+.text-button--red {
+  background: rgba(192, 57, 43, 0.14);
+  color: #f5a0a0;
+  border-color: rgba(192, 57, 43, 0.32);
+}
+
+.text-button--red:hover {
+  background: rgba(192, 57, 43, 0.24);
+  border-color: rgba(192, 57, 43, 0.5);
+}
+
+.text-button--red:active {
+  background: rgba(192, 57, 43, 0.35);
+}
+
+/* 绿色次要按钮 */
+.text-button--green {
+  background: rgba(127, 164, 106, 0.14);
+  color: #a8d4a0;
+  border-color: rgba(127, 164, 106, 0.32);
+}
+
+.text-button--green:hover {
+  background: rgba(127, 164, 106, 0.24);
+  border-color: rgba(127, 164, 106, 0.5);
+}
+
+.text-button--green:active {
+  background: rgba(127, 164, 106, 0.35);
+}
+
+/* -------------------- 挂机收益 -------------------- */
+.gain-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gain-list span {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(127, 164, 106, 0.12);
+  color: #c9e4b5;
+}
+
+/* -------------------- 战斗倍速按钮 -------------------- */
+.speed-button {
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(212, 165, 116, 0.14);
+  color: var(--accent-strong);
+  border: 1px solid rgba(212, 165, 116, 0.32);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 44px;
+  transition: all var(--transition-speed) ease;
+}
+
+.speed-button:hover {
+  background: rgba(212, 165, 116, 0.24);
+  border-color: rgba(212, 165, 116, 0.5);
+}
+
+.speed-button:active {
+  background: rgba(212, 165, 116, 0.35);
+  transform: scale(0.96);
+}
+
+/* -------------------- 战斗面板 -------------------- */
+.battle-progress {
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.battle-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--red), var(--accent-strong));
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 0 8px rgba(212, 165, 116, 0.4);
+}
+
+.battle-progress span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: progressShimmer 2s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ===== P2-04 Boss 主题 ===== */
+.battle-panel.boss-theme {
+  border: 2px solid rgba(255, 68, 68, 0.6);
+  border-image: linear-gradient(135deg, #8b0000, #b8860b, #8b0000) 1;
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.2), 0 0 40px rgba(184, 134, 11, 0.1);
+  background: linear-gradient(180deg, rgba(139, 0, 0, 0.1), var(--panel));
+}
+
+.battle-panel.boss-theme .panel-heading h2 {
+  color: #ff6b6b;
+  text-shadow: 0 0 10px rgba(255, 68, 68, 0.4);
+}
+
+.battle-panel.boss-theme .battle-progress span {
+  background: linear-gradient(90deg, #8b0000, #ffd700);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+}
+
+/* Terminal 风格战斗日志 */
+.battle-log {
+  height: 184px;
+  margin-top: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #0a0a0a;
+  border: 1px solid rgba(51, 255, 51, 0.15);
+  font-family: "Cascadia Code", "Fira Code", "Source Code Pro", "Consolas", "Courier New", monospace;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(51, 255, 51, 0.2) transparent;
+}
+
+.battle-log::-webkit-scrollbar {
+  width: 5px;
+}
+
+.battle-log::-webkit-scrollbar-thumb {
+  background: rgba(51, 255, 51, 0.2);
+  border-radius: 4px;
+}
+
+.battle-log p {
+  margin: 0 0 8px;
+  color: var(--green-terminal);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.battle-log p::before {
+  content: "> ";
+  color: rgba(51, 255, 51, 0.5);
+}
+
+/* ===== P2-01 暴击高亮 ===== */
+.battle-log .crit-line {
+  color: #ff4444;
+  font-weight: 800;
+  font-size: 14px;
+  text-shadow: 0 0 8px rgba(255, 68, 68, 0.8), 0 0 16px rgba(255, 200, 50, 0.5);
+  animation: critFlash 0.6s ease-in-out 3;
+}
+
+@keyframes critFlash {
+  0%, 100% { color: #ff4444; text-shadow: 0 0 8px rgba(255, 68, 68, 0.8); }
+  50% { color: #ffd700; text-shadow: 0 0 16px rgba(255, 215, 0, 0.9), 0 0 32px rgba(255, 200, 50, 0.6); }
+}
+
+.battle-log .kill-line {
+  color: #ef4444;
+  font-weight: 700;
+  text-shadow: 0 0 4px rgba(239, 68, 68, 0.5);
+}
+
+.battle-log .summ-line {
+  color: #6b7280;
+  font-size: 10px;
+  font-style: italic;
+}
+
+/* ===== S11-D 战斗特效增强 ===== */
+
+/* 击杀特效 — 边框红色闪烁 */
+@keyframes killFlash {
+  0%, 100% { border-color: rgba(255, 50, 50, 0.4); box-shadow: 0 0 8px rgba(255, 50, 50, 0.2); }
+  50% { border-color: rgba(255, 50, 50, 1); box-shadow: 0 0 24px rgba(255, 50, 50, 0.7), 0 0 48px rgba(255, 80, 20, 0.4); }
+}
+.battle-panel.kill-flash {
+  animation: killFlash 0.3s ease-in-out 3;
+}
+
+/* 低血量警告 — 暗红脉冲背景 */
+@keyframes lowHpPulse {
+  0%, 100% { background: var(--panel); }
+  50% { background: rgba(139, 0, 0, 0.3); }
+}
+.battle-panel.low-hp {
+  animation: lowHpPulse 1.2s ease-in-out infinite;
+}
+
+/* Boss血条增强 — 加粗 + 火焰光晕 */
+@keyframes bossHpBar {
+  0%, 100% { box-shadow: 0 0 6px #ff4500, 0 0 12px #ff8c00, 0 0 20px rgba(255, 215, 0, 0.5); }
+  50% { box-shadow: 0 0 12px #ff4500, 0 0 24px #ff8c00, 0 0 36px rgba(255, 215, 0, 0.8), 0 0 48px rgba(255, 69, 0, 0.3); }
+}
+.battle-panel.boss-theme .battle-progress {
+  height: 18px;
+  border: 1px solid rgba(255, 69, 0, 0.5);
+}
+.battle-panel.boss-theme .battle-progress span {
+  background: linear-gradient(90deg, #4a0000, #8b0000 20%, #b8860b 50%, #ff4500 80%, #ffd700);
+  background-size: 200% 100%;
+  animation: bossHpBar 1.5s ease-in-out infinite;
+}
+
+/* 连击大字 */
+.battle-log .combo-pop {
+  color: #ffd700;
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 180, 0, 0.6);
+  animation: comboPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.battle-log .combo-pop::before {
+  content: "";
+}
+@keyframes comboPopIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 暴击伤害飘出 — 金色大字弹跳 */
+@keyframes critPop {
+  0% { transform: translateY(4px); opacity: 0.6; }
+  50% { transform: translateY(-2px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.battle-log .crit-pop {
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: 900;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 180, 0, 0.5);
+  animation: critPop 0.5s ease-out, critFlash 0.8s ease-in-out 3;
+}
+
+/* 普通伤害白色小字 */
+.battle-log .normal-hit {
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+/* -------------------- 自动推图开关 -------------------- */
+.auto-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.auto-toggle input {
+  display: none;
+}
+
+.auto-toggle-slider {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+  transition: background var(--transition-speed) ease;
+}
+
+.auto-toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--transition-speed) ease;
+}
+
+.auto-toggle input:checked + .auto-toggle-slider {
+  background: var(--red);
+}
+
+.auto-toggle input:checked + .auto-toggle-slider::after {
+  transform: translateX(20px);
+}
+
+.auto-toggle-label {
+  font-size: 12px;
+}
+
+/* -------------------- Toast -------------------- */
+.toast-container {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  color: var(--accent-strong);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  animation: toastIn 0.3s ease-out, toastOut 0.3s ease-out 2s forwards;
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.toast--success {
+  border-color: var(--green);
+  color: #c9e4b5;
+}
+
+.toast--warning {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+/* ===== P2-02 Toast 堆叠 ===== */
+.toast-stack {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+}
+
+.toast-item {
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(212, 165, 116, 0.4);
+  color: #e8c97a;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.toast-item.toast-exit {
+  animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.92);
+  }
+}
+
+/* -------------------- 好汉卡片 -------------------- */
+.card-list {
+  display: grid;
+  gap: 10px;
+}
+
+.hero-card,
+.equip-card {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 10px;
+  min-height: 74px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+
+.hero-card:hover {
+  background: rgba(212, 165, 116, 0.08);
+  border-color: rgba(212, 165, 116, 0.35);
+}
+
+.hero-card:active {
+  background: rgba(212, 165, 116, 0.12);
+}
+
+.hero-card.is-expanded {
+  background: rgba(212, 165, 116, 0.06);
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(212, 165, 116, 0.1);
+}
+
+.hero-card .expand-detail {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 10px 0 6px;
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+}
+
+.hero-card.is-expanded .expand-detail {
+  display: block;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.detail-row span {
+  color: var(--text-muted);
+}
+
+.detail-row strong {
+  color: var(--accent-strong);
+  font-size: 13px;
+}
+
+.upgrade-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  background: rgba(212, 165, 116, 0.12);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+
+.upgrade-btn:hover {
+  background: rgba(212, 165, 116, 0.22);
+}
+
+.upgrade-btn:active {
+  background: rgba(212, 165, 116, 0.32);
+  transform: scale(0.97);
+}
+
+.upgrade-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.avatar,
+.equip-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 199, 122, 0.26);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.avatar {
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.82), rgba(94, 143, 182, 0.56));
+}
+
+.equip-icon {
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.7), rgba(127, 164, 106, 0.48));
+}
+
+.card-body {
+  min-width: 0;
+}
+
+.name-line {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.name-line strong {
+  font-size: 17px;
+  color: var(--text);
+}
+
+.name-line span {
+  color: var(--accent-strong);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.card-body p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stat-line {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.stat-line span {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #dfd3bd;
+  font-size: 12px;
+}
+
+/* 装备卡片悬停 */
+.equip-card:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+/* -------------------- 底部Tab -------------------- */
+.bottom-tabs {
+  height: 52px;
+  gap: 2px;
+  padding: 3px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(10, 15, 25, 0.94);
+  position: relative;
+}
+
+/* 头部小Tab */
+.header-tab {
+  font-size: 11px;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: rgba(22,33,62,.6);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.header-tab span { font-size: 13px; }
+.header-tab.is-active { color: var(--accent); border-color: var(--accent); background: rgba(212,165,116,.12); }
+
+.tab-button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 0;
+  position: relative;
+  transition: all var(--transition-speed) ease;
+}
+
+.tab-button:hover {
+  color: var(--accent);
+  background: rgba(212, 165, 116, 0.06);
+}
+
+.tab-button:active {
+  background: rgba(212, 165, 116, 0.12);
+  transform: scale(0.95);
+}
+
+.tab-button span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  transition: all var(--transition-speed) ease;
+}
+
+.tab-button strong {
+  font-size: 11px;
+  transition: all var(--transition-speed) ease;
+}
+
+.tab-button.is-active {
+  color: var(--text);
+  background: rgba(212, 165, 116, 0.13);
+}
+
+.tab-button.is-active span {
+  background: var(--accent);
+  color: #1a0f05;
+  transform: scale(1.05);
+}
+
+.tab-button.is-active strong {
+  color: var(--accent-strong);
+}
+
+/* 激活Tab下划线 */
+.tab-button.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: tabUnderline 0.3s ease-out;
+}
+
+@keyframes tabUnderline {
+  from { width: 0; opacity: 0; }
+  to { width: 24px; opacity: 1; }
+}
+
+/* Tab 内容过渡 */
+.tab-content-enter {
+  animation: fadeIn 0.35s ease-out;
+}
+
+/* 副行Tab - 更小更轻 */
+.tab-sub { font-size: 11px; padding: 2px 6px; opacity: 0.7; }
+.tab-sub span { font-size: 12px; }
+.tab-sub strong { font-size: 9px; }
+.tab-sub.is-active { opacity: 1; }
+.tab-sub.is-active::after { width: 16px; height: 2px; bottom: -1px; }
+
+/* -------------------- 移动端适配 9:16 -------------------- */
+@media (max-width: 414px) {
+  .app-shell {
+    padding: 0;
+  }
+
+  .phone-frame {
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .brand-lockup h1 {
+    font-size: 36px;
+  }
+
+  .battle-log {
+    height: 160px;
+  }
+
+  .toast {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+}
+
+/* ==================== Sprint 2 UI 增强 ==================== */
+
+/* --- 装备品质边框 --- */
+.equip-card.quality-rare {
+  border-color: #a855f7;
+  border-left: 3px solid #a855f7;
+}
+.equip-card.quality-good {
+  border-color: #3b82f6;
+  border-left: 3px solid #3b82f6;
+}
+.equip-card.quality-common {
+  border-color: #6b7280;
+  border-left: 3px solid #6b7280;
+}
+
+/* --- 战力颜色分级 --- */
+.power-high {
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 15px;
+}
+.power-mid {
+  color: #e0e0e0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.power-low {
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* --- 装备标签 --- */
+.equipped-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 700;
+}
+.unequipped-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(96, 165, 250, 0.12);
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* --- 装备属性预览 --- */
+.stat-preview {
+  font-size: 11px;
+  color: #4ade80;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* --- 装备操作区 --- */
+.equip-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- 卸下按钮 --- */
+.unequip-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.unequip-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+.unequip-btn:active {
+  background: rgba(239, 68, 68, 0.35);
+  transform: scale(0.97);
+}
+
+/* --- 装备选择下拉 --- */
+.equip-select {
+  background: rgba(96, 165, 250, 0.12);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.equip-select:hover {
+  background: rgba(96, 165, 250, 0.2);
+}
+
+/* --- 装备穿戴按钮 --- */
+.equip-wear-btn {
+  background: rgba(96, 165, 250, 0.15);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+}
+.equip-wear-btn:hover {
+  background: rgba(96, 165, 250, 0.25);
+}
+.equip-wear-btn:active {
+  background: rgba(96, 165, 250, 0.35);
+  transform: scale(0.97);
+}
+
+/* --- 弹窗内好汉列表 --- */
+.equip-modal-hero {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.equip-modal-hero:hover {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+/* --- 好汉装备图标 --- */
+.hero-equip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(212, 165, 116, 0.25);
+  color: #e8c97a;
+  font-size: 12px;
+  font-weight: 800;
+  margin-left: 6px;
+}
+
+/* --- 升星预览 --- */
+.starup-preview {
+  font-size: 10px;
+  color: #fbbf24;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+/* --- 小按钮通用样式 --- */
+.small-button {
+  padding: 4px 10px;
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: 6px;
+  background: rgba(212, 165, 116, 0.12);
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+.small-button:hover {
+  background: rgba(212, 165, 116, 0.22);
+  border-color: rgba(212, 165, 116, 0.45);
+}
+.small-button:active {
+  background: rgba(212, 165, 116, 0.32);
+  transform: scale(0.97);
+}
+
+/* --- 离线收益大按钮 --- */
+.idle-claim-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px 20px;
+  border: 2px solid rgba(251, 146, 60, 0.5);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.25), rgba(234, 88, 12, 0.2));
+  color: #fdba74;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all var(--transition-speed) ease;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.idle-claim-btn:hover {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.35), rgba(234, 88, 12, 0.3));
+  border-color: rgba(251, 146, 60, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(251, 146, 60, 0.2);
+}
+.idle-claim-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(251, 146, 60, 0.15);
+}
+
+/* --- 阶段推荐面板 --- */
+.stage-recommend {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: 8px;
+  background: rgba(251, 191, 36, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stage-recommend .stage-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stage-recommend .stage-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fbbf24;
+}
+.stage-recommend .stage-detail {
+  font-size: 13px;
+  color: #e0e0e0;
+}
+.stage-recommend .rec-power {
+  font-size: 13px;
+  color: #fb923c;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(251, 146, 60, 0.1);
+  border: 1px solid rgba(251, 146, 60, 0.2);
+}
+
+/* --- 建筑加成标签 --- */
+.building-bonus-tag {
+  font-size: 11px;
+  color: #c9e4b5;
+  background: rgba(127, 164, 106, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+/* --- 好汉面板操作区 --- */
+.hero-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* --- 好汉排序按钮 --- */
+.hero-sort-bar {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 8px;
+  flex-wrap: wrap;
+}
+.sort-btn {
+  padding: 4px 12px;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.04);
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+.sort-btn:hover { color: #ccc; border-color: #555; }
+.sort-btn.sort-active {
+  color: #fbbf24;
+  border-color: #fbbf24;
+  background: rgba(251,191,36,0.1);
+}
+
+/* --- 好汉上阵标签 --- */
+.hero-deployed-tag {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(251,191,36,0.18);
+  color: #fbbf24;
+  font-size: 10px;
+  font-weight: 700;
+}
+.hero-card { position: relative; }
+
+/* 横屏提示 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-shell::before {
+    content: "请旋转至竖屏";
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 22px;
+  }
+}
+
+/* ===== P0-BASE: 弹窗体系 ===== */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.modal-box {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 901;
+  background: var(--bg);
+  border-radius: 16px 16px 0 0;
+  padding: 20px 16px 24px;
+  max-height: 65vh;
+  overflow-y: auto;
+  animation: slideUp 300ms cubic-bezier(0.4,0,0.2,1);
+}
+.modal-box.anim-slide-up {
+  animation: slideDown 300ms cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px; right: 12px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #888;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  text-align: center;
+  color: var(--text);
+}
+.modal-body {
+  font-size: 13px;
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.modal-btn {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: #000;
+  transition: opacity 0.2s;
+}
+.modal-btn:hover { opacity: 0.85; }
+.modal-btn.primary-action { background: #fbbf24; color: #000; }
+.modal-btn.secondary-action { background: #374151; color: #e5e7eb; }
+.modal-btn.danger-action { background: #ef4444; color: #fff; }
+
+/* 胜利主题 */
+.modal-box.victory-theme { border-top: 3px solid #fbbf24; }
+.modal-box.victory-theme .modal-title { color: #4ade80; }
+/* 失败主题 */
+.modal-box.defeat-theme { border-top: 3px solid #ef4444; }
+.modal-box.defeat-theme .modal-title { color: #ef4444; }
+/* 警告主题 */
+.modal-box.warning-theme { border-top: 3px solid #fb923c; }
+.modal-box.warning-theme .modal-title { color: #fb923c; }
+/* 引导主题 */
+.modal-box.tutorial-theme { border-top: 3px solid #60a5fa; }
+.modal-box.tutorial-theme .modal-title { color: #60a5fa; }
+
+/* 弹窗内奖励列表 */
+.modal-rewards { display: flex; flex-direction: column; gap: 6px; }
+.modal-reward-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(255,255,255,0.05); border-radius: 6px; font-size: 13px; }
+
+/* 战力预警 banner */
+.power-warning {
+  padding: 8px 12px;
+  font-size: 12px;
+  text-align: center;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.power-warning.danger { background: rgba(239,68,68,0.15); color: #fca5a5; }
+.power-warning.caution { background: rgba(251,146,60,0.15); color: #fdba74; }
+.power-warning.safe { background: rgba(74,222,128,0.1); color: #86efac; }
+
+/* 战斗分隔线 */
+.battle-divider {
+  text-align: center;
+  color: #fbbf24;
+  font-size: 12px;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(251,191,36,0.3);
+  border-bottom: 1px dashed rgba(251,191,36,0.3);
+  margin: 8px 0;
+}
+
+/* 首页快捷入口 */
+.home-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0;
+}
+.home-shortcut-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 6px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid #374151;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #ccc;
+  transition: background 0.2s;
+}
+.home-shortcut-btn:hover { background: rgba(255,255,255,0.08); }
+.home-shortcut-btn .shortcut-icon { font-size: 22px; }
+
+/* 建筑概况 */
+.home-building-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #374151;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #aaa;
+}
+.home-building-summary strong { color: #fbbf24; }
+
+/* 战斗简报折叠 */
+.home-battle-brief {
+  border: 1px solid #374151;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.home-battle-brief summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #aaa;
+  user-select: none;
+}
+.home-battle-brief summary:hover { color: #fbbf24; }
+.home-battle-brief .brief-content {
+  padding: 0 12px 10px;
+  font-size: 11px;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* ===== 羁绊面板折叠 (Sprint 2 P1) ===== */
+.bond-section {
+  margin-bottom: 8px;
+}
+.bond-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #374151;
+  font-size: 13px;
+  color: #ccc;
+  user-select: none;
+  transition: background 0.2s ease;
+}
+.bond-section-header:hover {
+  background: rgba(255,255,255,0.06);
+}
+.bond-section-header.bond-expanded {
+  background: rgba(251,191,36,0.06);
+}
+.bond-section-arrow {
+  font-size: 10px;
+  color: #888;
+  transition: transform 0.3s ease;
+}
+.bond-section-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.bond-section-body.bond-section-open {
+  max-height: 2000px;
+}
+
+/* ===== 每日签到 (Sprint 2 P1) ===== */
+.checkin-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.checkin-day {
+  position: relative;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #374151;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.checkin-day.checkin-signed {
+  background: rgba(74,222,128,0.1);
+  border-color: #4ade80;
+}
+.checkin-day.checkin-today {
+  border-color: #fbbf24;
+  box-shadow: 0 0 8px rgba(251,191,36,0.3);
+}
+.checkin-day.checkin-future {
+  opacity: 0.35;
+}
+.checkin-day-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ccc;
+}
+.checkin-day.checkin-signed .checkin-day-num { color: #4ade80; }
+.checkin-day.checkin-today .checkin-day-num { color: #fbbf24; }
+.checkin-day-label {
+  font-size: 9px;
+  color: #666;
+  margin-top: 1px;
+}
+.checkin-day-reward {
+  font-size: 9px;
+  color: #888;
+  margin-top: 2px;
+}
+.checkin-mark {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 12px;
+  color: #4ade80;
+  font-weight: 800;
+}
+.checkin-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #fbbf24;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(251,191,36,0.08));
+  color: #fbbf24;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.checkin-btn:hover {
+  background: linear-gradient(135deg, rgba(251,191,36,0.3), rgba(251,191,36,0.15));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(251,191,36,0.2);
+}
+.checkin-btn:active {
+  transform: scale(0.97);
+}
+.checkin-done {
+  text-align: center;
+  color: #4ade80;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ===== P2-06 金币飘散 ===== */
+.coin-particle {
+  position: absolute;
+  font-size: 20px;
+  pointer-events: none;
+  animation: coinFloat 1.5s ease-out forwards;
+}
+
+@keyframes coinFloat {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+/* ============ 红点徽章 ============ */
+.badge-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 9px;
+  line-height: 1;
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  animation: badge-pop 0.3s ease;
+}
+@keyframes badge-pop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ============ 上下文Header按钮 ============ */
+.header-action-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.header-action-btn:active {
+  border-color: #fbbf24;
+  color: #fbbf24;
+  background: rgba(251,191,36,0.1);
+}
+
+/* ============ 首页CTA按钮 ============ */
+.home-cta-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 4px;
+}
+.home-cta-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* ============ 更多页卡片动效 ============ */
+.more-card {
+  transition: transform 0.15s, border-color 0.15s;
+}
+.more-card:active {
+  transform: scale(0.96);
+  border-color: #fbbf24;
+}
+
+/* ============ 飘字动画 ============ */
+@keyframes float-up {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.5); }
+  15% { opacity: 1; transform: translate(-50%, 0) scale(1.2); }
+  30% { transform: translate(-50%, -5px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -60px) scale(0.8); }
+}
+
+/* ============ 空状态 ============ */
+.empty-state {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: #fbbf24; }
+  50% { border-color: rgba(251,191,36,0.3); }
+}

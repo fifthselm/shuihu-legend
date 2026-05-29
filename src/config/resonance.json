@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.7.0",
+  "generated_at": "2026-05-21T10:44:48.952Z",
+  "resonance": [
+    {
+      "id": "resonance_01",
+      "order": 1,
+      "name": "百兽之王",
+      "type": "同类",
+      "condition": "2只猛兽",
+      "effect": "全队ATK+8%",
+      "note": "入门组合，猛兽玩家首选"
+    },
+    {
+      "id": "resonance_02",
+      "order": 2,
+      "name": "万马奔腾",
+      "type": "同类",
+      "condition": "2只神驹",
+      "effect": "全队SPD+10%，首回合先手概率+20%",
+      "note": "先手压制型"
+    },
+    {
+      "id": "resonance_03",
+      "order": 3,
+      "name": "百鸟朝凤",
+      "type": "同类",
+      "condition": "2只灵禽",
+      "effect": "全队暴击率+8%，暴击伤害+15%",
+      "note": "暴击流核心"
+    },
+    {
+      "id": "resonance_04",
+      "order": 4,
+      "name": "水漫金山",
+      "type": "同类",
+      "condition": "2只水灵",
+      "effect": "全队DEF+10%，每回合回复2%HP",
+      "note": "防御续航型"
+    },
+    {
+      "id": "resonance_05",
+      "order": 5,
+      "name": "万兽之王",
+      "type": "同类升级",
+      "condition": "3只猛兽",
+      "effect": "全队ATK+15%，每回合首击伤害+20%",
+      "note": "覆盖基础版，取高值"
+    },
+    {
+      "id": "resonance_06",
+      "order": 6,
+      "name": "千军万马",
+      "type": "同类升级",
+      "condition": "3只神驹",
+      "effect": "全队SPD+18%，前2回合行动速度翻倍",
+      "note": "速度极限流"
+    },
+    {
+      "id": "resonance_07",
+      "order": 7,
+      "name": "凤凰涅槃",
+      "type": "同类升级",
+      "condition": "3只灵禽",
+      "effect": "全队暴击率+15%，死亡好汉50%概率复活（每场1次）",
+      "note": "复活机制，高价值"
+    },
+    {
+      "id": "resonance_08",
+      "order": 8,
+      "name": "龙王归位",
+      "type": "同类升级",
+      "condition": "3只水灵",
+      "effect": "全队DEF+18%，水战关卡全属性额外+20%",
+      "note": "水战特化，推图利器"
+    },
+    {
+      "id": "resonance_09",
+      "order": 9,
+      "name": "鹰虎同盟",
+      "type": "异类",
+      "condition": "1猛兽+1灵禽",
+      "effect": "全队ATK+10%，暴击+5%",
+      "note": "攻暴双加，新手友好"
+    },
+    {
+      "id": "resonance_10",
+      "order": 10,
+      "name": "龙腾虎跃",
+      "type": "异类",
+      "condition": "1猛兽+1水灵",
+      "effect": "全队ATK+8%，DEF+8%，HP+5%",
+      "note": "均衡型，万金油组合"
+    },
+    {
+      "id": "resonance_11",
+      "order": 11,
+      "name": "天马行空",
+      "type": "异类",
+      "condition": "1神驹+1灵禽",
+      "effect": "全队SPD+15%，闪避+8%",
+      "note": "速度闪避流"
+    },
+    {
+      "id": "resonance_12",
+      "order": 12,
+      "name": "铁骑渡江",
+      "type": "异类",
+      "condition": "1神驹+1水灵",
+      "effect": "全队SPD+8%，DEF+12%",
+      "note": "高防速度型"
+    },
+    {
+      "id": "resonance_13",
+      "order": 13,
+      "name": "飞禽走兽",
+      "type": "异类",
+      "condition": "1猛兽+1神驹+1灵禽",
+      "effect": "全队ATK+12%，SPD+10%",
+      "note": "三灵凑齐，中期目标"
+    },
+    {
+      "id": "resonance_14",
+      "order": 14,
+      "name": "水陆大军",
+      "type": "异类",
+      "condition": "1猛兽+1水灵+1神驹",
+      "effect": "全队DEF+12%，HP+10%",
+      "note": "肉盾流核心"
+    },
+    {
+      "id": "resonance_15",
+      "order": 15,
+      "name": "海天一色",
+      "type": "异类",
+      "condition": "1灵禽+1水灵+1神驹",
+      "effect": "全队SPD+15%，暴击+8%，回复+5%",
+      "note": "三灵均衡型"
+    },
+    {
+      "id": "resonance_16",
+      "order": 16,
+      "name": "四灵归一",
+      "type": "异类",
+      "condition": "4种类型各1只",
+      "effect": "全队全属性+12%，解锁隐藏技能「四灵阵」",
+      "note": "终极组合目标，隐藏技能"
+    },
+    {
+      "id": "resonance_17",
+      "order": 17,
+      "name": "四海龙王",
+      "type": "传奇",
+      "condition": "3只神品宠物+至少1只水灵",
+      "effect": "全队全属性+18%，开场「龙王护盾」减伤30%持续3回合",
+      "note": "需要3只神品，后期追求"
+    },
+    {
+      "id": "resonance_18",
+      "order": 18,
+      "name": "百兽朝凤",
+      "type": "传奇",
+      "condition": "3只神品宠物+至少1只灵禽",
+      "effect": "全队ATK+25%，每回合随机1好汉释放「凤火」额外伤害",
+      "note": "极致输出型"
+    },
+    {
+      "id": "resonance_19",
+      "order": 19,
+      "name": "龙虎风云",
+      "type": "传奇",
+      "condition": "3只神品宠物+至少1只猛兽",
+      "effect": "全队ATK+20%，DEF+15%，暴击伤害+30%",
+      "note": "攻防一体型"
+    },
+    {
+      "id": "resonance_20",
+      "order": 20,
+      "name": "天下无双",
+      "type": "传奇",
+      "condition": "5只全神品宠物",
+      "effect": "全队全属性+25%，每回合随机触发1种四灵效果",
+      "note": "全图鉴毕业目标"
+    }
+  ]
+}

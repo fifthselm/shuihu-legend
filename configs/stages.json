@@ -1,0 +1,192 @@
+{
+  "configVersion": "v1.7.0-mvp",
+  "generatedFrom": "关卡难度曲线",
+  "stages": [
+    {
+      "id": "stage_001",
+      "order": 1,
+      "chapter": "第一章：入伙梁山",
+      "name": "入伙梁山 1",
+      "type": "教程",
+      "sourceRange": "1-10",
+      "recommendedPower": 500,
+      "enemyTeam": [
+        {
+          "id": "enemy_liangshan_scout_001",
+          "name": "梁山喽啰",
+          "level": 1,
+          "power": 400,
+          "stats": {
+            "hp": 1200,
+            "attack": 110,
+            "defense": 55,
+            "speed": 45
+          },
+          "skills": [
+            {
+              "name": "挥砍",
+              "cooldownTurns": 0,
+              "damageRate": 1
+            }
+          ]
+        }
+      ],
+      "rewards": {
+        "firstClear": {
+          "silver": 3000,
+          "heroExp": 120,
+          "itemIds": [
+            "equip_common_weapon_001"
+          ]
+        },
+        "repeat": {
+          "silver": 600,
+          "heroExp": 30
+        },
+        "normalDropQuality": "凡品",
+        "bossDropQuality": "良品"
+      },
+      "unlocks": [
+        {
+          "type": "hero",
+          "heroId": "lu_zhishen",
+          "note": "必定通关，解锁鲁智深"
+        }
+      ]
+    }
+  ],
+  "ranges": [
+    {
+      "id": "stage_range_01",
+      "range": "1-10",
+      "chapter": "第一章：入伙梁山",
+      "recommendedPower": 500,
+      "enemyAveragePower": 400,
+      "type": "教程",
+      "normalDropQuality": "凡品",
+      "bossDropQuality": "良品",
+      "clearRewardNote": "必定通关，解锁鲁智深"
+    },
+    {
+      "id": "stage_range_02",
+      "range": "11-20",
+      "chapter": "第一章",
+      "recommendedPower": 2000,
+      "enemyAveragePower": 1800,
+      "type": "主线",
+      "normalDropQuality": "良品",
+      "bossDropQuality": "精品",
+      "clearRewardNote": "解锁「酒馆」建筑"
+    },
+    {
+      "id": "stage_range_03",
+      "range": "21-30",
+      "chapter": "第一章末/第二章初",
+      "recommendedPower": 5000,
+      "enemyAveragePower": 4500,
+      "type": "主线",
+      "normalDropQuality": "良品",
+      "bossDropQuality": "精品",
+      "clearRewardNote": "解锁铁匠铺Lv.2"
+    },
+    {
+      "id": "stage_range_04",
+      "range": "31-50",
+      "chapter": "第二章：三打祝家庄",
+      "recommendedPower": 12000,
+      "enemyAveragePower": 11000,
+      "type": "主线+剧情",
+      "normalDropQuality": "精品",
+      "bossDropQuality": "极品",
+      "clearRewardNote": "解锁杨雄、石秀"
+    },
+    {
+      "id": "stage_range_05",
+      "range": "51-70",
+      "chapter": "第三章：智取大名府",
+      "recommendedPower": 30000,
+      "enemyAveragePower": 28000,
+      "type": "主线+策略",
+      "normalDropQuality": "精品",
+      "bossDropQuality": "极品",
+      "clearRewardNote": "解锁卢俊义碎片×10"
+    },
+    {
+      "id": "stage_range_06",
+      "range": "71-90",
+      "chapter": "第四章：攻打高唐州",
+      "recommendedPower": 65000,
+      "enemyAveragePower": 60000,
+      "type": "精英",
+      "normalDropQuality": "极品",
+      "bossDropQuality": "传说",
+      "clearRewardNote": "解锁公孙胜"
+    },
+    {
+      "id": "stage_range_07",
+      "range": "91-110",
+      "chapter": "第五章：曾头市",
+      "recommendedPower": 120000,
+      "enemyAveragePower": 115000,
+      "type": "精英",
+      "normalDropQuality": "极品",
+      "bossDropQuality": "传说",
+      "clearRewardNote": "解锁花荣+天罡套碎片"
+    },
+    {
+      "id": "stage_range_08",
+      "range": "111-130",
+      "chapter": "第六章：两赢童贯",
+      "recommendedPower": 220000,
+      "enemyAveragePower": 210000,
+      "type": "史诗",
+      "normalDropQuality": "传说",
+      "bossDropQuality": "传说",
+      "clearRewardNote": "解锁关胜+神话装备"
+    },
+    {
+      "id": "stage_range_09",
+      "range": "131-150",
+      "chapter": "第七章：三败高俅",
+      "recommendedPower": 400000,
+      "enemyAveragePower": 380000,
+      "type": "史诗",
+      "normalDropQuality": "传说",
+      "bossDropQuality": "神话",
+      "clearRewardNote": "开放全部好汉招募"
+    },
+    {
+      "id": "stage_range_10",
+      "range": "151-180",
+      "chapter": "第八章：征讨方腊",
+      "recommendedPower": 700000,
+      "enemyAveragePower": 680000,
+      "type": "传说",
+      "normalDropQuality": "神话",
+      "bossDropQuality": "水浒神兵",
+      "clearRewardNote": "多结局解锁"
+    },
+    {
+      "id": "stage_range_11",
+      "range": "181-200",
+      "chapter": "隐藏关卡区",
+      "recommendedPower": 1000000,
+      "enemyAveragePower": 950000,
+      "type": "隐藏挑战",
+      "normalDropQuality": "神话",
+      "bossDropQuality": "水浒神兵",
+      "clearRewardNote": "需满足特殊条件解锁"
+    },
+    {
+      "id": "stage_range_12",
+      "range": "201+",
+      "chapter": "无限挑战模式",
+      "recommendedPower": 0,
+      "enemyAveragePower": 0,
+      "type": "无限",
+      "normalDropQuality": "神话+",
+      "bossDropQuality": "水浒神兵+",
+      "clearRewardNote": "天下英雄会积分"
+    }
+  ]
+}

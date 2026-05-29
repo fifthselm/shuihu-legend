@@ -1,0 +1,938 @@
+{
+  "configVersion": "v1.7.0-mvp",
+  "generatedFrom": "经济平衡表 + 银两回收渠道 + 将魂投放来源 + 碎片多渠道闭环",
+  "startingResources": {
+    "silver": 5000,
+    "hero_soul": 0,
+    "wine_meat": 20,
+    "refine_stone": 0,
+    "advanced_refine_stone": 0
+  },
+  "resources": [
+    {
+      "id": "silver",
+      "name": "银两",
+      "type": "主要货币",
+      "mainSources": [
+        "挂机",
+        "任务",
+        "出售装备"
+      ],
+      "mainSinks": [
+        "好汉升级",
+        "建筑升级",
+        "抽卡"
+      ],
+      "dailyEstimateNormal": {
+        "min": 50000,
+        "max": 200000
+      },
+      "dailyEstimateHeavy": {
+        "min": 300000,
+        "max": 500000
+      },
+      "scarcity": "丰富",
+      "note": "不可跨账号转移"
+    },
+    {
+      "id": "hero_soul",
+      "name": "将魂",
+      "type": "稀有货币",
+      "mainSources": [
+        "分解天罡好汉",
+        "排行榜"
+      ],
+      "mainSinks": [
+        "好汉升星",
+        "技能觉醒"
+      ],
+      "dailyEstimateNormal": {
+        "min": 10,
+        "max": 50
+      },
+      "dailyEstimateHeavy": {
+        "min": 100,
+        "max": 300
+      },
+      "scarcity": "稀缺",
+      "note": "核心稀缺资源"
+    },
+    {
+      "id": "wine_meat",
+      "name": "酒肉",
+      "type": "消耗品",
+      "mainSources": [
+        "每日签到",
+        "副本掉落"
+      ],
+      "mainSinks": [
+        "好汉技能升级"
+      ],
+      "dailyEstimateNormal": {
+        "min": 50,
+        "max": 100
+      },
+      "dailyEstimateHeavy": {
+        "min": 200,
+        "max": 400
+      },
+      "scarcity": "适中",
+      "note": ""
+    },
+    {
+      "id": "refine_stone",
+      "name": "洗炼石",
+      "type": "道具",
+      "mainSources": [
+        "挂机",
+        "任务",
+        "活动"
+      ],
+      "mainSinks": [
+        "装备基础洗炼"
+      ],
+      "dailyEstimateNormal": {
+        "min": 20,
+        "max": 40
+      },
+      "dailyEstimateHeavy": {
+        "min": 80,
+        "max": 150
+      },
+      "scarcity": "适中",
+      "note": ""
+    },
+    {
+      "id": "advanced_refine_stone",
+      "name": "高级洗炼石",
+      "type": "高级道具",
+      "mainSources": [
+        "活动",
+        "排行榜"
+      ],
+      "mainSinks": [
+        "必出紫色以上词条"
+      ],
+      "dailyEstimateNormal": {
+        "min": 3,
+        "max": 8
+      },
+      "dailyEstimateHeavy": {
+        "min": 15,
+        "max": 30
+      },
+      "scarcity": "较稀缺",
+      "note": "比普通洗炼石贵5倍"
+    },
+    {
+      "id": "resource_006",
+      "name": "套装洗炼石",
+      "type": "稀有道具",
+      "mainSources": [
+        "活动",
+        "排行榜TOP奖励"
+      ],
+      "mainSinks": [
+        "套装类型重置"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 1
+      },
+      "dailyEstimateHeavy": {
+        "min": 1,
+        "max": 3
+      },
+      "scarcity": "极稀缺",
+      "note": "每周最多获得3个"
+    },
+    {
+      "id": "resource_007",
+      "name": "突破丹",
+      "type": "进阶材料",
+      "mainSources": [
+        "副本掉落",
+        "排行榜"
+      ],
+      "mainSinks": [
+        "装备品质突破"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 2
+      },
+      "dailyEstimateHeavy": {
+        "min": 3,
+        "max": 8
+      },
+      "scarcity": "稀缺",
+      "note": "分传说/神话等级"
+    },
+    {
+      "id": "resource_008",
+      "name": "威望",
+      "type": "竞技货币",
+      "mainSources": [
+        "PVP胜利",
+        "公会战"
+      ],
+      "mainSinks": [
+        "称号",
+        "外观"
+      ],
+      "dailyEstimateNormal": {
+        "min": 50,
+        "max": 200
+      },
+      "dailyEstimateHeavy": {
+        "min": 500,
+        "max": 1000
+      },
+      "scarcity": "适中",
+      "note": ""
+    },
+    {
+      "id": "resource_009",
+      "name": "挂机银两产出曲线（PLACEHOLDER）",
+      "type": null,
+      "mainSources": [],
+      "mainSinks": [],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_010",
+      "name": "玩家等级",
+      "type": "基础挂机/小时",
+      "mainSources": [
+        "建筑加成(+%)"
+      ],
+      "mainSinks": [
+        "月卡加成(+%)"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 8,
+        "max": 8
+      },
+      "scarcity": "12小时离线收入(×0.6)",
+      "note": ""
+    },
+    {
+      "id": "resource_011",
+      "name": 10,
+      "type": 2000,
+      "mainSources": [
+        "+20%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 3600,
+        "max": 3600
+      },
+      "dailyEstimateHeavy": {
+        "min": 19200,
+        "max": 19200
+      },
+      "scarcity": 17280,
+      "note": ""
+    },
+    {
+      "id": "resource_012",
+      "name": 20,
+      "type": 5000,
+      "mainSources": [
+        "+35%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 10125,
+        "max": 10125
+      },
+      "dailyEstimateHeavy": {
+        "min": 54000,
+        "max": 54000
+      },
+      "scarcity": 48600,
+      "note": ""
+    },
+    {
+      "id": "resource_013",
+      "name": 30,
+      "type": 12000,
+      "mainSources": [
+        "+50%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 27000,
+        "max": 27000
+      },
+      "dailyEstimateHeavy": {
+        "min": 144000,
+        "max": 144000
+      },
+      "scarcity": 129600,
+      "note": ""
+    },
+    {
+      "id": "resource_014",
+      "name": 40,
+      "type": 25000,
+      "mainSources": [
+        "+65%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 61875,
+        "max": 61875
+      },
+      "dailyEstimateHeavy": {
+        "min": 330000,
+        "max": 330000
+      },
+      "scarcity": 297000,
+      "note": ""
+    },
+    {
+      "id": "resource_015",
+      "name": 50,
+      "type": 50000,
+      "mainSources": [
+        "+80%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 135000,
+        "max": 135000
+      },
+      "dailyEstimateHeavy": {
+        "min": 720000,
+        "max": 720000
+      },
+      "scarcity": 648000,
+      "note": ""
+    },
+    {
+      "id": "resource_016",
+      "name": 60,
+      "type": 90000,
+      "mainSources": [
+        "+95%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 263250,
+        "max": 263250
+      },
+      "dailyEstimateHeavy": {
+        "min": 1404000,
+        "max": 1404000
+      },
+      "scarcity": 1263600,
+      "note": ""
+    },
+    {
+      "id": "resource_017",
+      "name": 80,
+      "type": 160000,
+      "mainSources": [
+        "+110%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 504000,
+        "max": 504000
+      },
+      "dailyEstimateHeavy": {
+        "min": 2688000,
+        "max": 2688000
+      },
+      "scarcity": 2419200,
+      "note": ""
+    },
+    {
+      "id": "resource_018",
+      "name": 100,
+      "type": 250000,
+      "mainSources": [
+        "+120%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 825000,
+        "max": 825000
+      },
+      "dailyEstimateHeavy": {
+        "min": 4400000,
+        "max": 4400000
+      },
+      "scarcity": 3960000,
+      "note": ""
+    },
+    {
+      "id": "resource_019",
+      "name": 120,
+      "type": 400000,
+      "mainSources": [
+        "+130%"
+      ],
+      "mainSinks": [
+        "+50%"
+      ],
+      "dailyEstimateNormal": {
+        "min": 1379998,
+        "max": 1379998
+      },
+      "dailyEstimateHeavy": {
+        "min": 7359992,
+        "max": 7359992
+      },
+      "scarcity": 6623992,
+      "note": ""
+    },
+    {
+      "id": "resource_020",
+      "name": "主要消耗项银两标准（PLACEHOLDER）",
+      "type": null,
+      "mainSources": [],
+      "mainSinks": [],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_021",
+      "name": "消耗项目",
+      "type": "等级区间",
+      "mainSources": [
+        "单次消耗（银两）"
+      ],
+      "mainSinks": [
+        "备注"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_022",
+      "name": "好汉升级（每级）",
+      "type": "Lv.1~30",
+      "mainSources": [
+        "1,000~5,000"
+      ],
+      "mainSinks": [
+        "线性增长"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_023",
+      "name": "好汉升级（每级）",
+      "type": "Lv.31~60",
+      "mainSources": [
+        "8,000~30,000"
+      ],
+      "mainSinks": [
+        "指数增长"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_024",
+      "name": "好汉升级（每级）",
+      "type": "Lv.61~120",
+      "mainSources": [
+        "50,000~200,000"
+      ],
+      "mainSinks": [
+        "大幅跃升"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_025",
+      "name": "技能升级",
+      "type": "Lv.1~5",
+      "mainSources": [
+        "酒肉×50（无银两）"
+      ],
+      "mainSinks": [],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_026",
+      "name": "装备基础洗炼",
+      "type": "任意",
+      "mainSources": [
+        "洗炼石×1"
+      ],
+      "mainSinks": [],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_027",
+      "name": "装备突破（精→极）",
+      "type": "Lv.60",
+      "mainSources": [
+        "50,000"
+      ],
+      "mainSinks": [
+        "需突破丹"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_028",
+      "name": "装备突破（极→传说）",
+      "type": "Lv.100",
+      "mainSources": [
+        "200,000"
+      ],
+      "mainSinks": [],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_029",
+      "name": "装备突破（传→神话）",
+      "type": "Lv.120",
+      "mainSources": [
+        "500,000"
+      ],
+      "mainSinks": [],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_030",
+      "name": "建筑升级（聚义厅）",
+      "type": "Lv.1→2",
+      "mainSources": [
+        "1,000"
+      ],
+      "mainSinks": [],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_031",
+      "name": "建筑升级（聚义厅）",
+      "type": "Lv.5→6",
+      "mainSources": [
+        "50,000"
+      ],
+      "mainSinks": [
+        "指数增长"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_032",
+      "name": "建筑升级（聚义厅）",
+      "type": "Lv.9→10",
+      "mainSources": [
+        "500,000"
+      ],
+      "mainSinks": [
+        "最终级"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    },
+    {
+      "id": "resource_033",
+      "name": "好汉升星（地煞→天罡）",
+      "type": "任意",
+      "mainSources": [
+        "将魂×100"
+      ],
+      "mainSinks": [
+        "同名碎片合成"
+      ],
+      "dailyEstimateNormal": {
+        "min": 0,
+        "max": 0
+      },
+      "dailyEstimateHeavy": {
+        "min": 0,
+        "max": 0
+      },
+      "scarcity": null,
+      "note": ""
+    }
+  ],
+  "sinks": {
+    "silver": [
+      {
+        "id": "silver_sink_001",
+        "name": "装备重铸锁定费",
+        "cost": "锁定1条=5000，每增1条×5",
+        "limit": "单次重铸",
+        "purpose": "递增费用迫使取舍",
+        "dailyEstimate": "1万~10万"
+      },
+      {
+        "id": "silver_sink_002",
+        "name": "银两兑换将魂",
+        "cost": "100,000=将魂×10",
+        "limit": "每日限10次",
+        "purpose": "将魂补充+回收",
+        "dailyEstimate": "0~100万"
+      },
+      {
+        "id": "silver_sink_003",
+        "name": "银两兑换兽肉",
+        "cost": "20,000=兽肉×5",
+        "limit": "每日限5次",
+        "purpose": "宠物养成消耗",
+        "dailyEstimate": "0~10万"
+      },
+      {
+        "id": "silver_sink_004",
+        "name": "聚义堂银两买碎片",
+        "cost": "500,000=随机天罡碎片×1",
+        "limit": "每周限3次",
+        "purpose": "高端回收+碎片驱动",
+        "dailyEstimate": "~21.5万/天"
+      },
+      {
+        "id": "silver_sink_005",
+        "name": "梁山宴会",
+        "cost": "200,000/次",
+        "limit": "每周1次",
+        "purpose": "社交buff+银两回收",
+        "dailyEstimate": "~2.85万/天"
+      },
+      {
+        "id": "silver_sink_006",
+        "name": "加速建造",
+        "cost": "等级²×100",
+        "limit": "无限(递增)",
+        "purpose": "跳过等待时间",
+        "dailyEstimate": "视需求"
+      },
+      {
+        "id": "silver_sink_007",
+        "name": "通胀检测",
+        "cost": "目标:Lv.120流通比>20:1降至2:1~5:1",
+        "limit": "",
+        "purpose": "",
+        "dailyEstimate": ""
+      }
+    ]
+  },
+  "sources": {
+    "heroSoul": [
+      {
+        "id": "soul_source_001",
+        "name": "每日签到",
+        "yield": "7/14/21/28天各+10~30",
+        "frequency": "每日",
+        "dailyAverage": "~8",
+        "note": "月度~240"
+      },
+      {
+        "id": "soul_source_002",
+        "name": "好汉传记副本",
+        "yield": "首通+20/重复+5",
+        "frequency": "每日3次",
+        "dailyAverage": "15~60",
+        "note": "随解锁增加"
+      },
+      {
+        "id": "soul_source_003",
+        "name": "公会商店",
+        "yield": "100公会币=20将魂",
+        "frequency": "周限3次",
+        "dailyAverage": "~9",
+        "note": "需公会活跃"
+      },
+      {
+        "id": "soul_source_004",
+        "name": "江湖偶遇事件",
+        "yield": "特定事件奖励",
+        "frequency": "随机",
+        "dailyAverage": "~5",
+        "note": "视选择"
+      },
+      {
+        "id": "soul_source_005",
+        "name": "PVE精英关卡",
+        "yield": "5~10/关",
+        "frequency": "每日3次",
+        "dailyAverage": "15~30",
+        "note": "难度递增"
+      },
+      {
+        "id": "soul_source_006",
+        "name": "分解好汉",
+        "yield": "天罡碎片×1=50",
+        "frequency": "不限",
+        "dailyAverage": "视库存",
+        "note": "主要来源"
+      },
+      {
+        "id": "soul_source_007",
+        "name": "月度活动",
+        "yield": "200~500/次",
+        "frequency": "每月2次",
+        "dailyAverage": "~20",
+        "note": "参与度"
+      },
+      {
+        "id": "soul_source_008",
+        "name": "银两兑换",
+        "yield": "10万银两=10将魂",
+        "frequency": "日限10次",
+        "dailyAverage": "0~100",
+        "note": "银两富裕"
+      },
+      {
+        "id": "soul_source_009",
+        "name": "综合",
+        "yield": "轻度50~80|活跃100~180|重度200~350",
+        "frequency": "",
+        "dailyAverage": "",
+        "note": ""
+      },
+      {
+        "id": "soul_source_010",
+        "name": "6星周期",
+        "yield": "轻度~625天|活跃~280天|重度~145天",
+        "frequency": "",
+        "dailyAverage": "",
+        "note": ""
+      }
+    ],
+    "heroShards": [
+      {
+        "id": "shard_source_001",
+        "name": "签到第30天",
+        "tiangangPerTime": "20(定向)",
+        "dishaPerTime": "-",
+        "frequency": "每月1次",
+        "monthlyTiangang": "20",
+        "note": "可选目标"
+      },
+      {
+        "id": "shard_source_002",
+        "name": "每章首通",
+        "tiangangPerTime": "30(随机)",
+        "dishaPerTime": "50(随机)",
+        "frequency": "每章1次/聚义重置",
+        "monthlyTiangang": "240(一次性)",
+        "note": "8章"
+      },
+      {
+        "id": "shard_source_003",
+        "name": "传记副本",
+        "tiangangPerTime": "30(专属)",
+        "dishaPerTime": "-",
+        "frequency": "每好汉1次",
+        "monthlyTiangang": "1080(一次性)",
+        "note": "36天罡"
+      },
+      {
+        "id": "shard_source_004",
+        "name": "PVE精英",
+        "tiangangPerTime": "5(随机)",
+        "dishaPerTime": "10(随机)",
+        "frequency": "每日3次",
+        "monthlyTiangang": "450",
+        "note": "日常稳定"
+      },
+      {
+        "id": "shard_source_005",
+        "name": "公会商店",
+        "tiangangPerTime": "10(随机)",
+        "dishaPerTime": "20(随机)",
+        "frequency": "周限2次",
+        "monthlyTiangang": "80",
+        "note": "500公会币"
+      },
+      {
+        "id": "shard_source_006",
+        "name": "聚义堂商店",
+        "tiangangPerTime": "10(500k银两)",
+        "dishaPerTime": "-",
+        "frequency": "周限3次",
+        "monthlyTiangang": "120",
+        "note": "银两驱动"
+      },
+      {
+        "id": "shard_source_007",
+        "name": "活动兑换",
+        "tiangangPerTime": "20(定向)",
+        "dishaPerTime": "30(定向)",
+        "frequency": "每月",
+        "monthlyTiangang": "20",
+        "note": "限时定向"
+      },
+      {
+        "id": "shard_source_008",
+        "name": "传闻板投稿",
+        "tiangangPerTime": "5(精选)",
+        "dishaPerTime": "-",
+        "frequency": "周限1次",
+        "monthlyTiangang": "20",
+        "note": "社区激励"
+      },
+      {
+        "id": "shard_source_009",
+        "name": "活跃零氪月均",
+        "tiangangPerTime": "不含首通~690/月|含首通~1770(首月)",
+        "dishaPerTime": "",
+        "frequency": "",
+        "monthlyTiangang": "",
+        "note": ""
+      },
+      {
+        "id": "shard_source_010",
+        "name": "凑齐6星",
+        "tiangangPerTime": "约3个月(活跃零氪)",
+        "dishaPerTime": "",
+        "frequency": "",
+        "monthlyTiangang": "",
+        "note": ""
+      }
+    ]
+  }
+}

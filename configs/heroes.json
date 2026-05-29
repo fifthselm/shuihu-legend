@@ -1,0 +1,1732 @@
+{
+  "configVersion": "v1.7.0-mvp",
+  "generatedFrom": "好汉属性数值 + 36天罡技能速查",
+  "starterHeroIds": [
+    "song_jiang",
+    "lin_chong",
+    "lu_zhishen"
+  ],
+  "heroes": [
+    {
+      "id": "song_jiang",
+      "sourceNo": 1,
+      "name": "宋江",
+      "rarity": "天罡★★★",
+      "role": "指挥/辅助",
+      "unlock": {
+        "type": "starter_pool"
+      },
+      "baseStats": {
+        "force": 520,
+        "constitution": 580,
+        "intellect": 680,
+        "charisma": 780,
+        "hp": 5800,
+        "attack": 520,
+        "defense": 339,
+        "speed": 148,
+        "power": 1022
+      },
+      "growthPerLevel": 12,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1960,
+        "constitution": 1876,
+        "intellect": 1904,
+        "skillPowerCap": 7840
+      },
+      "skills": {
+        "active": {
+          "name": "及时雨",
+          "description": "全队回复15%生命+2人行动力+1",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "仁义之师",
+          "description": "每有好汉死亡，全队攻击+5%（叠加5层）"
+        }
+      }
+    },
+    {
+      "id": "lu_junyi",
+      "sourceNo": 2,
+      "name": "卢俊义",
+      "rarity": "天罡★★★",
+      "role": "单体输出",
+      "unlock": {
+        "type": "starter_pool"
+      },
+      "baseStats": {
+        "force": 820,
+        "constitution": 750,
+        "intellect": 400,
+        "charisma": 450,
+        "hp": 7500,
+        "attack": 820,
+        "defense": 461,
+        "speed": 86,
+        "power": 1138
+      },
+      "growthPerLevel": 14.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2560,
+        "constitution": 2316,
+        "intellect": 1879,
+        "skillPowerCap": 10240
+      },
+      "skills": {
+        "active": {
+          "name": "玉麒麟一刀",
+          "description": "单体武力×350%，必定暴击",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "河北第一枪",
+          "description": "普攻30%概率连击"
+        }
+      }
+    },
+    {
+      "id": "wu_yong",
+      "sourceNo": 3,
+      "name": "吴用",
+      "rarity": "天罡★★★",
+      "role": "控制/辅助",
+      "unlock": {
+        "type": "starter_pool"
+      },
+      "baseStats": {
+        "force": 380,
+        "constitution": 420,
+        "intellect": 880,
+        "charisma": 560,
+        "hp": 4200,
+        "attack": 380,
+        "defense": 246,
+        "speed": 138,
+        "power": 877
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1940,
+        "constitution": 1824,
+        "intellect": 2205,
+        "skillPowerCap": 7760
+      },
+      "skills": {
+        "active": {
+          "name": "智取生辰纲",
+          "description": "2名敌方混乱2回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 5
+          }
+        },
+        "passive": {
+          "name": "足智多谋",
+          "description": "技能冷却速度+20%"
+        }
+      }
+    },
+    {
+      "id": "gongsun_sheng",
+      "sourceNo": 4,
+      "name": "公孙胜",
+      "rarity": "天罡★★★",
+      "role": "法术输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 350,
+        "constitution": 440,
+        "intellect": 920,
+        "charisma": 480,
+        "hp": 4400,
+        "attack": 350,
+        "defense": 251,
+        "speed": 131,
+        "power": 866
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1970,
+        "constitution": 1898,
+        "intellect": 2297,
+        "skillPowerCap": 7880
+      },
+      "skills": {
+        "active": {
+          "name": "呼风唤雨",
+          "description": "全体敌方智谋×200%，30%眩晕1回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "道法自然",
+          "description": "每回合全体回复2%生命"
+        }
+      }
+    },
+    {
+      "id": "guan_sheng",
+      "sourceNo": 5,
+      "name": "关胜",
+      "rarity": "天罡★★★",
+      "role": "坦克/输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 800,
+        "constitution": 820,
+        "intellect": 420,
+        "charisma": 400,
+        "hp": 8200,
+        "attack": 800,
+        "defense": 489,
+        "speed": 82,
+        "power": 1157
+      },
+      "growthPerLevel": 14,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2480,
+        "constitution": 2332,
+        "intellect": 1848,
+        "skillPowerCap": 9920
+      },
+      "skills": {
+        "active": {
+          "name": "青龙偃月",
+          "description": "前2排敌方武力×220%，自身防御+20%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "虎将之威",
+          "description": "体质超过敌方均值时攻击+5%/百点"
+        }
+      }
+    },
+    {
+      "id": "lin_chong",
+      "sourceNo": 6,
+      "name": "林冲",
+      "rarity": "天罡★★★",
+      "role": "爆发输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 850,
+        "constitution": 700,
+        "intellect": 380,
+        "charisma": 420,
+        "hp": 7000,
+        "attack": 850,
+        "defense": 443,
+        "speed": 81,
+        "power": 1120
+      },
+      "growthPerLevel": 14.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2590,
+        "constitution": 2266,
+        "intellect": 1859,
+        "skillPowerCap": 10360
+      },
+      "skills": {
+        "active": {
+          "name": "豹子头发威",
+          "description": "3层怒气后：单体武力×400%",
+          "cooldown": {
+            "type": "rage",
+            "turns": null
+          }
+        },
+        "passive": {
+          "name": "忍辱含冤",
+          "description": "受击积累怒气，满后普攻+150%"
+        }
+      }
+    },
+    {
+      "id": "qin_ming",
+      "sourceNo": 7,
+      "name": "秦明",
+      "rarity": "天罡★★★",
+      "role": "AOE输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 760,
+        "constitution": 680,
+        "intellect": 410,
+        "charisma": 380,
+        "hp": 6800,
+        "attack": 760,
+        "defense": 420,
+        "speed": 78,
+        "power": 1054
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2380,
+        "constitution": 2138,
+        "intellect": 1787,
+        "skillPowerCap": 9520
+      },
+      "skills": {
+        "active": {
+          "name": "霹雳火横冲",
+          "description": "全体敌方武力×150%+灼烧3回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "急先锋",
+          "description": "战斗开始速度+30%"
+        }
+      }
+    },
+    {
+      "id": "huyan_zhuo",
+      "sourceNo": 8,
+      "name": "呼延灼",
+      "rarity": "天罡★★★",
+      "role": "连击输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 780,
+        "constitution": 720,
+        "intellect": 390,
+        "charisma": 360,
+        "hp": 7200,
+        "attack": 780,
+        "defense": 441,
+        "speed": 74,
+        "power": 1076
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2400,
+        "constitution": 2178,
+        "intellect": 1767,
+        "skillPowerCap": 9600
+      },
+      "skills": {
+        "active": {
+          "name": "双鞭连击",
+          "description": "随机目标5次×武力×80%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "双鞭神将",
+          "description": "暴击伤害+40%"
+        }
+      }
+    },
+    {
+      "id": "hua_rong",
+      "sourceNo": 9,
+      "name": "花荣",
+      "rarity": "天罡★★★",
+      "role": "远程精准",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 750,
+        "constitution": 640,
+        "intellect": 420,
+        "charisma": 460,
+        "hp": 6400,
+        "attack": 750,
+        "defense": 401,
+        "speed": 89,
+        "power": 1047
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2310,
+        "constitution": 2044,
+        "intellect": 1745,
+        "skillPowerCap": 9240
+      },
+      "skills": {
+        "active": {
+          "name": "神箭穿云",
+          "description": "无视防御×300%+目标减速50%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "百步穿杨",
+          "description": "暴击率+25%，暴击时无视10%防御"
+        }
+      }
+    },
+    {
+      "id": "chai_jin",
+      "sourceNo": 10,
+      "name": "柴进",
+      "rarity": "天罡★★★",
+      "role": "资源/辅助",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 440,
+        "constitution": 560,
+        "intellect": 640,
+        "charisma": 820,
+        "hp": 5600,
+        "attack": 440,
+        "defense": 318,
+        "speed": 150,
+        "power": 954
+      },
+      "growthPerLevel": 12.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1940,
+        "constitution": 1910,
+        "intellect": 1915,
+        "skillPowerCap": 7760
+      },
+      "skills": {
+        "active": {
+          "name": "柴家庄款待",
+          "description": "全队回复20%生命+下回合技能+30%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 5
+          }
+        },
+        "passive": {
+          "name": "侠义散财",
+          "description": "战斗结束银两+20%"
+        }
+      }
+    },
+    {
+      "id": "li_ying",
+      "sourceNo": 11,
+      "name": "李应",
+      "rarity": "天罡★★★",
+      "role": "防御/反伤",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 600,
+        "constitution": 880,
+        "intellect": 430,
+        "charisma": 380,
+        "hp": 8800,
+        "attack": 600,
+        "defense": 486,
+        "speed": 80,
+        "power": 1057
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2220,
+        "constitution": 2338,
+        "intellect": 1807,
+        "skillPowerCap": 8880
+      },
+      "skills": {
+        "active": {
+          "name": "铁棒格挡",
+          "description": "前排获得护盾，期间受击反伤20%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "庄主之盾",
+          "description": "前排防御+15%"
+        }
+      }
+    },
+    {
+      "id": "zhu_tong",
+      "sourceNo": 12,
+      "name": "朱仝",
+      "rarity": "天罡★★★",
+      "role": "保护/辅助",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 580,
+        "constitution": 780,
+        "intellect": 520,
+        "charisma": 560,
+        "hp": 7800,
+        "attack": 580,
+        "defense": 438,
+        "speed": 109,
+        "power": 1061
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2140,
+        "constitution": 2184,
+        "intellect": 1845,
+        "skillPowerCap": 8560
+      },
+      "skills": {
+        "active": {
+          "name": "义释宋江",
+          "description": "最低生命单位免疫下一次致命伤害+回血",
+          "cooldown": {
+            "type": "turns",
+            "turns": 5
+          }
+        },
+        "passive": {
+          "name": "仗义执言",
+          "description": "每受1次攻击防御+3%（叠加10层）"
+        }
+      }
+    },
+    {
+      "id": "lu_zhishen",
+      "sourceNo": 13,
+      "name": "鲁智深",
+      "rarity": "天罡★★★",
+      "role": "前排坦克",
+      "unlock": {
+        "type": "stage_clear",
+        "stageId": "stage_001"
+      },
+      "baseStats": {
+        "force": 820,
+        "constitution": 900,
+        "intellect": 360,
+        "charisma": 440,
+        "hp": 9000,
+        "attack": 820,
+        "defense": 528,
+        "speed": 82,
+        "power": 1197
+      },
+      "growthPerLevel": 14,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2500,
+        "constitution": 2412,
+        "intellect": 1788,
+        "skillPowerCap": 10000
+      },
+      "skills": {
+        "active": {
+          "name": "倒拔垂杨柳",
+          "description": "前排敌方×200%+击退+自身防御+40%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "铁骨铜皮",
+          "description": "HP<50%时防御+30%"
+        }
+      }
+    },
+    {
+      "id": "wu_song",
+      "sourceNo": 14,
+      "name": "武松",
+      "rarity": "天罡★★★",
+      "role": "爆发输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 840,
+        "constitution": 760,
+        "intellect": 380,
+        "charisma": 520,
+        "hp": 7600,
+        "attack": 840,
+        "defense": 468,
+        "speed": 93,
+        "power": 1163
+      },
+      "growthPerLevel": 14.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2580,
+        "constitution": 2326,
+        "intellect": 1859,
+        "skillPowerCap": 10320
+      },
+      "skills": {
+        "active": {
+          "name": "景阳冈打虎",
+          "description": "单体3次×武力×150%，击杀则全队攻+20%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "行者之力",
+          "description": "满血时攻击+30%，HP越低加成越少"
+        }
+      }
+    },
+    {
+      "id": "dong_ping",
+      "sourceNo": 15,
+      "name": "董平",
+      "rarity": "天罡★★★",
+      "role": "双刀连击",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 770,
+        "constitution": 680,
+        "intellect": 400,
+        "charisma": 400,
+        "hp": 6800,
+        "attack": 770,
+        "defense": 422,
+        "speed": 80,
+        "power": 1061
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2390,
+        "constitution": 2138,
+        "intellect": 1777,
+        "skillPowerCap": 9560
+      },
+      "skills": {
+        "active": {
+          "name": "双枪无敌",
+          "description": "2个不同敌方各×250%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 2
+          }
+        },
+        "passive": {
+          "name": "并州双枪",
+          "description": "普攻固定攻击2个目标"
+        }
+      }
+    },
+    {
+      "id": "zhang_qing",
+      "sourceNo": 16,
+      "name": "张清",
+      "rarity": "天罡★★★",
+      "role": "远程控制",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 700,
+        "constitution": 620,
+        "intellect": 460,
+        "charisma": 440,
+        "hp": 6200,
+        "attack": 700,
+        "defense": 384,
+        "speed": 90,
+        "power": 1014
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2260,
+        "constitution": 2024,
+        "intellect": 1785,
+        "skillPowerCap": 9040
+      },
+      "skills": {
+        "active": {
+          "name": "飞石打将",
+          "description": "单体×250%+眩晕1回合（必中）",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "石子专家",
+          "description": "战斗开始时先手眩晕1个敌方"
+        }
+      }
+    },
+    {
+      "id": "yang_zhi",
+      "sourceNo": 17,
+      "name": "杨志",
+      "rarity": "天罡★★★",
+      "role": "爆发/单挑",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 800,
+        "constitution": 720,
+        "intellect": 420,
+        "charisma": 400,
+        "hp": 7200,
+        "attack": 800,
+        "defense": 444,
+        "speed": 82,
+        "power": 1107
+      },
+      "growthPerLevel": 14,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2480,
+        "constitution": 2232,
+        "intellect": 1848,
+        "skillPowerCap": 9920
+      },
+      "skills": {
+        "active": {
+          "name": "青面兽逞威",
+          "description": "激斗状态：攻+50%防-20%持续3回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "杨家将后裔",
+          "description": "击杀后攻速+10%（叠3层）"
+        }
+      }
+    },
+    {
+      "id": "xu_ning",
+      "sourceNo": 18,
+      "name": "徐宁",
+      "rarity": "天罡★★★",
+      "role": "辅助/钩镰",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 650,
+        "constitution": 700,
+        "intellect": 560,
+        "charisma": 480,
+        "hp": 7000,
+        "attack": 650,
+        "defense": 413,
+        "speed": 102,
+        "power": 1065
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2210,
+        "constitution": 2104,
+        "intellect": 1885,
+        "skillPowerCap": 8840
+      },
+      "skills": {
+        "active": {
+          "name": "钩镰枪阵",
+          "description": "骑兵类受伤+50%持续4回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 5
+          }
+        },
+        "passive": {
+          "name": "钩镰传艺",
+          "description": "前排格挡率+15%"
+        }
+      }
+    },
+    {
+      "id": "suo_chao",
+      "sourceNo": 19,
+      "name": "索超",
+      "rarity": "天罡★★★",
+      "role": "突击先锋",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 790,
+        "constitution": 740,
+        "intellect": 380,
+        "charisma": 360,
+        "hp": 7400,
+        "attack": 790,
+        "defense": 452,
+        "speed": 74,
+        "power": 1089
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2410,
+        "constitution": 2198,
+        "intellect": 1757,
+        "skillPowerCap": 9640
+      },
+      "skills": {
+        "active": {
+          "name": "急先锋冲阵",
+          "description": "前排敌方×280%，精英/BOSS+50%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "大刀气势",
+          "description": "第一回合全队攻击+20%"
+        }
+      }
+    },
+    {
+      "id": "dai_zong",
+      "sourceNo": 20,
+      "name": "戴宗",
+      "rarity": "天罡★★★",
+      "role": "加速/辅助",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 480,
+        "constitution": 520,
+        "intellect": 580,
+        "charisma": 620,
+        "hp": 5200,
+        "attack": 480,
+        "defense": 306,
+        "speed": 121,
+        "power": 899
+      },
+      "growthPerLevel": 12.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1980,
+        "constitution": 1870,
+        "intellect": 1855,
+        "skillPowerCap": 7920
+      },
+      "skills": {
+        "active": {
+          "name": "神行太保",
+          "description": "全队本回合额外行动1次",
+          "cooldown": {
+            "type": "turns",
+            "turns": 6
+          }
+        },
+        "passive": {
+          "name": "日行八百",
+          "description": "全队速度+15%"
+        }
+      }
+    },
+    {
+      "id": "liu_tang",
+      "sourceNo": 21,
+      "name": "刘唐",
+      "rarity": "天罡★★★",
+      "role": "爆发输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 780,
+        "constitution": 680,
+        "intellect": 390,
+        "charisma": 390,
+        "hp": 6800,
+        "attack": 780,
+        "defense": 423,
+        "speed": 78,
+        "power": 1062
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2400,
+        "constitution": 2138,
+        "intellect": 1767,
+        "skillPowerCap": 9600
+      },
+      "skills": {
+        "active": {
+          "name": "红发鬼发威",
+          "description": "单体×320%，目标HP>50%则+50%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "剪径好汉",
+          "description": "对高HP敌方伤害+20%"
+        }
+      }
+    },
+    {
+      "id": "li_kui",
+      "sourceNo": 22,
+      "name": "李逵",
+      "rarity": "天罡★★★",
+      "role": "群体肉搏",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 860,
+        "constitution": 820,
+        "intellect": 320,
+        "charisma": 380,
+        "hp": 8200,
+        "attack": 860,
+        "defense": 498,
+        "speed": 71,
+        "power": 1157
+      },
+      "growthPerLevel": 14.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2600,
+        "constitution": 2386,
+        "intellect": 1799,
+        "skillPowerCap": 10400
+      },
+      "skills": {
+        "active": {
+          "name": "黑旋风砍杀",
+          "description": "随机3敌各×200%，重复命中叠加+20%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 2
+          }
+        },
+        "passive": {
+          "name": "嗜杀之性",
+          "description": "每击杀1敌攻击+15%（无上限）"
+        }
+      }
+    },
+    {
+      "id": "yan_qing",
+      "sourceNo": 23,
+      "name": "燕青",
+      "rarity": "天罡★★★",
+      "role": "辅助/控制",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 680,
+        "constitution": 620,
+        "intellect": 580,
+        "charisma": 780,
+        "hp": 6200,
+        "attack": 680,
+        "defense": 381,
+        "speed": 140,
+        "power": 1111
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2240,
+        "constitution": 2024,
+        "intellect": 1905,
+        "skillPowerCap": 8960
+      },
+      "skills": {
+        "active": {
+          "name": "相扑绝技",
+          "description": "1敌制服2回合（无法行动+受伤+30%）",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "巧舌如簧",
+          "description": "每激活1层羁绊，全队魅力+5%"
+        }
+      }
+    },
+    {
+      "id": "hero_024",
+      "sourceNo": 24,
+      "name": "朱武",
+      "rarity": "天罡★★★",
+      "role": "阵法师",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 520,
+        "constitution": 540,
+        "intellect": 780,
+        "charisma": 500,
+        "hp": 5400,
+        "attack": 520,
+        "defense": 321,
+        "speed": 122,
+        "power": 981
+      },
+      "growthPerLevel": 12.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2020,
+        "constitution": 1890,
+        "intellect": 2055,
+        "skillPowerCap": 8080
+      },
+      "skills": {
+        "active": {
+          "name": "三奇阵法",
+          "description": "随机攻/守/乱阵效果之一",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "阵法推演",
+          "description": "每2回合自动给予随机小buff"
+        }
+      }
+    },
+    {
+      "id": "hero_025",
+      "sourceNo": 25,
+      "name": "黄信",
+      "rarity": "天罡★★★",
+      "role": "毒系输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 720,
+        "constitution": 660,
+        "intellect": 480,
+        "charisma": 420,
+        "hp": 6600,
+        "attack": 720,
+        "defense": 405,
+        "speed": 89,
+        "power": 1050
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2280,
+        "constitution": 2064,
+        "intellect": 1805,
+        "skillPowerCap": 9120
+      },
+      "skills": {
+        "active": {
+          "name": "五虎断魂刀",
+          "description": "单体×200%+中毒4%HP/回持续4回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "毒刀秘法",
+          "description": "毒效果持续时间+1回合"
+        }
+      }
+    },
+    {
+      "id": "hero_026",
+      "sourceNo": 26,
+      "name": "孙立",
+      "rarity": "天罡★★★",
+      "role": "武将/平衡",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 740,
+        "constitution": 700,
+        "intellect": 440,
+        "charisma": 400,
+        "hp": 7000,
+        "attack": 740,
+        "defense": 426,
+        "speed": 83,
+        "power": 1065
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2360,
+        "constitution": 2158,
+        "intellect": 1817,
+        "skillPowerCap": 9440
+      },
+      "skills": {
+        "active": {
+          "name": "病尉迟雷霆",
+          "description": "前排全体×160%+防御-15%持续2回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "神威天将",
+          "description": "受击20%概率立即反击"
+        }
+      }
+    },
+    {
+      "id": "hero_027",
+      "sourceNo": 27,
+      "name": "韩滔",
+      "rarity": "天罡★★★",
+      "role": "远程弓手",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 700,
+        "constitution": 640,
+        "intellect": 440,
+        "charisma": 400,
+        "hp": 6400,
+        "attack": 700,
+        "defense": 393,
+        "speed": 83,
+        "power": 1009
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2260,
+        "constitution": 2044,
+        "intellect": 1765,
+        "skillPowerCap": 9040
+      },
+      "skills": {
+        "active": {
+          "name": "穿云箭阵",
+          "description": "敌后排全体×180%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "指哪打哪",
+          "description": "对后排伤害+30%"
+        }
+      }
+    },
+    {
+      "id": "hero_028",
+      "sourceNo": 28,
+      "name": "彭玘",
+      "rarity": "天罡★★★",
+      "role": "三叉戟",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 720,
+        "constitution": 680,
+        "intellect": 420,
+        "charisma": 380,
+        "hp": 6800,
+        "attack": 720,
+        "defense": 414,
+        "speed": 79,
+        "power": 1031
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2280,
+        "constitution": 2084,
+        "intellect": 1745,
+        "skillPowerCap": 9120
+      },
+      "skills": {
+        "active": {
+          "name": "三尖两刃戟",
+          "description": "3连续敌方各×200%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "三叉专注",
+          "description": "每次技能命中目标防御-5%（叠至-25%）"
+        }
+      }
+    },
+    {
+      "id": "hero_029",
+      "sourceNo": 29,
+      "name": "单廷珪",
+      "rarity": "天罡★★★",
+      "role": "水战特化",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 680,
+        "constitution": 720,
+        "intellect": 460,
+        "charisma": 420,
+        "hp": 7200,
+        "attack": 680,
+        "defense": 426,
+        "speed": 87,
+        "power": 1047
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2240,
+        "constitution": 2124,
+        "intellect": 1785,
+        "skillPowerCap": 8960
+      },
+      "skills": {
+        "active": {
+          "name": "水面神驹",
+          "description": "水战+50%，非水战+15%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "水上无敌",
+          "description": "水战场景全队防御+20%"
+        }
+      }
+    },
+    {
+      "id": "hero_030",
+      "sourceNo": 30,
+      "name": "魏定国",
+      "rarity": "天罡★★★",
+      "role": "火系法师",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 360,
+        "constitution": 460,
+        "intellect": 900,
+        "charisma": 480,
+        "hp": 4600,
+        "attack": 360,
+        "defense": 261,
+        "speed": 130,
+        "power": 875
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1920,
+        "constitution": 1864,
+        "intellect": 2225,
+        "skillPowerCap": 7680
+      },
+      "skills": {
+        "active": {
+          "name": "火焰阵",
+          "description": "全体火伤智谋×180%+持续燃烧2回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 5
+          }
+        },
+        "passive": {
+          "name": "火阵大师",
+          "description": "火焰伤害+25%"
+        }
+      }
+    },
+    {
+      "id": "hero_031",
+      "sourceNo": 31,
+      "name": "时迁",
+      "rarity": "天罡★★★",
+      "role": "潜行/偷袭",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 640,
+        "constitution": 580,
+        "intellect": 480,
+        "charisma": 580,
+        "hp": 5800,
+        "attack": 640,
+        "defense": 357,
+        "speed": 108,
+        "power": 990
+      },
+      "growthPerLevel": 12.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2140,
+        "constitution": 1930,
+        "intellect": 1755,
+        "skillPowerCap": 8560
+      },
+      "skills": {
+        "active": {
+          "name": "鼓上蚤神手",
+          "description": "后排单体必暴击×350%+偷取1层增益",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "身轻如燕",
+          "description": "前3回合对AOE闪避50%"
+        }
+      }
+    },
+    {
+      "id": "hero_032",
+      "sourceNo": 32,
+      "name": "龚旺",
+      "rarity": "天罡★★★",
+      "role": "三头枪",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 720,
+        "constitution": 660,
+        "intellect": 400,
+        "charisma": 380,
+        "hp": 6600,
+        "attack": 720,
+        "defense": 405,
+        "speed": 78,
+        "power": 1014
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2280,
+        "constitution": 2064,
+        "intellect": 1725,
+        "skillPowerCap": 9120
+      },
+      "skills": {
+        "active": {
+          "name": "三头六臂乱舞",
+          "description": "随机5目标各×120%",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "枪法凌乱",
+          "description": "普攻25%概率攻击相邻2人"
+        }
+      }
+    },
+    {
+      "id": "hero_033",
+      "sourceNo": 33,
+      "name": "丁得孙",
+      "rarity": "天罡★★★",
+      "role": "毒弩手",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 680,
+        "constitution": 640,
+        "intellect": 460,
+        "charisma": 400,
+        "hp": 6400,
+        "attack": 680,
+        "defense": 390,
+        "speed": 85,
+        "power": 1003
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2240,
+        "constitution": 2044,
+        "intellect": 1785,
+        "skillPowerCap": 8960
+      },
+      "skills": {
+        "active": {
+          "name": "毒箭连发",
+          "description": "3敌各×120%+中毒3%HP/回持续3回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "淬毒专家",
+          "description": "普攻15%概率附带中毒"
+        }
+      }
+    },
+    {
+      "id": "mu_hong",
+      "sourceNo": 34,
+      "name": "穆弘",
+      "rarity": "天罡★★★",
+      "role": "攻防一体",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 700,
+        "constitution": 700,
+        "intellect": 420,
+        "charisma": 460,
+        "hp": 7000,
+        "attack": 700,
+        "defense": 420,
+        "speed": 89,
+        "power": 1044
+      },
+      "growthPerLevel": 13.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2320,
+        "constitution": 2158,
+        "intellect": 1797,
+        "skillPowerCap": 9280
+      },
+      "skills": {
+        "active": {
+          "name": "无为军猛将",
+          "description": "全队攻+15%防+15%持续3回合",
+          "cooldown": {
+            "type": "turns",
+            "turns": 4
+          }
+        },
+        "passive": {
+          "name": "门阀之威",
+          "description": "与穆春同阵双方+20%所有属性"
+        }
+      }
+    },
+    {
+      "id": "lei_heng",
+      "sourceNo": 35,
+      "name": "雷横",
+      "rarity": "天罡★★★",
+      "role": "重击坦克",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 780,
+        "constitution": 860,
+        "intellect": 380,
+        "charisma": 360,
+        "hp": 8600,
+        "attack": 780,
+        "defense": 504,
+        "speed": 74,
+        "power": 1142
+      },
+      "growthPerLevel": 14,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2460,
+        "constitution": 2372,
+        "intellect": 1808,
+        "skillPowerCap": 9840
+      },
+      "skills": {
+        "active": {
+          "name": "扑天雕重锤",
+          "description": "单体×300%，眩晕/制服目标×2",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "重甲武夫",
+          "description": "体质+20%，受到暴击伤害-30%"
+        }
+      }
+    },
+    {
+      "id": "xie_zhen",
+      "sourceNo": 36,
+      "name": "解珍",
+      "rarity": "天罡★★★",
+      "role": "兄弟联动",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 720,
+        "constitution": 660,
+        "intellect": 440,
+        "charisma": 420,
+        "hp": 6600,
+        "attack": 720,
+        "defense": 405,
+        "speed": 86,
+        "power": 1036
+      },
+      "growthPerLevel": 13,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2280,
+        "constitution": 2064,
+        "intellect": 1765,
+        "skillPowerCap": 9120
+      },
+      "skills": {
+        "active": {
+          "name": "钢叉刺猎",
+          "description": "单体×250%，解宝在场则另攻第二目标",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "兄弟同心",
+          "description": "与解宝同场时互相+25%攻击"
+        }
+      }
+    },
+    {
+      "id": "hero_037",
+      "sourceNo": 37,
+      "name": "朱仝(地煞示例)",
+      "rarity": "地煞★★",
+      "role": "坦克",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 600,
+        "constitution": 820,
+        "intellect": 440,
+        "charisma": 480,
+        "hp": 8200,
+        "attack": 600,
+        "defense": 459,
+        "speed": 93,
+        "power": 1050
+      },
+      "growthPerLevel": 11,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1920,
+        "constitution": 2008,
+        "intellect": 1562,
+        "skillPowerCap": 7680
+      },
+      "skills": {
+        "active": {
+          "name": "奋力一击",
+          "description": "对单体敌人造成武力伤害",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "梁山义气",
+          "description": "战斗中少量提升自身属性"
+        }
+      }
+    },
+    {
+      "id": "hero_038",
+      "sourceNo": 38,
+      "name": "扈三娘",
+      "rarity": "地煞★★",
+      "role": "敏捷输出",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 660,
+        "constitution": 600,
+        "intellect": 420,
+        "charisma": 580,
+        "hp": 6000,
+        "attack": 660,
+        "defense": 369,
+        "speed": 103,
+        "power": 992
+      },
+      "growthPerLevel": 11.5,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2040,
+        "constitution": 1842,
+        "intellect": 1593,
+        "skillPowerCap": 8160
+      },
+      "skills": {
+        "active": {
+          "name": "奋力一击",
+          "description": "对单体敌人造成武力伤害",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "梁山义气",
+          "description": "战斗中少量提升自身属性"
+        }
+      }
+    },
+    {
+      "id": "xie_bao",
+      "sourceNo": 39,
+      "name": "解宝",
+      "rarity": "地煞★★",
+      "role": "兄弟联动",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 680,
+        "constitution": 640,
+        "intellect": 400,
+        "charisma": 380,
+        "hp": 6400,
+        "attack": 680,
+        "defense": 390,
+        "speed": 78,
+        "power": 978
+      },
+      "growthPerLevel": 11,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 2000,
+        "constitution": 1828,
+        "intellect": 1522,
+        "skillPowerCap": 8000
+      },
+      "skills": {
+        "active": {
+          "name": "奋力一击",
+          "description": "对单体敌人造成武力伤害",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "梁山义气",
+          "description": "战斗中少量提升自身属性"
+        }
+      }
+    },
+    {
+      "id": "shi_xiu",
+      "sourceNo": 40,
+      "name": "石秀",
+      "rarity": "地煞★★",
+      "role": "单刀突刺",
+      "unlock": {
+        "type": "gacha"
+      },
+      "baseStats": {
+        "force": 640,
+        "constitution": 600,
+        "intellect": 450,
+        "charisma": 440,
+        "hp": 6000,
+        "attack": 640,
+        "defense": 366,
+        "speed": 89,
+        "power": 962
+      },
+      "growthPerLevel": 11,
+      "maxLevelPreview": {
+        "level": 120,
+        "force": 1960,
+        "constitution": 1788,
+        "intellect": 1572,
+        "skillPowerCap": 7840
+      },
+      "skills": {
+        "active": {
+          "name": "奋力一击",
+          "description": "对单体敌人造成武力伤害",
+          "cooldown": {
+            "type": "turns",
+            "turns": 3
+          }
+        },
+        "passive": {
+          "name": "梁山义气",
+          "description": "战斗中少量提升自身属性"
+        }
+      }
+    }
+  ]
+}

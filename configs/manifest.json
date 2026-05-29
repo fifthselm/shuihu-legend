@@ -1,0 +1,28 @@
+{
+  "configVersion": "v1.7.0-mvp",
+  "minClientVersion": "1.5.6",
+  "generatedAt": "2026-05-21T10:37:19.715Z",
+  "sourceWorkbook": "水浒好汉传-数值平衡表V1.7.xlsx",
+  "files": [
+    {
+      "name": "heroes.json",
+      "hash": "43d6e9cbe42a84ba5435310e904064f63a34aae5e418a92ddfed048685666f6e",
+      "size": 40551
+    },
+    {
+      "name": "stages.json",
+      "hash": "00e824d31ec651bb1b4729327f0e5ce3c6ad9f47f1b3ac85a9bb49f29c3a965c",
+      "size": 5229
+    },
+    {
+      "name": "economy.json",
+      "hash": "27f7c852af1485018a4f3272795455cd63e2f0d0a97d89f317a1eaff7e01c295",
+      "size": 20244
+    },
+    {
+      "name": "pets.json",
+      "hash": "6c606157c2500408768fa34740a0b7de625852234a1a483fd2a29b6d83172166",
+      "size": 21088
+    }
+  ]
+}

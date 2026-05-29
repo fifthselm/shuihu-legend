@@ -1,0 +1,190 @@
+classDiagram
+    %% ---- 枚举定义 ----
+    class SkillType {
+        <<enumeration>>
+        damage
+        heal
+        buff
+        debuff
+        shield
+        taunt
+        dot
+        stun
+    }
+    class StatusEffectType {
+        <<enumeration>>
+        STUN
+        DOT
+        SHIELD
+        TAUNT
+        BERSERK
+        HEAL
+        DEBUFF
+        BUFF
+    }
+    class RoleType {
+        <<enumeration>>
+        ASSAULT
+        GUARD
+        COMMAND
+        MAGIC
+    }
+    class TargetType {
+        <<enumeration>>
+        single
+        aoe
+        ally_all
+        self
+        hp_lowest
+        hp_highest
+        def_lowest
+    }
+    class PassiveTrigger {
+        <<enumeration>>
+        on_kill
+        on_hit
+        on_low_hp
+        on_ally_death
+        passive
+    }
+
+    %% ---- 数据结构 ----
+    class StatusEffect {
+        +string type
+        +int remaining
+        +string source
+        +number amount
+        +number dmgPct
+        +number atkFlat
+        +number defFlat
+        +number spdFlat
+        +number atkBonus
+        +apply(unit) void
+        +tick(unit) void
+        +expire(unit) void
+    }
+
+    class SkillData {
+        +string name
+        +SkillType type
+        +TargetType target
+        +number value
+        +int cooldown
+        +string desc
+    }
+
+    class PassiveData {
+        +string name
+        +SkillType type
+        +PassiveTrigger trigger
+        +number value
+        +string desc
+    }
+
+    class HeroCombatData {
+        +string id
+        +string name
+        +RoleType role
+        +number maxHp
+        +number hp
+        +number atk
+        +number def
+        +number speed
+        +int level
+        +int crit
+        +SkillData skillActive
+        +PassiveData skillPassive
+        +StatusEffect[] statusEffects
+        +number _baseAtk
+        +number _baseDef
+        +number _baseSpeed
+    }
+
+    class BattleUnit {
+        +string id
+        +string name
+        +string side
+        +RoleType role
+        +number maxHp
+        +number hp
+        +number atk
+        +number def
+        +number speed
+        +int level
+        +int crit
+        +string equipped
+        +StatusEffect[] statusEffects
+        +number _baseAtk
+        +number _baseDef
+        +number _baseSpeed
+        +boolean _skipAction
+    }
+
+    %% ---- 引擎模块 ----
+    class StatusEffectsEngine {
+        +applyStatus(unit, effect) BattleUnit
+        +processPreAction(unit) BattleUnit
+        +processPostAction(unit) BattleUnit
+        +processRoundEnd(allUnits) BattleUnit[]
+        +applyDamageShield(unit, damage) ~modifiedDamage, remainingShield~
+        +isStunned(unit) boolean
+        +getTauntSource(unit) string|null
+        +createEffect(type, params) StatusEffect
+    }
+
+    class RoleBehavior {
+        +RoleType type
+        +selectTarget(actor, enemies) BattleUnit
+        +onKill(actor, combat) boolean
+        +onProtect(actor, ally, damage) ~redirected, reducedDamage~
+        +onRoundTick(actor, allies, round) ~buffs~
+        +calcDamageBonus(skillDmg) number
+        +classifyRole(roleText) RoleType
+    }
+
+    class SkillSystem {
+        +getHeroSkill(hero) SkillData
+        +isSkillReady(hero, turn, lastTurn) boolean
+        +useHeroSkill(hero, allies, enemies, turn) SkillResult
+        +SKILL_TABLE~generic fallback~
+    }
+
+    class BattleEngine {
+        +tickBattle(state) BattleResult
+        -advanceRound(state) BattleResult
+        -heroToUnit(hero, idx, state) BattleUnit
+        -processStatusPhase(combat) void
+        -processRoleActions(actor, combat) void
+        -calculateDamage(actor, target, crit, variance, mult) number
+        -checkBattleEnd(combat) boolean
+    }
+
+    class PvPEngine {
+        +runTurnBasedBattle(allies, enemies, maxRounds) PvPResult
+        -processStatusEffects(units) void
+        -selectTarget(actor, enemies) BattleUnit
+        -calculateDamage(actor, target) number
+    }
+
+    class HeroDataConfig {
+        +heroes[] HeroEntry
+        +getHeroById(id) HeroEntry
+    }
+
+    %% ---- 关系 ----
+    BattleUnit "1" --> "*" StatusEffect : statusEffects
+    HeroCombatData "1" --> "0..1" SkillData : skillActive
+    HeroCombatData "1" --> "0..1" PassiveData : skillPassive
+    BattleEngine --> StatusEffectsEngine : uses
+    BattleEngine --> RoleBehavior : uses
+    BattleEngine --> SkillSystem : uses
+    PvPEngine --> StatusEffectsEngine : uses
+    PvPEngine --> RoleBehavior : uses
+    SkillSystem --> HeroDataConfig : reads
+    BattleEngine ..> BattleUnit : creates/manages
+    BattleEngine --> HeroDataConfig : reads
+    RoleBehavior --> RoleType : defines
+    StatusEffect --> StatusEffectType : typed by
+    SkillData --> SkillType : typed by
+    SkillData --> TargetType : typed by
+    PassiveData --> PassiveTrigger : typed by

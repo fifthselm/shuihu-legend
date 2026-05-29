@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.7.0",
+  "generated_at": "2026-05-21T10:44:48.953Z",
+  "resources": [
+    {
+      "name": "银两",
+      "type": "主要货币",
+      "main_sources": [
+        "挂机",
+        "任务",
+        "出售装备"
+      ],
+      "main_sinks": [
+        "好汉升级",
+        "建筑升级",
+        "抽卡"
+      ],
+      "daily_estimate_normal": "50,000~200,000",
+      "daily_estimate_heavy": "300,000~500,000",
+      "scarcity": "丰富",
+      "note": "不可跨账号转移"
+    },
+    {
+      "name": "将魂",
+      "type": "稀有货币",
+      "main_sources": [
+        "分解天罡好汉",
+        "排行榜"
+      ],
+      "main_sinks": [
+        "好汉升星",
+        "技能觉醒"
+      ],
+      "daily_estimate_normal": "10~50",
+      "daily_estimate_heavy": "100~300",
+      "scarcity": "稀缺",
+      "note": "核心稀缺资源"
+    },
+    {
+      "name": "酒肉",
+      "type": "消耗品",
+      "main_sources": [
+        "每日签到",
+        "副本掉落"
+      ],
+      "main_sinks": [
+        "好汉技能升级"
+      ],
+      "daily_estimate_normal": "50~100",
+      "daily_estimate_heavy": "200~400",
+      "scarcity": "适中",
+      "note": ""
+    },
+    {
+      "name": "洗炼石",
+      "type": "道具",
+      "main_sources": [
+        "挂机",
+        "任务",
+        "活动"
+      ],
+      "main_sinks": [
+        "装备基础洗炼"
+      ],
+      "daily_estimate_normal": "20~40",
+      "daily_estimate_heavy": "80~150",
+      "scarcity": "适中",
+      "note": ""
+    },
+    {
+      "name": "高级洗炼石",
+      "type": "高级道具",
+      "main_sources": [
+        "活动",
+        "排行榜"
+      ],
+      "main_sinks": [
+        "必出紫色以上词条"
+      ],
+      "daily_estimate_normal": "3~8",
+      "daily_estimate_heavy": "15~30",
+      "scarcity": "较稀缺",
+      "note": "比普通洗炼石贵5倍"
+    },
+    {
+      "name": "套装洗炼石",
+      "type": "稀有道具",
+      "main_sources": [
+        "活动",
+        "排行榜TOP奖励"
+      ],
+      "main_sinks": [
+        "套装类型重置"
+      ],
+      "daily_estimate_normal": "0~1",
+      "daily_estimate_heavy": "1~3",
+      "scarcity": "极稀缺",
+      "note": "每周最多获得3个"
+    },
+    {
+      "name": "突破丹",
+      "type": "进阶材料",
+      "main_sources": [
+        "副本掉落",
+        "排行榜"
+      ],
+      "main_sinks": [
+        "装备品质突破"
+      ],
+      "daily_estimate_normal": "0~2",
+      "daily_estimate_heavy": "3~8",
+      "scarcity": "稀缺",
+      "note": "分传说/神话等级"
+    },
+    {
+      "name": "威望",
+      "type": "竞技货币",
+      "main_sources": [
+        "PVP胜利",
+        "公会战"
+      ],
+      "main_sinks": [
+        "称号",
+        "外观"
+      ],
+      "daily_estimate_normal": "50~200",
+      "daily_estimate_heavy": "500~1000",
+      "scarcity": "适中",
+      "note": ""
+    }
+  ],
+  "silver_curve": [
+    {
+      "player_level": 10,
+      "base_per_hour": 2000,
+      "building_bonus": "+20%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 3600,
+      "online_8h_income": 19200,
+      "offline_12h_income": 17280
+    },
+    {
+      "player_level": 20,
+      "base_per_hour": 5000,
+      "building_bonus": "+35%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 10125,
+      "online_8h_income": 54000,
+      "offline_12h_income": 48600
+    },
+    {
+      "player_level": 30,
+      "base_per_hour": 12000,
+      "building_bonus": "+50%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 27000,
+      "online_8h_income": 144000,
+      "offline_12h_income": 129600
+    },
+    {
+      "player_level": 40,
+      "base_per_hour": 25000,
+      "building_bonus": "+65%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 61875,
+      "online_8h_income": 330000,
+      "offline_12h_income": 297000
+    },
+    {
+      "player_level": 50,
+      "base_per_hour": 50000,
+      "building_bonus": "+80%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 135000,
+      "online_8h_income": 720000,
+      "offline_12h_income": 648000
+    },
+    {
+      "player_level": 60,
+      "base_per_hour": 90000,
+      "building_bonus": "+95%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 263250,
+      "online_8h_income": 1404000,
+      "offline_12h_income": 1263600
+    },
+    {
+      "player_level": 80,
+      "base_per_hour": 160000,
+      "building_bonus": "+110%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 504000,
+      "online_8h_income": 2688000,
+      "offline_12h_income": 2419200
+    },
+    {
+      "player_level": 100,
+      "base_per_hour": 250000,
+      "building_bonus": "+120%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 825000,
+      "online_8h_income": 4400000,
+      "offline_12h_income": 3960000
+    },
+    {
+      "player_level": 120,
+      "base_per_hour": 400000,
+      "building_bonus": "+130%",
+      "monthly_card_bonus": "+50%",
+      "with_card_per_hour": 1379998,
+      "online_8h_income": 7359992,
+      "offline_12h_income": 6623992
+    }
+  ],
+  "cost_items": [
+    {
+      "item": "好汉升级（每级）",
+      "level_range": "Lv.1~30",
+      "cost": "1,000~5,000",
+      "note": "线性增长"
+    },
+    {
+      "item": "好汉升级（每级）",
+      "level_range": "Lv.31~60",
+      "cost": "8,000~30,000",
+      "note": "指数增长"
+    },
+    {
+      "item": "好汉升级（每级）",
+      "level_range": "Lv.61~120",
+      "cost": "50,000~200,000",
+      "note": "大幅跃升"
+    },
+    {
+      "item": "技能升级",
+      "level_range": "Lv.1~5",
+      "cost": "酒肉×50（无银两）",
+      "note": ""
+    },
+    {
+      "item": "装备基础洗炼",
+      "level_range": "任意",
+      "cost": "洗炼石×1",
+      "note": ""
+    },
+    {
+      "item": "装备突破（精→极）",
+      "level_range": "Lv.60",
+      "cost": "50,000",
+      "note": "需突破丹"
+    },
+    {
+      "item": "装备突破（极→传说）",
+      "level_range": "Lv.100",
+      "cost": "200,000",
+      "note": ""
+    },
+    {
+      "item": "装备突破（传→神话）",
+      "level_range": "Lv.120",
+      "cost": "500,000",
+      "note": ""
+    },
+    {
+      "item": "建筑升级（聚义厅）",
+      "level_range": "Lv.1→2",
+      "cost": "1,000",
+      "note": ""
+    },
+    {
+      "item": "建筑升级（聚义厅）",
+      "level_range": "Lv.5→6",
+      "cost": "50,000",
+      "note": "指数增长"
+    },
+    {
+      "item": "建筑升级（聚义厅）",
+      "level_range": "Lv.9→10",
+      "cost": "500,000",
+      "note": "最终级"
+    },
+    {
+      "item": "好汉升星（地煞→天罡）",
+      "level_range": "任意",
+      "cost": "将魂×100",
+      "note": "同名碎片合成"
+    }
+  ]
+}

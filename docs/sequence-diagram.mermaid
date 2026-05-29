@@ -1,0 +1,96 @@
+sequenceDiagram
+    participant UI as UI层
+    participant BE as BattleEngine<br/>(battle.js)
+    participant SE as StatusEffects<br/>Engine
+    participant RB as RoleBehavior<br/>(roles.js)
+    participant SS as SkillSystem<br/>(skills.js)
+    participant Cap as Cap<br/>(cap.js)
+
+    UI->>BE: tickBattle(state)
+    BE->>BE: 检查/初始化 _combat
+    alt 首回合初始化
+        BE->>BE: heroToUnit(hero)→BattleUnit
+        Note over BE: 设置 _baseAtk/_baseDef/_baseSpeed<br/>crit = hero.crit || 15
+        BE-->>UI: {phase:"fighting", logs, enemy}
+    end
+
+    BE->>BE: advanceRound(state)
+    Note over BE: === 回合开始 ===
+
+    loop 对每个存活单位(按speed降序)
+        BE->>SE: processPreAction(actor)
+        SE->>SE: 检查 stun → 设置 _skipAction
+        SE->>SE: 检查 berserk(HP<30%) → atk+=50%
+        SE->>SE: 检查 taunt → 修改targets
+
+        alt actor被眩晕
+            Note over BE: 跳过行动, 日志"眩晕中"
+        else actor正常行动
+            BE->>RB: selectTarget(actor, enemies)
+            RB-->>BE: target (按角色规则选择)
+
+            alt ally side & skill ready
+                BE->>SS: isSkillReady(hero, round, lastTurn)
+                SS-->>BE: true
+                BE->>SS: useHeroSkill(hero, allies, enemies, round)
+                SS->>SS: 读取 hero.skills.active / passive
+                SS-->>BE: SkillResult {type, value, target, logs}
+
+                alt type=damage
+                    BE->>Cap: calcPenetration(equipPenetration)
+                    Cap-->>BE: penetration value
+                    BE->>RB: calcDamageBonus(skillDmg) [法术+20%]
+                    BE->>BE: calcDamage(atk, def*0.55, crit, variance)
+                    BE->>SE: applyDamageShield(target, damage)
+                    SE-->>BE: {modifiedDamage, remainingShield}
+                    BE->>BE: target.hp -= modifiedDamage
+                else type=stun
+                    BE->>SE: applyStatus(target, {type:STUN, remaining:2})
+                else type=dot
+                    BE->>SE: applyStatus(target, {type:DOT, remaining:3, dmgPct:4})
+                else type=shield
+                    BE->>SE: applyStatus(actor, {type:SHIELD, remaining:2, amount:atk*2})
+                else type=heal
+                    BE->>BE: allies[i].hp += maxHp * value/100
+                else type=buff/debuff
+                    BE->>SE: applyStatus(target, {type:BUFF, atkFlat:+20%, ...})
+                end
+            else 普通攻击
+                BE->>BE: calcDamage(atk, def*0.55, crit from actor.crit)
+                BE->>SE: applyDamageShield(target, damage)
+                BE->>BE: target.hp -= modifiedDamage
+            end
+
+            alt 击杀
+                BE->>RB: onKill(actor, combat) [突击30%额外行动]
+                alt 触发额外行动
+                    BE->>BE: 再次执行攻击流程
+                end
+                BE->>SE: 检查被动: on_kill触发
+            end
+
+            alt ally受击
+                BE->>RB: onProtect(guard, ally, damage) [护卫50%承伤]
+                alt 触发保护
+                    BE->>BE: damage重定向到护卫
+                end
+            end
+        end
+    end
+
+    Note over BE: === 回合结束 ===
+    BE->>SE: processRoundEnd(allUnits)
+    SE->>SE: DOT扣血 (maxHp * dmgPct)
+    SE->>SE: buff/debuff remaining--
+    SE->>SE: 过期效果恢复属性+清除
+    SE->>SE: 护盾remaining--
+
+    BE->>RB: onRoundTick(actor, allies, round) [号令每3回合buff]
+
+    alt 敌人全灭
+        BE->>BE: finishFight(state, true)
+    else 我方全灭 或 回合耗尽
+        BE->>BE: finishFight(state, false)
+    end
+
+    BE-->>UI: {phase, victory, logs, rewards, progress}
