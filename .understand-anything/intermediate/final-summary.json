@@ -1,0 +1,40 @@
+{
+  "graphPath": "C:\\Users\\22514\\WorkBuddy\\2026-05-21-08-07-03\\.understand-anything\\knowledge-graph.json",
+  "metaPath": "C:\\Users\\22514\\WorkBuddy\\2026-05-21-08-07-03\\.understand-anything\\meta.json",
+  "nodes": 1063,
+  "edges": 2752,
+  "layers": 8,
+  "tourSteps": 6,
+  "nodeTypes": {
+    "config": 18,
+    "file": 117,
+    "document": 60,
+    "table": 5,
+    "function": 861,
+    "class": 2
+  },
+  "edgeTypes": {
+    "contains": 863,
+    "imports": 257,
+    "calls": 1632
+  },
+  "fileCategories": {
+    "config": 18,
+    "code": 118,
+    "docs": 60,
+    "markup": 4
+  },
+  "languages": {
+    "json": 17,
+    "yaml": 1,
+    "unknown": 1,
+    "markdown": 58,
+    "xlsx": 5,
+    "html": 3,
+    "mermaid": 2,
+    "javascript": 110,
+    "css": 1,
+    "txt": 2
+  },
+  "validationWarnings": 89
+}

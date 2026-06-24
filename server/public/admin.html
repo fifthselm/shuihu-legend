@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水浒好汉传 - 公测运营后台</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --panel: #121a2b;
+      --panel-2: #182235;
+      --line: #24324a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --ok: #4ade80;
+      --warn: #fb923c;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.45 "Segoe UI", "PingFang SC", sans-serif;
+    }
+    .wrap {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .topbar, .toolbar, .metrics, .layout { display: flex; gap: 12px; }
+    .topbar, .toolbar { flex-wrap: wrap; }
+    .topbar {
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+    .toolbar {
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .metrics {
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .layout {
+      align-items: start;
+    }
+    .main {
+      flex: 1 1 960px;
+      display: grid;
+      gap: 14px;
+    }
+    .side {
+      width: 460px;
+      max-width: 100%;
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric {
+      min-width: 180px;
+      flex: 1 1 180px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric .label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .metric .value {
+      margin-top: 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    h1, h2, p { margin: 0; }
+    .muted { color: var(--muted); }
+    input, button, select, textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    button {
+      cursor: pointer;
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+    button.secondary {
+      background: var(--panel-2);
+      border-color: var(--line);
+    }
+    button.warn {
+      background: #9a3412;
+      border-color: #9a3412;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-top: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover { background: rgba(255,255,255,0.03); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+    }
+    .pill.ok { color: var(--ok); background: rgba(74, 222, 128, 0.12); }
+    .pill.warn { color: var(--warn); background: rgba(251, 146, 60, 0.14); }
+    .pill.danger { color: var(--danger); background: rgba(248, 113, 113, 0.14); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stack { display: grid; gap: 10px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #0f172a;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 320px;
+      overflow: auto;
+    }
+    .status { min-height: 20px; }
+    .compact-table td, .compact-table th {
+      padding: 7px 6px;
+      font-size: 12px;
+    }
+    .actions-inline {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .actions-inline button {
+      flex: 1 1 140px;
+    }
+    .table-scroll {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .tiny {
+      font-size: 12px;
+    }
+    @media (max-width: 1180px) {
+      .layout { flex-direction: column; }
+      .side { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>公测运营后台</h1>
+        <p class="muted">玩家、订单、排行榜、异常审核、审计、存档摘要与客服补单</p>
+      </div>
+      <div class="pill" id="last-updated">未刷新</div>
+    </div>
+
+    <div class="toolbar">
+      <div style="flex:1 1 220px"><input id="admin-token" type="password" placeholder="ADMIN_TOKEN"></div>
+      <div style="flex:1 1 220px"><input id="player-search" placeholder="搜索玩家 / 设备 / guestId"></div>
+      <div style="flex:1 1 220px"><input id="order-search" placeholder="搜索订单 / playerId / productId"></div>
+      <div style="flex:1 1 220px"><input id="audit-search" placeholder="搜索 action / actor / playerId / orderId"></div>
+      <div style="flex:1 1 220px"><input id="mail-search" placeholder="搜索邮件 / playerId / mailId / source"></div>
+      <div style="width:140px">
+        <select id="anomaly-risk-filter">
+          <option value="">全部风险态</option>
+          <option value="suspicious">suspicious</option>
+          <option value="restricted">restricted</option>
+        </select>
+      </div>
+      <div style="flex:1 1 180px"><input id="anomaly-leaderboard-filter" placeholder="leaderboardId"></div>
+      <div style="width:180px">
+        <select id="anomaly-action-filter">
+          <option value="">全部动作</option>
+          <option value="leaderboard.rejected">leaderboard.rejected</option>
+          <option value="leaderboard.restricted">leaderboard.restricted</option>
+          <option value="leaderboard_without_save">leaderboard_without_save</option>
+          <option value="score_out_of_range">score_out_of_range</option>
+          <option value="stage_mismatch">stage_mismatch</option>
+          <option value="score_too_high_for_power">score_too_high_for_power</option>
+          <option value="proof_mismatch">proof_mismatch</option>
+        </select>
+      </div>
+      <div style="width:160px"><button id="refresh-btn" type="button">刷新全部</button></div>
+    </div>
+
+    <div class="metrics" id="overview-grid"></div>
+
+    <div class="layout">
+      <div class="main">
+        <section class="card">
+          <div class="section-header">
+            <h2>玩家</h2>
+            <span class="muted" id="players-count"></span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>playerId</th><th>deviceId</th><th>快照摘要</th><th>风险</th><th>最后活跃</th></tr>
+            </thead>
+            <tbody id="players-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>订单</h2>
+            <span class="muted" id="orders-count"></span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>订单</th><th>玩家</th><th>商品</th><th>状态</th><th>金额</th></tr>
+            </thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>排行榜</h2>
+            <span class="muted" id="leaderboards-count"></span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>榜单</th><th>条目数</th><th>Top 3</th></tr>
+            </thead>
+            <tbody id="leaderboards-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>排行榜异常</h2>
+            <span class="muted" id="leaderboard-anomalies-count"></span>
+          </div>
+          <table class="compact-table">
+            <thead>
+              <tr><th>playerId</th><th>leaderboardId</th><th>risk</th><th>action</th><th>score</th></tr>
+            </thead>
+            <tbody id="leaderboard-anomalies-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>审计日志</h2>
+          </div>
+          <div class="mono" id="audit-body">等待加载</div>
+        </section>
+      </div>
+
+      <div class="side">
+        <section class="card">
+          <div class="section-header">
+            <h2>玩家详情</h2>
+            <span class="muted" id="detail-player-id">未选择</span>
+          </div>
+          <div class="stack">
+            <div class="grid-2">
+              <input id="risk-player-id" placeholder="playerId">
+              <select id="risk-state">
+                <option value="normal">normal</option>
+                <option value="suspicious">suspicious</option>
+                <option value="restricted">restricted</option>
+              </select>
+            </div>
+            <input id="risk-reason" placeholder="风险状态变更原因">
+            <button id="risk-apply-btn" class="warn" type="button">更新风险状态</button>
+            <button id="risk-batch-apply-btn" class="warn" type="button">批量应用当前风险状态</button>
+            <textarea id="risk-batch-player-ids" placeholder="批量 playerId，每行一个"></textarea>
+            <button id="risk-batch-clear-btn" class="secondary" type="button">批量解除限制</button>
+            <div class="mono" id="risk-batch-result">等待操作</div>
+            <div class="mono" id="player-detail-body">选择左侧玩家后显示详情</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>存档摘要</h2>
+          </div>
+          <div class="mono" id="save-summary-body">选择玩家后显示存档摘要</div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>客服补单</h2>
+          </div>
+          <div class="stack">
+            <input id="reconcile-order-id" placeholder="orderId">
+            <input id="reconcile-actor" placeholder="actorId" value="admin">
+            <button id="reconcile-btn" type="button">执行补单</button>
+            <div class="mono" id="reconcile-result">等待操作</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>排行榜复核</h2>
+          </div>
+          <div class="stack">
+            <input id="review-player-id" placeholder="playerId">
+            <input id="review-leaderboard-id" placeholder="leaderboardId">
+            <input id="review-reason" placeholder="复核通过原因">
+            <input id="review-actor" placeholder="actorId" value="admin">
+            <div class="actions-inline">
+              <button id="review-approve-btn" class="secondary" type="button">复核通过并解除限制</button>
+              <button id="review-batch-approve-btn" class="secondary" type="button">批量复核通过</button>
+            </div>
+            <textarea id="review-batch-items" placeholder="批量复核，每行一个：playerId,leaderboardId"></textarea>
+            <div class="mono" id="review-result">等待操作</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>运营邮件</h2>
+          </div>
+          <div class="stack">
+            <input id="mail-player-id" placeholder="playerId">
+            <input id="mail-title" placeholder="邮件标题">
+            <textarea id="mail-content" placeholder="邮件内容"></textarea>
+            <textarea id="mail-attachments" placeholder='附件 JSON，例如 [{"type":"silver","name":"银两","amount":500}]'></textarea>
+            <button id="mail-send-btn" class="secondary" type="button">发送邮件</button>
+            <div class="mono" id="mail-result">等待操作</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>邮件记录</h2>
+          </div>
+          <div class="stack">
+            <div class="table-scroll">
+              <table class="compact-table">
+                <thead>
+                  <tr><th>邮件</th><th>玩家</th><th>状态</th><th>来源</th><th>附件</th></tr>
+                </thead>
+                <tbody id="mail-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>配置状态</h2>
+          </div>
+          <div class="stack">
+            <div class="grid-2" id="config-metrics"></div>
+            <div class="table-scroll">
+              <table class="compact-table">
+                <thead>
+                  <tr><th>配置文件</th><th>URL</th><th>hash</th><th>size</th></tr>
+                </thead>
+                <tbody id="config-files-body"></tbody>
+              </table>
+            </div>
+            <div class="mono tiny" id="config-body"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>状态</h2>
+          </div>
+          <div class="status muted" id="status-line"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+    const storageKey = "shuihu.admin.token";
+
+    el("admin-token").value = localStorage.getItem(storageKey) || "";
+
+    function adminHeaders() {
+      const token = el("admin-token").value.trim();
+      if (token) localStorage.setItem(storageKey, token);
+      return token ? { "x-admin-token": token } : {};
+    }
+
+    async function request(path, options = {}) {
+      const response = await fetch(path, {
+        method: options.method || "GET",
+        headers: {
+          "content-type": "application/json",
+          ...adminHeaders(),
+          ...(options.headers || {}),
+        },
+        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      });
+      const json = await response.json().catch(() => null);
+      if (!response.ok || !json || json.code !== 0) {
+        throw new Error(json?.message || `request failed: ${response.status}`);
+      }
+      return json.data;
+    }
+
+    function formatTime(value) {
+      if (!value) return "-";
+      return new Date(value).toLocaleString("zh-CN", { hour12: false });
+    }
+
+    function pillForRisk(riskState) {
+      if (riskState === "restricted") return `<span class="pill danger">${riskState}</span>`;
+      if (riskState === "suspicious") return `<span class="pill warn">${riskState}</span>`;
+      return `<span class="pill ok">${riskState || "normal"}</span>`;
+    }
+
+    function setStatus(message, isError = false) {
+      const node = el("status-line");
+      node.textContent = message || "";
+      node.style.color = isError ? "var(--danger)" : "var(--muted)";
+    }
+
+    function renderOverview(data) {
+      const cards = [
+        ["玩家总数", data.playerCount],
+        ["24h 活跃", data.activePlayers24h],
+        ["订单总数", data.orderCount],
+        ["已支付", data.paidOrderCount],
+        ["已发货", data.deliveredOrderCount],
+        ["排行榜", data.leaderboardCount],
+      ];
+      el("overview-grid").innerHTML = cards.map(([label, value]) => `
+        <div class="metric">
+          <div class="label">${label}</div>
+          <div class="value">${value}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderPlayers(data) {
+      el("players-count").textContent = `共 ${data.total} 人`;
+      el("players-body").innerHTML = data.items.map((item) => `
+        <tr class="clickable" data-player-id="${item.playerId}">
+          <td><strong>${item.playerId}</strong><div class="muted">${item.guestId || ""}</div></td>
+          <td>${item.deviceId || "-"}</td>
+          <td>${item.latestSummary ? `${item.latestSummary.stageId} / Lv.${item.latestSummary.level} / P${item.latestSummary.power}` : "-"}</td>
+          <td>${pillForRisk(item.riskState)}</td>
+          <td>${formatTime(item.lastSeen)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderOrders(data) {
+      el("orders-count").textContent = `当前 ${data.items.length} 条`;
+      el("orders-body").innerHTML = data.items.map((item) => `
+        <tr>
+          <td><strong>${item.orderId}</strong><div class="muted">${formatTime(item.createdAt)}</div></td>
+          <td>${item.playerId}</td>
+          <td>${item.productId}<div class="muted">${item.productName || ""}</div></td>
+          <td>${item.status}</td>
+          <td>${(item.amountCents || 0) / 100} ${item.currency || "CNY"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLeaderboards(data) {
+      el("leaderboards-count").textContent = `共 ${data.total} 个榜单`;
+      el("leaderboards-body").innerHTML = data.items.map((board) => `
+        <tr>
+          <td>${board.leaderboardId}</td>
+          <td>${board.totalEntries}</td>
+          <td>${(board.topEntries || []).map((entry) => `${entry.playerId}:${entry.score} (${entry.riskState || "normal"})`).join("<br>") || "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLeaderboardAnomalies(data) {
+      el("leaderboard-anomalies-count").textContent = `当前 ${data.items.length} 条`;
+      el("leaderboard-anomalies-body").innerHTML = (data.items || []).map((item) => `
+        <tr class="clickable" data-anomaly-player-id="${item.playerId || ""}" data-anomaly-leaderboard-id="${item.leaderboardId || ""}">
+          <td>${item.playerId || "-"}</td>
+          <td>${item.leaderboardId || "-"}</td>
+          <td>${pillForRisk(item.riskState || "normal")}</td>
+          <td>${item.action || "-"}</td>
+          <td>${item.score || 0}</td>
+        </tr>
+      `).join("");
+      bindAnomalyRows();
+    }
+
+    function renderMail(data) {
+      el("mail-body").innerHTML = (data.items || []).map((item) => `
+        <tr class="clickable" data-player-id="${item.playerId || ""}">
+          <td>
+            <strong>${item.title || item.mailId}</strong>
+            <div class="muted tiny">${item.mailId}</div>
+            <div class="muted tiny">${formatTime(item.createdAt)}</div>
+          </td>
+          <td>
+            <div>${item.playerId || "-"}</div>
+            <div class="muted tiny">${item.deviceId || "-"}</div>
+          </td>
+          <td>
+            <div>${item.status || "-"}</div>
+            <div class="muted tiny">${item.claimedAt ? `领取于 ${formatTime(item.claimedAt)}` : "未领取"}</div>
+          </td>
+          <td>
+            <div>${item.source || "-"}</div>
+            <div class="muted tiny">${item.sentBy || "-"}</div>
+          </td>
+          <td>
+            <div>${item.attachmentCount || 0} 件</div>
+            <div class="muted tiny">${(item.attachmentSummary || []).map((attachment) => `${attachment.name || attachment.type}:${attachment.amount}`).join(" / ") || item.contentPreview || "-"}</div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderConfig(data) {
+      const manifest = data.manifest || {};
+      const configFiles = manifest.configFiles || [];
+      const metrics = [
+        ["客户端版本", manifest.clientVersion || "-"],
+        ["最低客户端", manifest.minClientVersion || "-"],
+        ["配置版本", manifest.configVersion || "-"],
+        ["最低配置", manifest.minConfigVersion || "-"],
+        ["商品版本", data.productsVersion || "-"],
+        ["商品数", manifest.commerce?.productCount || 0],
+      ];
+      el("config-metrics").innerHTML = metrics.map(([label, value]) => `
+        <div class="metric" style="min-width:0">
+          <div class="label">${label}</div>
+          <div class="value" style="font-size:20px">${value}</div>
+        </div>
+      `).join("");
+      el("config-files-body").innerHTML = configFiles.map((file) => `
+        <tr>
+          <td>${file.name || "-"}</td>
+          <td class="tiny">${file.url || "-"}</td>
+          <td class="tiny">${file.hash || "-"}</td>
+          <td>${file.size || 0}</td>
+        </tr>
+      `).join("");
+      el("config-body").textContent = JSON.stringify({
+        rollout: manifest.rollout || {},
+        runtime: manifest.runtime || {},
+        sourceWorkbook: manifest.sourceWorkbook || "",
+        generatedAt: manifest.generatedAtIso || manifest.generatedAt || 0,
+      }, null, 2);
+    }
+
+    function renderAuditLogs(data) {
+      el("audit-body").textContent = JSON.stringify(data.items || [], null, 2);
+    }
+
+    function renderSaveSummary(data) {
+      el("save-summary-body").textContent = JSON.stringify(data || {}, null, 2);
+    }
+
+    function fillReviewFields(playerId, leaderboardId) {
+      if (playerId) {
+        el("review-player-id").value = playerId;
+        el("risk-player-id").value = playerId;
+        el("mail-player-id").value = playerId;
+      }
+      if (leaderboardId) {
+        el("review-leaderboard-id").value = leaderboardId;
+        el("anomaly-leaderboard-filter").value = leaderboardId;
+      }
+    }
+
+    function bindPlayerRows() {
+      document.querySelectorAll("[data-player-id]").forEach((row) => {
+        row.addEventListener("click", () => {
+          loadPlayerDetail(row.dataset.playerId).catch((error) => setStatus(error.message, true));
+        });
+      });
+    }
+
+    function bindAnomalyRows() {
+      document.querySelectorAll("[data-anomaly-player-id]").forEach((row) => {
+        row.addEventListener("click", () => {
+          fillReviewFields(row.dataset.anomalyPlayerId, row.dataset.anomalyLeaderboardId);
+          loadPlayerDetail(row.dataset.anomalyPlayerId).catch((error) => setStatus(error.message, true));
+          setStatus(`已回填异常项：${row.dataset.anomalyPlayerId} / ${row.dataset.anomalyLeaderboardId}`);
+        });
+      });
+    }
+
+    async function refreshAll() {
+      const playerSearch = encodeURIComponent(el("player-search").value.trim());
+      const orderSearch = encodeURIComponent(el("order-search").value.trim());
+      const auditSearch = encodeURIComponent(el("audit-search").value.trim());
+      const mailSearch = encodeURIComponent(el("mail-search").value.trim());
+      const anomalyRisk = encodeURIComponent(el("anomaly-risk-filter").value.trim());
+      const anomalyLeaderboardId = encodeURIComponent(el("anomaly-leaderboard-filter").value.trim());
+      const anomalyAction = encodeURIComponent(el("anomaly-action-filter").value.trim());
+      const [overview, players, orders, leaderboards, anomalies, mail, config, auditLogs] = await Promise.all([
+        request("/api/admin/overview"),
+        request(`/api/admin/players?limit=40&search=${playerSearch}`),
+        request(`/api/admin/orders?limit=40&search=${orderSearch}`),
+        request("/api/admin/leaderboards?limitBoards=20&limitEntries=3"),
+        request(`/api/admin/leaderboard-anomalies?limit=20&riskState=${anomalyRisk}&leaderboardId=${anomalyLeaderboardId}&action=${anomalyAction}`),
+        request(`/api/admin/mail?limit=20&search=${mailSearch}`),
+        request("/api/admin/config"),
+        request(`/api/admin/audit-logs?limit=20&search=${auditSearch}`),
+      ]);
+      renderOverview(overview);
+      renderPlayers(players);
+      renderOrders(orders);
+      renderLeaderboards(leaderboards);
+      renderLeaderboardAnomalies(anomalies);
+      renderMail(mail);
+      renderConfig(config);
+      renderAuditLogs(auditLogs);
+      el("last-updated").textContent = `刷新于 ${new Date().toLocaleTimeString("zh-CN", { hour12: false })}`;
+      bindPlayerRows();
+      setStatus("后台数据已刷新");
+    }
+
+    async function loadPlayerDetail(playerId) {
+      const [data, saveSummary] = await Promise.all([
+        request(`/api/admin/player/${encodeURIComponent(playerId)}`),
+        request(`/api/admin/save-summary?playerId=${encodeURIComponent(playerId)}`),
+      ]);
+      el("detail-player-id").textContent = playerId;
+      el("risk-player-id").value = playerId;
+      el("review-player-id").value = playerId;
+      el("risk-state").value = data.player.riskState || "normal";
+      el("mail-player-id").value = playerId;
+      el("player-detail-body").textContent = JSON.stringify(data, null, 2);
+      renderSaveSummary(saveSummary);
+      setStatus(`已加载玩家 ${playerId} 详情`);
+    }
+
+    async function applyRiskState() {
+      const playerId = el("risk-player-id").value.trim();
+      if (!playerId) throw new Error("playerId required");
+      const data = await request("/api/admin/player/risk-state", {
+        method: "POST",
+        body: {
+          playerId,
+          riskState: el("risk-state").value,
+          reason: el("risk-reason").value.trim(),
+          actorId: "admin",
+        },
+      });
+      await loadPlayerDetail(playerId);
+      await refreshAll();
+      setStatus(`风险状态已更新为 ${data.riskState}`);
+    }
+
+    async function clearRiskBatch() {
+      const lines = el("risk-batch-player-ids").value
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+      if (!lines.length) throw new Error("playerIds required");
+      const data = await request("/api/admin/player/risk-state/batch", {
+        method: "POST",
+        body: {
+          playerIds: lines,
+          riskState: "normal",
+          reason: el("risk-reason").value.trim(),
+          actorId: "admin",
+        },
+      });
+      el("risk-batch-result").textContent = JSON.stringify(data, null, 2);
+      await refreshAll();
+      setStatus(`批量解除限制完成：${data.updatedCount} 成功`);
+    }
+
+    async function applyRiskStateBatch() {
+      const lines = el("risk-batch-player-ids").value
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+      if (!lines.length) throw new Error("playerIds required");
+      const data = await request("/api/admin/player/risk-state/batch", {
+        method: "POST",
+        body: {
+          playerIds: lines,
+          riskState: el("risk-state").value,
+          reason: el("risk-reason").value.trim(),
+          actorId: "admin",
+        },
+      });
+      el("risk-batch-result").textContent = JSON.stringify(data, null, 2);
+      await refreshAll();
+      setStatus(`批量风险状态更新完成：${data.updatedCount} 成功`);
+    }
+
+    async function reconcileOrder() {
+      const orderId = el("reconcile-order-id").value.trim();
+      if (!orderId) throw new Error("orderId required");
+      const data = await request("/api/admin/order/reconcile", {
+        method: "POST",
+        body: {
+          orderId,
+          actorId: el("reconcile-actor").value.trim() || "admin",
+        },
+      });
+      el("reconcile-result").textContent = JSON.stringify(data, null, 2);
+      await refreshAll();
+      setStatus(`订单 ${orderId} 补单完成`);
+    }
+
+    async function approveLeaderboardReview() {
+      const playerId = el("review-player-id").value.trim();
+      const leaderboardId = el("review-leaderboard-id").value.trim();
+      if (!playerId) throw new Error("playerId required");
+      if (!leaderboardId) throw new Error("leaderboardId required");
+      const data = await request("/api/admin/leaderboard/review", {
+        method: "POST",
+        body: {
+          playerId,
+          leaderboardId,
+          decision: "approve",
+          reason: el("review-reason").value.trim(),
+          actorId: el("review-actor").value.trim() || "admin",
+        },
+      });
+      el("review-result").textContent = JSON.stringify(data, null, 2);
+      await loadPlayerDetail(playerId);
+      await refreshAll();
+      setStatus(`排行榜复核已通过：${playerId} / ${leaderboardId}`);
+    }
+
+    async function approveLeaderboardReviewBatch() {
+      const items = el("review-batch-items").value
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          const [playerId, leaderboardId] = line.split(",").map((part) => part.trim());
+          return { playerId, leaderboardId };
+        });
+      if (!items.length) throw new Error("batch review items required");
+      const data = await request("/api/admin/leaderboard/review/batch", {
+        method: "POST",
+        body: {
+          items,
+          reason: el("review-reason").value.trim(),
+          actorId: el("review-actor").value.trim() || "admin",
+        },
+      });
+      el("review-result").textContent = JSON.stringify(data, null, 2);
+      await refreshAll();
+      setStatus(`批量复核完成：${data.approvedCount} 成功`);
+    }
+
+    async function sendMail() {
+      const playerId = el("mail-player-id").value.trim();
+      if (!playerId) throw new Error("playerId required");
+      const rawAttachments = el("mail-attachments").value.trim();
+      const attachments = rawAttachments ? JSON.parse(rawAttachments) : [];
+      const data = await request("/api/admin/mail/send", {
+        method: "POST",
+        body: {
+          playerId,
+          title: el("mail-title").value.trim(),
+          content: el("mail-content").value.trim(),
+          attachments,
+          actorId: "admin",
+        },
+      });
+      el("mail-result").textContent = JSON.stringify(data, null, 2);
+      await loadPlayerDetail(playerId);
+      await refreshAll();
+      setStatus(`邮件已发送到 ${playerId}`);
+    }
+
+    el("refresh-btn").addEventListener("click", () => {
+      refreshAll().catch((error) => setStatus(error.message, true));
+    });
+    el("risk-apply-btn").addEventListener("click", () => {
+      applyRiskState().catch((error) => setStatus(error.message, true));
+    });
+    el("risk-batch-clear-btn").addEventListener("click", () => {
+      clearRiskBatch().catch((error) => setStatus(error.message, true));
+    });
+    el("risk-batch-apply-btn").addEventListener("click", () => {
+      applyRiskStateBatch().catch((error) => setStatus(error.message, true));
+    });
+    el("reconcile-btn").addEventListener("click", () => {
+      reconcileOrder().catch((error) => setStatus(error.message, true));
+    });
+    el("review-approve-btn").addEventListener("click", () => {
+      approveLeaderboardReview().catch((error) => setStatus(error.message, true));
+    });
+    el("review-batch-approve-btn").addEventListener("click", () => {
+      approveLeaderboardReviewBatch().catch((error) => setStatus(error.message, true));
+    });
+    el("mail-send-btn").addEventListener("click", () => {
+      sendMail().catch((error) => setStatus(error.message, true));
+    });
+    el("player-search").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+    el("order-search").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+    el("audit-search").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+    el("mail-search").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+    el("anomaly-risk-filter").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+    el("anomaly-leaderboard-filter").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+    el("anomaly-action-filter").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+    el("admin-token").addEventListener("change", () => refreshAll().catch((error) => setStatus(error.message, true)));
+
+    refreshAll().catch((error) => {
+      setStatus(error.message, true);
+      el("config-body").textContent = error.message || "load failed";
+    });
+  </script>
+</body>
+</html>

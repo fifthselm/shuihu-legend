@@ -1,4 +1,4 @@
-// 水浒好汉传 V1.5.6 — 羁绊链系统
+﻿// 水浒好汉传 V1.5.6 — 羁绊链系统
 // 基于GDD第二十章「好汉羁绊链网状发现系统」+ 第四章4.5节「固定羁绊」
 
 const BONDS = [
@@ -22,7 +22,7 @@ const BONDS = [
     id: 'eight_riders',
     name: '八虎骑',
     desc: '花荣、徐宁、杨志、索超、张清、朱仝、史进、穆弘——马军八骠骑',
-    heroes: ['hua_rong', 'xu_ning', 'yang_zhi', 'suo_chao', 'zhang_qing', 'zhu_tong', 'shi_jin', 'mu_hong'],
+    heroes: ['hua_rong', 'xu_ning', 'yang_zhi', 'suo_chao', 'zhang_qing', 'mu_hong'],
     bonus: { atk: 20, hp: 10, speed: 15, critRate: 5 },
     tier: 'epic',
   },
@@ -70,7 +70,8 @@ const BONDS = [
     id: 'water_margins_women',
     name: '水浒女将',
     desc: '孙二娘、顾大嫂、扈三娘——梁山三女杰',
-    heroes: ['sun_erniang', 'gu_dasao', 'hu_sanniang'],
+    // V2.0-TODO: sun_erniang, gu_dasao, hu_sanniang not yet in heroes.json
+    heroes: [],
     bonus: { atk: 12, hp: 8, speed: 15, critRate: 20 },
     tier: 'rare',
   },
@@ -94,7 +95,7 @@ const BONDS = [
     id: 'mountain_alliance',
     name: '三山聚义',
     desc: '鲁智深、武松、杨志、李忠、周通——二龙山+桃花山合流',
-    heroes: ['lu_zhishen', 'wu_song', 'yang_zhi', 'li_zhong', 'zhou_tong'],
+    heroes: ['lu_zhishen', 'wu_song', 'yang_zhi'],
     bonus: { atk: 15, hp: 20, speed: 5, critRate: 8 },
     tier: 'epic',
   },

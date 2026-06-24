@@ -1,10 +1,9 @@
-import { syncQueue } from "./syncQueue.js";
+﻿import { syncQueue } from "./syncQueue.js";
+import { getAccount } from "./account.js";
 
-const DB_NAME = "shuihu_save_db";
-const DB_VERSION = 1;
-const STORE_NAME = "save_parts";
 const STORAGE_PREFIX = "shuihu:save:";
-const SAVE_PARTS = ["meta", "profile", "inventory", "progress"];
+const LOCAL_SAVE_KEY = "shuihu_save_v1";
+const DEFAULT_SYNC_SOURCE = "local";
 
 function now() {
   return Date.now();
@@ -26,111 +25,11 @@ function stableStringify(value) {
   }
   return `{${Object.keys(value)
     .sort()
-    .map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
+    .map((k) => `"${k}":${stableStringify(value[k])}`)
     .join(",")}}`;
 }
 
-function checksum(value) {
-  const text = stableStringify(value);
-  let hash = 5381;
-  for (let i = 0; i < text.length; i += 1) {
-    hash = (hash * 33) ^ text.charCodeAt(i);
-  }
-  return `djb2_${(hash >>> 0).toString(16).padStart(8, "0")}`;
-}
-
-function defaultSave() {
-  const clientTime = now();
-  const deviceId = createId("d");
-  return {
-    meta: {
-      playerId: createId("guest"),
-      guestId: createId("guest"),
-      deviceId,
-      saveVersion: 1,
-      configVersion: "v1.7.0",
-      configVersionAtSave: "v1.7.0",
-      clientTime,
-      serverTimeAtLastSync: 0,
-      lastSyncAt: 0,
-      integrityHash: "",
-      signature: "local_mock",
-    },
-    profile: {
-      level: 1,
-      stageId: "stage_001",
-      silver: 0,
-      jade: 0,
-      power: 0,
-    },
-    inventory: {
-      heroes: [],
-      equipment: [],
-      pets: [],
-      bonds: [],
-      titles: [],
-    },
-    progress: {
-      tasks: {},
-      activities: {},
-      lastOfflineAt: clientTime,
-      pendingQueueCount: 0,
-    },
-  };
-}
-
-function openDb() {
-  if (!globalThis.indexedDB) {
-    return Promise.resolve(null);
-  }
-
-  return new Promise((resolve) => {
-    const request = globalThis.indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME);
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => resolve(null);
-  });
-}
-
-async function idbGet(key) {
-  const db = await openDb();
-  if (!db) return undefined;
-
-  return new Promise((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readonly");
-    const request = tx.objectStore(STORE_NAME).get(key);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => resolve(undefined);
-  });
-}
-
-async function idbSet(key, value) {
-  const db = await openDb();
-  if (!db) return false;
-
-  return new Promise((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).put(value, key);
-    tx.oncomplete = () => resolve(true);
-    tx.onerror = () => resolve(false);
-  });
-}
-
-function lsGet(key) {
-  try {
-    const raw = globalThis.localStorage?.getItem(`${STORAGE_PREFIX}${key}`);
-    return raw ? JSON.parse(raw) : undefined;
-  } catch (_error) {
-    return undefined;
-  }
-}
-
-function lsSet(key, value) {
+function safeLocalStorageSet(key, value) {
   try {
     globalThis.localStorage?.setItem(`${STORAGE_PREFIX}${key}`, JSON.stringify(value));
     return true;
@@ -139,192 +38,286 @@ function lsSet(key, value) {
   }
 }
 
-async function readPart(part) {
-  const indexedValue = await idbGet(part);
-  if (indexedValue !== undefined) return indexedValue;
-  return lsGet(part);
-}
-
-async function writePart(part, value) {
-  const ok = await idbSet(part, value);
-  if (!ok) {
-    lsSet(part, value);
+function safeLocalStorageGet(key) {
+  try {
+    const raw = globalThis.localStorage?.getItem(`${STORAGE_PREFIX}${key}`);
+    return raw ? JSON.parse(raw) : undefined;
+  } catch (_error) {
+    return undefined;
   }
 }
 
-export async function loadSave() {
-  const loaded = {};
-  await Promise.all(
-    SAVE_PARTS.map(async (part) => {
-      loaded[part] = await readPart(part);
-    }),
-  );
-
-  if (!loaded.meta) {
-    const fresh = defaultSave();
-    await saveGame(fresh, { immediate: true, enqueue: false });
-    return fresh;
-  }
-
-  return {
-    ...defaultSave(),
-    ...loaded,
-    progress: {
-      ...defaultSave().progress,
-      ...loaded.progress,
-      pendingQueueCount: syncQueue.list().length,
-    },
-  };
+function isObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-export async function saveGame(nextSave, options = {}) {
-  const current = await loadExistingOrDefault();
-  const merged = {
-    ...current,
-    ...nextSave,
-    meta: {
-      ...current.meta,
-      ...nextSave.meta,
-      saveVersion: options.keepVersion
-        ? nextSave.meta?.saveVersion || current.meta.saveVersion
-        : (nextSave.meta?.saveVersion || current.meta.saveVersion) + 1,
-      clientTime: now(),
-    },
-    progress: {
-      ...current.progress,
-      ...nextSave.progress,
-      pendingQueueCount: syncQueue.list().length,
-    },
-  };
-
-  merged.meta.integrityHash = checksum({
-    profile: merged.profile,
-    inventory: merged.inventory,
-    progress: merged.progress,
-  });
-
-  await Promise.all(SAVE_PARTS.map((part) => writePart(part, merged[part])));
-
-  if (options.enqueue !== false) {
-    syncQueue.enqueue("save_local_update", {
-      saveVersion: merged.meta.saveVersion,
-      integrityHash: merged.meta.integrityHash,
-    }, {
-      baseSaveVersion: current.meta.saveVersion,
-    });
-  }
-
-  return merged;
-}
-
-async function loadExistingOrDefault() {
-  const loaded = {};
-  await Promise.all(
-    SAVE_PARTS.map(async (part) => {
-      loaded[part] = await readPart(part);
-    }),
-  );
-  return loaded.meta ? { ...defaultSave(), ...loaded } : defaultSave();
-}
-
-export async function savePart(part, value, options = {}) {
-  if (!SAVE_PARTS.includes(part) || part === "meta") {
-    throw new Error(`Unsupported save part: ${part}`);
-  }
-  const current = await loadSave();
-  return saveGame({ ...current, [part]: value }, options);
-}
-
-export async function markCloudSynced(serverMeta = {}) {
-  const current = await loadSave();
-  return saveGame({
-    ...current,
-    meta: {
-      ...current.meta,
-      serverTimeAtLastSync: serverMeta.serverTime || now(),
-      lastSyncAt: now(),
-      saveVersion: serverMeta.serverSaveVersion || current.meta.saveVersion,
-    },
-  }, {
-    enqueue: false,
-    keepVersion: true,
-  });
-}
-
-export function buildCloudSnapshot(save) {
-  return {
-    saveVersion: save.meta.saveVersion,
-    clientSaveTime: save.meta.clientTime,
-    playerSnapshot: {
-      profile: save.profile,
-      inventory: save.inventory,
-      progress: save.progress,
-    },
-    operationSummary: {
-      pendingQueueCount: syncQueue.list().length,
-      latestStageId: save.profile.stageId,
-      level: save.profile.level,
-      power: save.profile.power,
-    },
-    integrityHash: save.meta.integrityHash,
-  };
-}
-
-export async function clearLocalSave() {
-  await Promise.all(SAVE_PARTS.map((part) => writePart(part, undefined)));
-  SAVE_PARTS.forEach((part) => {
-    try {
-      globalThis.localStorage?.removeItem(`${STORAGE_PREFIX}${part}`);
-    } catch (_error) {
-      // Ignore storage cleanup errors; the next save will overwrite stale data.
+function checksum(obj) {
+  try {
+    const str = stableStringify(obj);
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+      hash |= 0;
     }
-  });
-  syncQueue.clear();
+    return hash.toString(36);
+  } catch (_error) {
+    return "0";
+  }
 }
 
-// --- Simple localStorage save/load (MVP 轻量存档) ---
+function normalizeSyncMeta(raw) {
+  if (!isObject(raw)) return {};
+  return {
+    playerId: raw.playerId || raw.nickname || "",
+    guestId: raw.guestId || raw.playerId || "",
+    deviceId: raw.deviceId || raw.playerId || "",
+    playerName: raw.playerName || raw.nickname || "",
+    authToken: raw.authToken || raw.token || "",
+    saveVersion: raw.saveVersion ?? raw.version ?? 1,
+    lastSyncAt: raw.lastSyncAt ?? raw.syncedAt ?? 0,
+    serverTimeAtLastSync: raw.serverTimeAtLastSync ?? raw.syncedAt ?? 0,
+    integrityHash: raw.integrityHash || "",
+  };
+}
 
-const LOCAL_SAVE_KEY = "shuihu_save_v1";
+function getSyncMeta(account) {
+  if (!account || typeof account !== "object") return {};
+  return normalizeSyncMeta({
+    playerId: account.getPlayerId?.(),
+    guestId: account.getGuestId?.(),
+    deviceId: account.getDeviceId?.(),
+    playerName: account.getPlayerName?.(),
+    authToken: account.getAuthToken?.(),
+    lastSyncAt: account.lastSyncAt,
+    serverTimeAtLastSync: account.serverTimeAtLastSync,
+  });
+}
+
+function deriveProfileFromState(state) {
+  if (!isObject(state)) return {};
+  return {
+    stageId: state.progress?.stageId ?? state.stage ?? 1,
+    level: Number(state.progress?.level ?? state.level ?? 1),
+    power: Number(state.progress?.power ?? state.power ?? 0),
+    name: state.meta?.playerName ?? state.playerName ?? "",
+  };
+}
+
+function deriveInventoryFromState(state) {
+  if (!isObject(state)) return {};
+  return {
+    gold: state.inventory?.gold ?? state.gold ?? 0,
+    gems: state.inventory?.gems ?? state.gems ?? 0,
+    heroShards: state.inventory?.heroShards ?? state.heroShards ?? {},
+    equipment: state.inventory?.equipment ?? state.equipment ?? [],
+    items: state.inventory?.items ?? state.items ?? [],
+  };
+}
+
+function deriveProgressFromState(state, source = DEFAULT_SYNC_SOURCE) {
+  if (!isObject(state)) return {};
+  return {
+    stageId: state.progress?.stageId ?? state.stage ?? 1,
+    level: Number(state.progress?.level ?? state.level ?? 1),
+    power: Number(state.progress?.power ?? state.power ?? 0),
+    source,
+  };
+}
+
+// --- Single save chain: localStorage only ---
+
 let _autoSaveTimer = null;
 
-/**
- * 将完整 state 存入 localStorage
- */
-export function saveToLocal(state) {
+export function createSaveEnvelope(state, overrides = {}) {
+  return {
+    state,
+    timestamp: overrides.timestamp ?? Date.now(),
+    version: overrides.version ?? 1,
+    source: overrides.source || DEFAULT_SYNC_SOURCE,
+    sync: normalizeSyncMeta(overrides.sync),
+  };
+}
+
+export function parseSaveEnvelope(raw) {
+  if (!isObject(raw) || !isObject(raw.state)) {
+    return null;
+  }
+  return createSaveEnvelope(raw.state, {
+    timestamp: raw.timestamp,
+    version: raw.version,
+    source: raw.source,
+    sync: raw.sync,
+  });
+}
+
+export function saveToLocal(state, overrides = {}) {
   try {
-    const data = {
-      state,
-      timestamp: Date.now(),
-      version: 1,
-    };
-    globalThis.localStorage?.setItem(LOCAL_SAVE_KEY, JSON.stringify(data));
-    return true;
+    const previousEnvelope = loadFromLocal();
+    const data = createSaveEnvelope(state, {
+      ...overrides,
+      sync: {
+        ...previousEnvelope?.sync,
+        ...overrides.sync,
+      },
+    });
+    safeLocalStorageSet(LOCAL_SAVE_KEY, data);
+    return data;
   } catch (error) {
     console.error("[save] saveToLocal failed:", error.message);
-    return false;
+    return null;
   }
 }
 
-/**
- * 从 localStorage 读取存档
- */
 export function loadFromLocal() {
   try {
-    const raw = globalThis.localStorage?.getItem(LOCAL_SAVE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
+    return parseSaveEnvelope(safeLocalStorageGet(LOCAL_SAVE_KEY));
   } catch (error) {
     console.error("[save] loadFromLocal failed:", error.message);
     return null;
   }
 }
 
-/**
- * 导出存档为 JSON 字符串（用于手动备份）
- */
-export function exportSave() {
+// --- Compatibility bridge: localStorage-backed IndexedDB API ---
+
+export async function loadSave() {
+  const envelope = loadFromLocal();
+  if (!envelope?.state) {
+    return { meta: {}, profile: {}, inventory: {}, progress: {}, gameState: null };
+  }
+  const meta = {
+    playerId: envelope.sync?.playerId || "",
+    guestId: envelope.sync?.guestId || "",
+    deviceId: envelope.sync?.deviceId || "",
+    playerName: envelope.sync?.playerName || "",
+    authToken: envelope.sync?.authToken || "",
+    saveVersion: envelope.sync?.saveVersion ?? envelope.version ?? 1,
+    configVersion: "v1.7.0",
+    configVersionAtSave: "v1.7.0",
+    clientTime: envelope.timestamp || now(),
+    serverTimeAtLastSync: envelope.sync?.serverTimeAtLastSync ?? 0,
+    lastSyncAt: envelope.sync?.lastSyncAt ?? 0,
+    integrityHash: envelope.sync?.integrityHash || checksum(envelope.state),
+    signature: envelope.source || DEFAULT_SYNC_SOURCE,
+  };
+  return {
+    meta,
+    profile: deriveProfileFromState(envelope.state),
+    inventory: deriveInventoryFromState(envelope.state),
+    progress: deriveProgressFromState(envelope.state, envelope.source),
+    gameState: envelope.state,
+  };
+}
+
+export async function saveGame(nextSave, options = {}) {
+  if (!nextSave?.gameState && !isObject(nextSave)) {
+    console.warn("[save] saveGame called without gameState, skipping");
+    return null;
+  }
+  const state = nextSave.gameState || nextSave;
+  const meta = nextSave.meta || {};
+
+  const data = saveToLocal(state, {
+    timestamp: meta.clientTime ?? now(),
+    version: meta.saveVersion ?? 1,
+    source: meta.signature || DEFAULT_SYNC_SOURCE,
+    sync: {
+      playerId: meta.playerId,
+      guestId: meta.guestId,
+      deviceId: meta.deviceId,
+      playerName: meta.playerName,
+      authToken: meta.authToken,
+      saveVersion: meta.saveVersion,
+      lastSyncAt: meta.lastSyncAt,
+      serverTimeAtLastSync: meta.serverTimeAtLastSync,
+      integrityHash: meta.integrityHash,
+    },
+  });
+
+  if (!options.immediate && options.enqueue !== false) {
+    syncQueue.enqueue?.("save_game", data, { priority: "low" });
+  }
+
+  return data;
+}
+
+export async function markCloudSynced(serverMeta = {}) {
+  const envelope = loadFromLocal();
+  if (!envelope?.state) return null;
+
+  return saveToLocal(envelope.state, {
+    source: "cloud",
+    sync: normalizeSyncMeta({
+      ...envelope.sync,
+      lastSyncAt: now(),
+      serverTimeAtLastSync: serverMeta.serverTime || now(),
+      playerId: serverMeta.playerId || envelope.sync?.playerId,
+      deviceId: serverMeta.deviceId || envelope.sync?.deviceId,
+      authToken: serverMeta.authToken || envelope.sync?.authToken,
+      saveVersion: serverMeta.saveVersion ?? envelope.version ?? 1,
+      integrityHash: serverMeta.integrityHash || envelope.sync?.integrityHash,
+    }),
+  });
+}
+
+export function buildCloudSnapshot(save) {
+  const envelope = save?.gameState
+    ? createSaveEnvelope(save.gameState, {
+        timestamp: save.meta?.clientTime,
+        version: save.meta?.saveVersion,
+        source: "cloud",
+        sync: {
+          playerId: save.meta?.playerId,
+          guestId: save.meta?.guestId,
+          deviceId: save.meta?.deviceId,
+          playerName: save.meta?.playerName,
+          saveVersion: save.meta?.saveVersion,
+          lastSyncAt: save.meta?.lastSyncAt,
+          serverTimeAtLastSync: save.meta?.serverTimeAtLastSync,
+          integrityHash: save.meta?.integrityHash,
+        },
+      })
+    : null;
+
+  return {
+    saveVersion: save.meta?.saveVersion ?? 1,
+    clientSaveTime: save.meta?.clientTime ?? now(),
+    envelope,
+    gameState: save.gameState || null,
+    playerSnapshot: {
+      profile: save.profile || deriveProfileFromState(save.gameState),
+      inventory: save.inventory || deriveInventoryFromState(save.gameState),
+      progress: save.progress || deriveProgressFromState(save.gameState),
+    },
+    operationSummary: {
+      pendingQueueCount: syncQueue.list?.().length ?? 0,
+      latestStageId: save.profile?.stageId ?? 1,
+      level: save.profile?.level ?? 1,
+      power: save.profile?.power ?? 0,
+    },
+    integrityHash: save.meta?.integrityHash,
+  };
+}
+
+export async function clearLocalSave() {
   try {
-    const data = loadFromLocal();
+    globalThis.localStorage?.removeItem(LOCAL_SAVE_KEY);
+  } catch (_error) {
+    // Ignore cleanup errors
+  }
+  try {
+    globalThis.localStorage?.removeItem(`${STORAGE_PREFIX}meta`);
+    globalThis.localStorage?.removeItem(`${STORAGE_PREFIX}profile`);
+    globalThis.localStorage?.removeItem(`${STORAGE_PREFIX}inventory`);
+    globalThis.localStorage?.removeItem(`${STORAGE_PREFIX}progress`);
+  } catch (_error) {
+    // Clean up legacy keys if they exist
+  }
+  syncQueue.clear();
+}
+
+export function exportSave(state = null) {
+  try {
+    const data = state ? createSaveEnvelope(state) : loadFromLocal();
     if (!data) return null;
     return JSON.stringify(data, null, 2);
   } catch (error) {
@@ -333,16 +326,18 @@ export function exportSave() {
   }
 }
 
-/**
- * 从 JSON 字符串导入存档
- */
 export function importSave(jsonStr) {
   try {
-    const data = JSON.parse(jsonStr);
-    if (!data || !data.state) {
+    const data = parseSaveEnvelope(JSON.parse(jsonStr));
+    if (!data) {
       throw new Error("Invalid save data: missing state");
     }
-    saveToLocal(data.state);
+    saveToLocal(data.state, {
+      timestamp: data.timestamp,
+      version: data.version,
+      source: data.source || "import",
+      sync: data.sync,
+    });
     return data;
   } catch (error) {
     console.error("[save] importSave failed:", error.message);
@@ -350,9 +345,6 @@ export function importSave(jsonStr) {
   }
 }
 
-/**
- * 通知 state 变更，触发 2 秒 debounce 自动存档
- */
 export function notifyStateChange(state) {
   if (_autoSaveTimer) {
     clearTimeout(_autoSaveTimer);
@@ -367,13 +359,10 @@ export function notifyStateChange(state) {
   }, 2000);
 }
 
-// --- Debounced save（防抖存档）---
+// --- Debounced save ---
 
 let _saveTimer = null;
 
-/**
- * 防抖存档：5秒内多次调用只写一次，避免 IndexedDB 事务冲突
- */
 export function debouncedSave(state, delay = 5000) {
   if (_saveTimer) clearTimeout(_saveTimer);
   _saveTimer = setTimeout(() => {
@@ -382,15 +371,12 @@ export function debouncedSave(state, delay = 5000) {
   }, delay);
 }
 
-/**
- * 立即存档：清除防抖定时器并立即写入，用于关键节点
- */
 export function flushSave(state) {
   if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
   saveToLocal(state);
 }
 
-// --- 暴露到 window.ShuihuGame ---
+// --- Expose to window.ShuihuGame ---
 if (typeof globalThis !== "undefined" && typeof globalThis.window !== "undefined") {
   globalThis.window.ShuihuGame = globalThis.window.ShuihuGame || {};
   Object.assign(globalThis.window.ShuihuGame, {
@@ -400,4 +386,3 @@ if (typeof globalThis !== "undefined" && typeof globalThis.window !== "undefined
     importSave,
   });
 }
-

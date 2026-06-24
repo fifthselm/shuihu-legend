@@ -1,0 +1,20 @@
+========== 测试: 模块导入验证 ==========
+✅ StatusEffectType: 8 keys — STUN,DOT,SHIELD,TAUNT,BERSERK,HEAL,DEBUFF,BUFF
+✅ RoleType: 4 keys
+✅ SkillType: 8 keys
+✅ TargetType: 4 keys
+✅ PassiveTrigger: 5 keys
+✅ statusEffects: applyDamageShield, applyStatus, createEffect, getTauntSource, isStunned, processPreAction, processRoundEnd
+✅ createEffect(stun): type=stun, remaining=2
+✅ STUN preAction: skipAction=true
+✅ classifyRole('爆发输出')=assault
+✅ classifyRole('坦克/输出')=guard
+✅ classifyRole('指挥/辅助')=command
+✅ classifyRole('法术输出')=magic
+✅ combat.js OK: runTurnBasedBattle, calculatePower
+✅ calculatePower: 1150
+✅ battle.js import OK
+✅ enemyUnit fix verified: declared at L283, first use at L284
+✅ generateStageEnemies(1): 10 enemies
+
+========== 测试完成 ==========

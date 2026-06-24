@@ -1,13 +1,30 @@
-const fs = require("fs");
-const path = require("path");
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import XLSX from "xlsx";
 
-const XLSX = require("xlsx");
-
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 const WORKBOOK_PATH = path.join(ROOT, "水浒好汉传-数值平衡表V1.7.xlsx");
 const OUTPUT_DIR = path.join(ROOT, "src", "config");
 
 const SCHEMA_VERSION = "1.7.0";
+const CONFIG_VERSION = `v${SCHEMA_VERSION}`;
+const CLIENT_VERSION = "1.5.6";
+const CONFIG_FILES = [
+  "heroes.json",
+  "equipment.json",
+  "stages.json",
+  "pets.json",
+  "resonance.json",
+  "economy.json",
+];
+const MANIFEST_PATHS = [
+  path.join(ROOT, "configs", "manifest.json"),
+  path.join(ROOT, "server", "manifest.json"),
+];
 
 // 好汉 ID 拼音对照表（含36天罡）
 const HERO_ID_MAP = {
@@ -75,6 +92,77 @@ function saveJSON(filename, data) {
   const text = JSON.stringify(wrapped, null, 2) + "\n";
   fs.writeFileSync(path.join(OUTPUT_DIR, filename), text, "utf8");
   console.log(`  ✓ ${filename} (${Buffer.byteLength(text)} bytes)`);
+}
+
+function toRangeObject(value) {
+  const match = String(value ?? "").match(/(-?\d[\d,]*)(?:\s*[~\-]\s*(-?\d[\d,]*))?/);
+  if (!match) return null;
+  const min = toNumber(match[1], NaN);
+  const max = toNumber(match[2] ?? match[1], NaN);
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return null;
+  return { min, max };
+}
+
+function createConfigFileEntry(name) {
+  const filePath = path.join(OUTPUT_DIR, name);
+  const content = fs.readFileSync(filePath);
+  return {
+    name,
+    url: `/src/config/${name}`,
+    hash: crypto.createHash("sha256").update(content).digest("hex"),
+    size: content.byteLength,
+  };
+}
+
+function writeManifest() {
+  const generatedAt = Date.now();
+  const manifest = {
+    clientVersion: CLIENT_VERSION,
+    minClientVersion: CLIENT_VERSION,
+    configVersion: CONFIG_VERSION,
+    currentConfigVersion: CONFIG_VERSION,
+    minConfigVersion: CONFIG_VERSION,
+    generatedAt,
+    generatedAtIso: new Date(generatedAt).toISOString(),
+    sourceWorkbook: path.basename(WORKBOOK_PATH),
+    files: CONFIG_FILES.map(createConfigFileEntry),
+    gray: { channel: "dev", rolloutPercent: 100 },
+  };
+  const text = JSON.stringify(manifest, null, 2) + "\n";
+  for (const manifestPath of MANIFEST_PATHS) {
+    fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
+    fs.writeFileSync(manifestPath, text, "utf8");
+    console.log(`  ✓ ${path.relative(ROOT, manifestPath)} (${Buffer.byteLength(text)} bytes)`);
+  }
+}
+
+function withEconomyCompat(resources, silver_curve, cost_items) {
+  return {
+    resources,
+    silver_curve,
+    cost_items,
+    resources_legacy: resources.map((item, index) => ({
+      id: `resource_${String(index + 1).padStart(2, "0")}`,
+      ...item,
+      mainSources: item.main_sources,
+      mainSinks: item.main_sinks,
+      dailyEstimateNormal: toRangeObject(item.daily_estimate_normal),
+      dailyEstimateHeavy: toRangeObject(item.daily_estimate_heavy),
+    })),
+    silverCurve: silver_curve.map((item) => ({
+      ...item,
+      basePerHour: item.base_per_hour,
+      buildingBonus: item.building_bonus,
+      monthlyCardBonus: item.monthly_card_bonus,
+      withCardPerHour: item.with_card_per_hour,
+      online8hIncome: item.online_8h_income,
+      offline12hIncome: item.offline_12h_income,
+    })),
+    costItems: cost_items.map((item) => ({
+      ...item,
+      levelRange: item.level_range,
+    })),
+  };
 }
 
 // ─── 好汉属性 ──────────────────────────────────────────
@@ -260,7 +348,7 @@ function exportEconomy(workbook) {
       });
   }
 
-  saveJSON("economy.json", { resources, silver_curve, cost_items });
+  saveJSON("economy.json", withEconomyCompat(resources, silver_curve, cost_items));
 }
 
 // ─── 主流程 ────────────────────────────────────────────
@@ -280,6 +368,7 @@ function main() {
   exportPets(workbook);
   exportResonance(workbook);
   exportEconomy(workbook);
+  writeManifest();
 
   console.log("\n✅ 全部导出完成");
 }

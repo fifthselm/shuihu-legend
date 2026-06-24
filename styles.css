@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   color-scheme: dark;
   --bg: #1a1a2e;
   --bg-card: #16213e;
@@ -15,33 +15,8 @@
   --green-terminal: #33ff33;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-
-/* --- 全局移动端优化 --- */
-html, body {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  overscroll-behavior: none;
-}
-
-body {
-  padding-top: var(--safe-top);
-  padding-bottom: var(--safe-bottom);
-}
-
-/* 按钮最小触摸目标 44px */
-button, .tab-button, .header-tab {
-  min-height: 32px;
-  touch-action: manipulation;
-}
-
-/* 防止iOS橡皮筋效果导致的误触 */
-.app-shell, .phone-frame {
-  overscroll-behavior-y: contain;
-}
   --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
   --transition-speed: 0.3s;
-
-  /* UX v2 — 设计Token */
   --color-gold-primary: #fbbf24;
   --color-gold-soft: rgba(251, 191, 36, 0.12);
   --color-purple-story: #a78bfa;
@@ -54,9 +29,28 @@ button, .tab-button, .header-tab {
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', system-ui, sans-serif;
 }
 
+html, body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+button, .tab-button, .header-tab {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.app-shell, .phone-frame {
+  overscroll-behavior-y: contain;
+}
 * {
   box-sizing: border-box;
 }
@@ -79,7 +73,7 @@ button {
   transition: all var(--transition-speed) ease;
 }
 
-/* -------------------- 加载提示 -------------------- */
+/* -------------------- 鍔犺浇鎻愮ず -------------------- */
 .load-hint {
   display: grid;
   place-items: center;
@@ -102,7 +96,7 @@ button {
   50% { opacity: 1; transform: scale(1.05); }
 }
 
-/* -------------------- 动画 -------------------- */
+/* -------------------- 鍔ㄧ敾 -------------------- */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -149,10 +143,12 @@ button {
   border-radius: 24px;
   background: var(--bg);
   box-shadow: var(--shadow);
+  padding-top: max(0px, var(--safe-top));
+  padding-bottom: max(0px, var(--safe-bottom));
   animation: fadeIn 0.6s ease-out;
 }
 
-/* -------------------- 启动画面 -------------------- */
+/* -------------------- 鍚姩鐢婚潰 -------------------- */
 .boot-screen {
   display: grid;
   align-content: space-between;
@@ -244,7 +240,7 @@ h2 {
   text-align: right;
 }
 
-/* 离线时长高亮 */
+/* 绂荤嚎鏃堕暱楂樹寒 */
 .offline-badge {
   display: inline-block;
   margin-left: 6px;
@@ -255,7 +251,7 @@ h2 {
   font-size: 12px;
 }
 
-/* -------------------- 按钮 -------------------- */
+/* -------------------- 鎸夐挳 -------------------- */
 .primary-action,
 .text-button,
 .icon-button,
@@ -287,7 +283,7 @@ h2 {
   box-shadow: 0 2px 8px rgba(192, 57, 43, 0.2);
 }
 
-/* -------------------- 游戏主画面 -------------------- */
+/* -------------------- 娓告垙涓荤敾闈?-------------------- */
 .game-screen {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
@@ -336,7 +332,7 @@ h2 {
   transform: scale(0.96);
 }
 
-/* -------------------- 资源栏 -------------------- */
+/* -------------------- 璧勬簮鏍?-------------------- */
 .resource-bar {
   gap: 3px;
   overflow-x: auto;
@@ -372,12 +368,12 @@ h2 {
   animation: numberJump 0.4s ease-out;
 }
 
-/* 局部刷新资源栏数值跳动 */
+/* 灞€閮ㄥ埛鏂拌祫婧愭爮鏁板€艰烦鍔?*/
 .res-item.number-jump {
   animation: numberJump 0.4s ease-out;
 }
 
-/* 体力倒计时 */
+/* 浣撳姏鍊掕鏃?*/
 .stamina-countdown {
   display: block;
   margin-top: 2px;
@@ -385,7 +381,7 @@ h2 {
   color: var(--accent-strong);
 }
 
-/* ===== P2-03 体力闪烁 ===== */
+/* ===== P2-03 浣撳姏闂儊 ===== */
 .stamina-countdown.pulse-warn {
   animation: staminaPulse 0.8s ease-in-out infinite;
 }
@@ -401,7 +397,7 @@ h2 {
   }
 }
 
-/* -------------------- 内容区域 -------------------- */
+/* -------------------- 鍐呭鍖哄煙 -------------------- */
 .content-stack {
   flex: 1;
   min-height: 0;
@@ -420,12 +416,12 @@ h2 {
   border-radius: 4px;
 }
 
-/* Tab 面板过渡 */
+/* Tab 闈㈡澘杩囨浮 */
 .tab-panel {
   animation: fadeIn 0.35s ease-out;
 }
 
-/* -------------------- 首页 -------------------- */
+/* -------------------- 棣栭〉 -------------------- */
 .summary-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -454,7 +450,7 @@ h2 {
   margin: 8px 0 0;
 }
 
-/* -------------------- 通用面板 -------------------- */
+/* -------------------- 閫氱敤闈㈡澘 -------------------- */
 .panel {
   padding: 12px;
   margin-bottom: 10px;
@@ -471,7 +467,7 @@ h2 {
   color: var(--accent);
 }
 
-/* 文字按钮（金色边框） */
+/* 鏂囧瓧鎸夐挳锛堥噾鑹茶竟妗嗭級 */
 .text-button {
   padding: 0 14px;
   border-radius: 8px;
@@ -492,7 +488,7 @@ h2 {
   transform: scale(0.96);
 }
 
-/* 红色次要按钮 */
+/* 绾㈣壊娆¤鎸夐挳 */
 .text-button--red {
   background: rgba(192, 57, 43, 0.14);
   color: #f5a0a0;
@@ -508,7 +504,7 @@ h2 {
   background: rgba(192, 57, 43, 0.35);
 }
 
-/* 绿色次要按钮 */
+/* 缁胯壊娆¤鎸夐挳 */
 .text-button--green {
   background: rgba(127, 164, 106, 0.14);
   color: #a8d4a0;
@@ -524,7 +520,7 @@ h2 {
   background: rgba(127, 164, 106, 0.35);
 }
 
-/* -------------------- 挂机收益 -------------------- */
+/* -------------------- 鎸傛満鏀剁泭 -------------------- */
 .gain-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -538,7 +534,7 @@ h2 {
   color: #c9e4b5;
 }
 
-/* -------------------- 战斗倍速按钮 -------------------- */
+/* -------------------- 鎴樻枟鍊嶉€熸寜閽?-------------------- */
 .speed-button {
   padding: 0 10px;
   border-radius: 8px;
@@ -562,7 +558,7 @@ h2 {
   transform: scale(0.96);
 }
 
-/* -------------------- 战斗面板 -------------------- */
+/* -------------------- 鎴樻枟闈㈡澘 -------------------- */
 .battle-progress {
   height: 12px;
   border-radius: 999px;
@@ -594,7 +590,7 @@ h2 {
   100% { transform: translateX(100%); }
 }
 
-/* ===== P2-04 Boss 主题 ===== */
+/* ===== P2-04 Boss 涓婚 ===== */
 .battle-panel.boss-theme {
   border: 2px solid rgba(255, 68, 68, 0.6);
   border-image: linear-gradient(135deg, #8b0000, #b8860b, #8b0000) 1;
@@ -612,12 +608,13 @@ h2 {
   box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
 }
 
-/* Terminal 风格战斗日志 */
+/* Terminal 椋庢牸鎴樻枟鏃ュ織 */
 .battle-log {
   height: 184px;
   margin-top: 12px;
   padding: 12px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 8px;
   background: #0a0a0a;
   border: 1px solid rgba(51, 255, 51, 0.15);
@@ -647,7 +644,7 @@ h2 {
   color: rgba(51, 255, 51, 0.5);
 }
 
-/* ===== P2-01 暴击高亮 ===== */
+/* ===== P2-01 鏆村嚮楂樹寒 ===== */
 .battle-log .crit-line {
   color: #ff4444;
   font-weight: 800;
@@ -673,9 +670,9 @@ h2 {
   font-style: italic;
 }
 
-/* ===== S11-D 战斗特效增强 ===== */
+/* ===== S11-D 鎴樻枟鐗规晥澧炲己 ===== */
 
-/* 击杀特效 — 边框红色闪烁 */
+/* 鍑绘潃鐗规晥 鈥?杈规绾㈣壊闂儊 */
 @keyframes killFlash {
   0%, 100% { border-color: rgba(255, 50, 50, 0.4); box-shadow: 0 0 8px rgba(255, 50, 50, 0.2); }
   50% { border-color: rgba(255, 50, 50, 1); box-shadow: 0 0 24px rgba(255, 50, 50, 0.7), 0 0 48px rgba(255, 80, 20, 0.4); }
@@ -684,7 +681,7 @@ h2 {
   animation: killFlash 0.3s ease-in-out 3;
 }
 
-/* 低血量警告 — 暗红脉冲背景 */
+/* 浣庤閲忚鍛?鈥?鏆楃孩鑴夊啿鑳屾櫙 */
 @keyframes lowHpPulse {
   0%, 100% { background: var(--panel); }
   50% { background: rgba(139, 0, 0, 0.3); }
@@ -693,7 +690,7 @@ h2 {
   animation: lowHpPulse 1.2s ease-in-out infinite;
 }
 
-/* Boss血条增强 — 加粗 + 火焰光晕 */
+/* Boss琛€鏉″寮?鈥?鍔犵矖 + 鐏劙鍏夋檿 */
 @keyframes bossHpBar {
   0%, 100% { box-shadow: 0 0 6px #ff4500, 0 0 12px #ff8c00, 0 0 20px rgba(255, 215, 0, 0.5); }
   50% { box-shadow: 0 0 12px #ff4500, 0 0 24px #ff8c00, 0 0 36px rgba(255, 215, 0, 0.8), 0 0 48px rgba(255, 69, 0, 0.3); }
@@ -708,7 +705,7 @@ h2 {
   animation: bossHpBar 1.5s ease-in-out infinite;
 }
 
-/* 连击大字 */
+/* 杩炲嚮澶у瓧 */
 .battle-log .combo-pop {
   color: #ffd700;
   font-size: 22px;
@@ -726,7 +723,7 @@ h2 {
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* 暴击伤害飘出 — 金色大字弹跳 */
+/* 鏆村嚮浼ゅ椋樺嚭 鈥?閲戣壊澶у瓧寮硅烦 */
 @keyframes critPop {
   0% { transform: translateY(4px); opacity: 0.6; }
   50% { transform: translateY(-2px); opacity: 1; }
@@ -740,7 +737,7 @@ h2 {
   animation: critPop 0.5s ease-out, critFlash 0.8s ease-in-out 3;
 }
 
-/* 普通伤害白色小字 */
+/* 鏅€氫激瀹崇櫧鑹插皬瀛?*/
 .battle-log .normal-hit {
   color: #aaa;
   font-size: 12px;
@@ -748,7 +745,7 @@ h2 {
   text-shadow: none;
 }
 
-/* -------------------- 自动推图开关 -------------------- */
+/* -------------------- 鑷姩鎺ㄥ浘寮€鍏?-------------------- */
 .auto-toggle {
   display: flex;
   align-items: center;
@@ -835,7 +832,7 @@ h2 {
   color: var(--accent-strong);
 }
 
-/* ===== P2-02 Toast 堆叠 ===== */
+/* ===== P2-02 Toast 鍫嗗彔 ===== */
 .toast-stack {
   position: fixed;
   bottom: 80px;
@@ -891,7 +888,7 @@ h2 {
   }
 }
 
-/* -------------------- 好汉卡片 -------------------- */
+/* -------------------- 濂芥眽鍗＄墖 -------------------- */
 .card-list {
   display: grid;
   gap: 10px;
@@ -1043,12 +1040,12 @@ h2 {
   font-size: 12px;
 }
 
-/* 装备卡片悬停 */
+/* 瑁呭鍗＄墖鎮仠 */
 .equip-card:hover {
   background: rgba(255, 255, 255, 0.055);
 }
 
-/* -------------------- 底部Tab -------------------- */
+/* -------------------- 搴曢儴Tab -------------------- */
 .bottom-tabs {
   height: 52px;
   gap: 2px;
@@ -1059,7 +1056,7 @@ h2 {
   position: relative;
 }
 
-/* 头部小Tab */
+/* 澶撮儴灏廡ab */
 .header-tab {
   font-size: 11px;
   padding: 3px 6px;
@@ -1129,7 +1126,7 @@ h2 {
   color: var(--accent-strong);
 }
 
-/* 激活Tab下划线 */
+/* 婵€娲籘ab涓嬪垝绾?*/
 .tab-button.is-active::after {
   content: "";
   position: absolute;
@@ -1148,19 +1145,19 @@ h2 {
   to { width: 24px; opacity: 1; }
 }
 
-/* Tab 内容过渡 */
+/* Tab 鍐呭杩囨浮 */
 .tab-content-enter {
   animation: fadeIn 0.35s ease-out;
 }
 
-/* 副行Tab - 更小更轻 */
+/* 鍓Tab - 鏇村皬鏇磋交 */
 .tab-sub { font-size: 11px; padding: 2px 6px; opacity: 0.7; }
 .tab-sub span { font-size: 12px; }
 .tab-sub strong { font-size: 9px; }
 .tab-sub.is-active { opacity: 1; }
 .tab-sub.is-active::after { width: 16px; height: 2px; bottom: -1px; }
 
-/* -------------------- 移动端适配 9:16 -------------------- */
+/* -------------------- 绉诲姩绔€傞厤 9:16 -------------------- */
 @media (max-width: 414px) {
   .app-shell {
     padding: 0;
@@ -1173,25 +1170,128 @@ h2 {
     max-height: none;
     border-radius: 0;
     border: 0;
+    padding-top: max(10px, var(--safe-top));
+    padding-bottom: max(10px, var(--safe-bottom));
   }
 
   .brand-lockup h1 {
-    font-size: 36px;
+    font-size: clamp(28px, 8vw, 36px);
   }
 
   .battle-log {
-    height: 160px;
+    height: 144px;
   }
 
   .toast {
     font-size: 13px;
     padding: 8px 16px;
   }
+
+  .top-bar {
+    padding: 8px 12px 6px !important;
+    gap: 8px;
+  }
+
+  .top-bar h1 {
+    font-size: 15px !important;
+    line-height: 1.2;
+  }
+
+  .resource-bar {
+    gap: 6px;
+    padding: 8px 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resource-pill,
+  .stamina-pill {
+    min-width: 0;
+  }
+
+  .content-stack {
+    padding: 8px 10px 12px;
+  }
+
+  .bottom-tabs {
+    padding-bottom: calc(8px + var(--safe-bottom));
+  }
+
+  .tab-button {
+    min-height: 48px;
+    min-width: 44px;
+    padding: 6px 4px;
+    touch-action: manipulation;
+  }
 }
 
-/* ==================== Sprint 2 UI 增强 ==================== */
+@media (max-width: 390px) {
+  .resource-bar {
+    grid-template-columns: 1fr 1fr;
+  }
 
-/* --- 装备品质边框 --- */
+  .resource-pill span,
+  .stamina-pill span {
+    font-size: 10px;
+  }
+
+  .resource-pill strong,
+  .stamina-pill strong {
+    font-size: 12px;
+  }
+
+  .panel,
+  .summary-card,
+  .boot-panel {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .battle-log {
+    height: 120px;
+    padding: 8px;
+  }
+
+  .battle-log p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .resource-bar {
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .resource-pill,
+  .stamina-pill {
+    padding: 4px 6px;
+  }
+
+  .resource-pill strong,
+  .stamina-pill strong {
+    font-size: 11px;
+  }
+
+  .bottom-tabs {
+    gap: 1px;
+    padding: 3px 2px;
+  }
+
+  .tab-button strong {
+    font-size: 10px;
+  }
+
+  .tab-button span {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+}
+
+/* ==================== Sprint 2 UI 澧炲己 ==================== */
+
+/* --- 瑁呭鍝佽川杈规 --- */
 .equip-card.quality-rare {
   border-color: #a855f7;
   border-left: 3px solid #a855f7;
@@ -1205,7 +1305,7 @@ h2 {
   border-left: 3px solid #6b7280;
 }
 
-/* --- 战力颜色分级 --- */
+/* --- 鎴樺姏棰滆壊鍒嗙骇 --- */
 .power-high {
   color: #fbbf24;
   font-weight: 800;
@@ -1222,7 +1322,7 @@ h2 {
   font-size: 13px;
 }
 
-/* --- 装备标签 --- */
+/* --- 瑁呭鏍囩 --- */
 .equipped-tag {
   display: inline-block;
   padding: 2px 8px;
@@ -1242,7 +1342,7 @@ h2 {
   font-weight: 600;
 }
 
-/* --- 装备属性预览 --- */
+/* --- 瑁呭灞炴€ч瑙?--- */
 .stat-preview {
   font-size: 11px;
   color: #4ade80;
@@ -1250,7 +1350,7 @@ h2 {
   white-space: nowrap;
 }
 
-/* --- 装备操作区 --- */
+/* --- 瑁呭鎿嶄綔鍖?--- */
 .equip-actions {
   display: flex;
   align-items: center;
@@ -1259,7 +1359,7 @@ h2 {
   flex-wrap: wrap;
 }
 
-/* --- 卸下按钮 --- */
+/* --- 鍗镐笅鎸夐挳 --- */
 .unequip-btn {
   background: rgba(239, 68, 68, 0.15);
   color: #fca5a5;
@@ -1273,7 +1373,7 @@ h2 {
   transform: scale(0.97);
 }
 
-/* --- 装备选择下拉 --- */
+/* --- 瑁呭閫夋嫨涓嬫媺 --- */
 .equip-select {
   background: rgba(96, 165, 250, 0.12);
   color: #93c5fd;
@@ -1287,7 +1387,7 @@ h2 {
   background: rgba(96, 165, 250, 0.2);
 }
 
-/* --- 装备穿戴按钮 --- */
+/* --- 瑁呭绌挎埓鎸夐挳 --- */
 .equip-wear-btn {
   background: rgba(96, 165, 250, 0.15);
   color: #93c5fd;
@@ -1301,7 +1401,7 @@ h2 {
   transform: scale(0.97);
 }
 
-/* --- 弹窗内好汉列表 --- */
+/* --- 寮圭獥鍐呭ソ姹夊垪琛?--- */
 .equip-modal-hero {
   cursor: pointer;
   transition: all 0.2s ease;
@@ -1311,7 +1411,7 @@ h2 {
   border-color: rgba(96, 165, 250, 0.4);
 }
 
-/* --- 好汉装备图标 --- */
+/* --- 濂芥眽瑁呭鍥炬爣 --- */
 .hero-equip-icon {
   display: inline-flex;
   align-items: center;
@@ -1326,7 +1426,7 @@ h2 {
   margin-left: 6px;
 }
 
-/* --- 升星预览 --- */
+/* --- 鍗囨槦棰勮 --- */
 .starup-preview {
   font-size: 10px;
   color: #fbbf24;
@@ -1334,7 +1434,7 @@ h2 {
   white-space: nowrap;
 }
 
-/* --- 小按钮通用样式 --- */
+/* --- 灏忔寜閽€氱敤鏍峰紡 --- */
 .small-button {
   padding: 4px 10px;
   border: 1px solid rgba(212, 165, 116, 0.3);
@@ -1355,7 +1455,7 @@ h2 {
   transform: scale(0.97);
 }
 
-/* --- 离线收益大按钮 --- */
+/* --- 绂荤嚎鏀剁泭澶ф寜閽?--- */
 .idle-claim-btn {
   display: block;
   width: 100%;
@@ -1383,7 +1483,7 @@ h2 {
   box-shadow: 0 2px 8px rgba(251, 146, 60, 0.15);
 }
 
-/* --- 阶段推荐面板 --- */
+/* --- 闃舵鎺ㄨ崘闈㈡澘 --- */
 .stage-recommend {
   padding: 10px 14px;
   margin-bottom: 10px;
@@ -1420,7 +1520,7 @@ h2 {
   border: 1px solid rgba(251, 146, 60, 0.2);
 }
 
-/* --- 建筑加成标签 --- */
+/* --- 寤虹瓚鍔犳垚鏍囩 --- */
 .building-bonus-tag {
   font-size: 11px;
   color: #c9e4b5;
@@ -1430,7 +1530,7 @@ h2 {
   margin-left: 4px;
 }
 
-/* --- 好汉面板操作区 --- */
+/* --- 濂芥眽闈㈡澘鎿嶄綔鍖?--- */
 .hero-actions {
   display: flex;
   gap: 6px;
@@ -1439,7 +1539,7 @@ h2 {
   align-items: center;
 }
 
-/* --- 好汉排序按钮 --- */
+/* --- 濂芥眽鎺掑簭鎸夐挳 --- */
 .hero-sort-bar {
   display: flex;
   gap: 6px;
@@ -1463,7 +1563,7 @@ h2 {
   background: rgba(251,191,36,0.1);
 }
 
-/* --- 好汉上阵标签 --- */
+/* --- 濂芥眽涓婇樀鏍囩 --- */
 .hero-deployed-tag {
   position: absolute;
   top: 4px;
@@ -1479,20 +1579,22 @@ h2 {
 
 /* 横屏提示 */
 @media (orientation: landscape) and (max-height: 520px) {
-  .app-shell::before {
+  body::before {
     content: "请旋转至竖屏";
     position: fixed;
     inset: 0;
-    z-index: 10;
+    z-index: 10000;
     display: grid;
     place-items: center;
     background: var(--bg);
     color: var(--text);
     font-size: 22px;
+    padding: 24px;
+    text-align: center;
   }
 }
 
-/* ===== P0-BASE: 弹窗体系 ===== */
+/* ===== P0-BASE: 寮圭獥浣撶郴 ===== */
 @keyframes slideUp {
   from { transform: translateY(100%); }
   to   { transform: translateY(0); }
@@ -1574,24 +1676,24 @@ h2 {
 .modal-btn.secondary-action { background: #374151; color: #e5e7eb; }
 .modal-btn.danger-action { background: #ef4444; color: #fff; }
 
-/* 胜利主题 */
+/* 鑳滃埄涓婚 */
 .modal-box.victory-theme { border-top: 3px solid #fbbf24; }
 .modal-box.victory-theme .modal-title { color: #4ade80; }
-/* 失败主题 */
+/* 澶辫触涓婚 */
 .modal-box.defeat-theme { border-top: 3px solid #ef4444; }
 .modal-box.defeat-theme .modal-title { color: #ef4444; }
-/* 警告主题 */
+/* 璀﹀憡涓婚 */
 .modal-box.warning-theme { border-top: 3px solid #fb923c; }
 .modal-box.warning-theme .modal-title { color: #fb923c; }
-/* 引导主题 */
+/* 寮曞涓婚 */
 .modal-box.tutorial-theme { border-top: 3px solid #60a5fa; }
 .modal-box.tutorial-theme .modal-title { color: #60a5fa; }
 
-/* 弹窗内奖励列表 */
+/* 寮圭獥鍐呭鍔卞垪琛?*/
 .modal-rewards { display: flex; flex-direction: column; gap: 6px; }
 .modal-reward-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(255,255,255,0.05); border-radius: 6px; font-size: 13px; }
 
-/* 战力预警 banner */
+/* 鎴樺姏棰勮 banner */
 .power-warning {
   padding: 8px 12px;
   font-size: 12px;
@@ -1603,7 +1705,7 @@ h2 {
 .power-warning.caution { background: rgba(251,146,60,0.15); color: #fdba74; }
 .power-warning.safe { background: rgba(74,222,128,0.1); color: #86efac; }
 
-/* 战斗分隔线 */
+/* 鎴樻枟鍒嗛殧绾?*/
 .battle-divider {
   text-align: center;
   color: #fbbf24;
@@ -1614,7 +1716,7 @@ h2 {
   margin: 8px 0;
 }
 
-/* 首页快捷入口 */
+/* 棣栭〉蹇嵎鍏ュ彛 */
 .home-shortcuts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1639,7 +1741,7 @@ h2 {
 .home-shortcut-btn:hover { background: rgba(255,255,255,0.08); }
 .home-shortcut-btn .shortcut-icon { font-size: 22px; }
 
-/* 建筑概况 */
+/* 寤虹瓚姒傚喌 */
 .home-building-summary {
   display: flex;
   align-items: center;
@@ -1653,7 +1755,7 @@ h2 {
 }
 .home-building-summary strong { color: #fbbf24; }
 
-/* 战斗简报折叠 */
+/* 鎴樻枟绠€鎶ユ姌鍙?*/
 .home-battle-brief {
   border: 1px solid #374151;
   border-radius: 8px;
@@ -1674,7 +1776,7 @@ h2 {
   line-height: 1.6;
 }
 
-/* ===== 羁绊面板折叠 (Sprint 2 P1) ===== */
+/* ===== 缇佺粖闈㈡澘鎶樺彔 (Sprint 2 P1) ===== */
 .bond-section {
   margin-bottom: 8px;
 }
@@ -1712,7 +1814,7 @@ h2 {
   max-height: 2000px;
 }
 
-/* ===== 每日签到 (Sprint 2 P1) ===== */
+/* ===== 姣忔棩绛惧埌 (Sprint 2 P1) ===== */
 .checkin-calendar {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -1793,7 +1895,7 @@ h2 {
   font-weight: 700;
 }
 
-/* ===== P2-06 金币飘散 ===== */
+/* ===== P2-06 閲戝竵椋樻暎 ===== */
 .coin-particle {
   position: absolute;
   font-size: 20px;
@@ -1806,7 +1908,7 @@ h2 {
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
 }
 
-/* ============ 红点徽章 ============ */
+/* ============ 绾㈢偣寰界珷 ============ */
 .badge-dot {
   display: inline-flex;
   align-items: center;
@@ -1831,7 +1933,7 @@ h2 {
   100% { transform: scale(1); }
 }
 
-/* ============ 上下文Header按钮 ============ */
+/* ============ 涓婁笅鏂嘓eader鎸夐挳 ============ */
 .header-action-btn {
   padding: 4px 10px;
   border: 1px solid var(--border);
@@ -1849,7 +1951,7 @@ h2 {
   background: rgba(251,191,36,0.1);
 }
 
-/* ============ 首页CTA按钮 ============ */
+/* ============ 棣栭〉CTA鎸夐挳 ============ */
 .home-cta-btn {
   display: block;
   width: 100%;
@@ -1869,7 +1971,7 @@ h2 {
   opacity: 0.9;
 }
 
-/* ============ 更多页卡片动效 ============ */
+/* ============ 鏇村椤靛崱鐗囧姩鏁?============ */
 .more-card {
   transition: transform 0.15s, border-color 0.15s;
 }
@@ -1878,7 +1980,7 @@ h2 {
   border-color: #fbbf24;
 }
 
-/* ============ 飘字动画 ============ */
+/* ============ 椋樺瓧鍔ㄧ敾 ============ */
 @keyframes float-up {
   0% { opacity: 0; transform: translate(-50%, 10px) scale(0.5); }
   15% { opacity: 1; transform: translate(-50%, 0) scale(1.2); }
@@ -1886,12 +1988,210 @@ h2 {
   100% { opacity: 0; transform: translate(-50%, -60px) scale(0.8); }
 }
 
-/* ============ 空状态 ============ */
+/* ============ 绌虹姸鎬?============ */
 .empty-state {
   animation: fadeIn 0.4s ease;
 }
 
 @keyframes pulse-border {
-  0%, 100% { border-color: #fbbf24; }
-  50% { border-color: rgba(251,191,36,0.3); }
+ 0%, 100% { border-color: #fbbf24; }
+ 50% { border-color: rgba(251,191,36,0.3); }
 }
+
+/* ===== P2-03 缃戠粶鐘舵€佹潯 ===== */
+.network-status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: calc(4px + var(--safe-top)) 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  text-align: center;
+}
+.network-status-bar--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.network-status-bar--online {
+  background: #16a34a;
+  color: #fff;
+}
+.network-status-bar--offline {
+  background: #dc2626;
+  color: #fff;
+}
+.network-status-bar--slow {
+  background: #f59e0b;
+  color: #111;
+}
+.network-status-bar__retry {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.modal-btn.secondary-btn,
+.modal-btn.secondary-action {
+  background: #374151;
+  color: #e5e7eb;
+}
+
+.cloud-feedback-card,
+.cloud-conflict-card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid rgba(212, 165, 116, 0.24);
+  border-radius: 8px;
+  background: rgba(18, 26, 48, 0.92);
+}
+
+.cloud-feedback-card__header,
+.cloud-conflict-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cloud-feedback-card p,
+.cloud-conflict-card__desc,
+.cloud-conflict-modal__intro,
+.cloud-conflict-modal__footnote {
+  margin: 8px 0 0;
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cloud-conflict-card__eyebrow {
+  margin: 0 0 4px;
+  color: #f59e0b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cloud-conflict-card h3,
+.cloud-summary-block h3,
+.cloud-conflict-modal__summary h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 14px;
+}
+
+.cloud-current-grid,
+.cloud-conflict-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cloud-summary-block,
+.cloud-conflict-modal__summary {
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  background: rgba(8, 15, 31, 0.78);
+}
+
+.cloud-summary-line,
+.cloud-conflict-modal__metrics div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 12px;
+}
+
+.cloud-summary-line:first-of-type,
+.cloud-conflict-modal__metrics div:first-of-type {
+  margin-top: 10px;
+}
+
+.cloud-summary-line span,
+.cloud-conflict-modal__metrics dt {
+  color: #94a3b8;
+}
+
+.cloud-summary-line strong,
+.cloud-conflict-modal__metrics dd {
+  margin: 0;
+  color: #f8fafc;
+  font-weight: 700;
+  text-align: right;
+}
+
+.cloud-summary-line strong.is-emphasis {
+  color: #fbbf24;
+}
+
+.cloud-conflict-modal__metrics {
+  margin: 0;
+}
+
+.cloud-conflict-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cloud-status-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cloud-status-chip--success {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+}
+
+.cloud-status-chip--warning {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+.cloud-status-chip--error {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+@media (max-width: 414px) {
+  .cloud-current-grid,
+  .cloud-conflict-grid,
+  .cloud-conflict-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .network-status-bar {
+    font-size: 11px;
+  }
+
+  .network-status-bar__retry {
+    min-height: 28px;
+    font-size: 10px;
+  }
+}
+

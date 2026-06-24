@@ -1,10 +1,17 @@
-import { buildCloudSnapshot, loadSave, markCloudSynced } from "./save.js";
+import { buildCloudSnapshot, createSaveEnvelope, loadSave, markCloudSynced, parseSaveEnvelope, saveGame, saveToLocal } from "./save.js";
 import { syncQueue } from "./syncQueue.js";
 import { getAccount } from "./account.js";
+import { DEFAULT_CLIENT_VERSION, DEFAULT_CONFIG_VERSION } from "../config/loader.js";
 
-const DEFAULT_BASE_URL = "http://localhost:8787";
-const DEFAULT_CLIENT_VERSION = "1.5.6";
-const DEFAULT_CONFIG_VERSION = "v1.7.0";
+function defaultBaseUrl() {
+  if (typeof location !== "undefined" && location?.origin) {
+    return location.origin;
+  }
+  return "http://localhost:8787";
+}
+
+const DEFAULT_BASE_URL = defaultBaseUrl();
+const LEADERBOARD_CACHE_KEY = "shuihu:leaderboardCache:v1";
 
 function createId(prefix = "req") {
   if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
@@ -16,6 +23,73 @@ function createId(prefix = "req") {
 function getOnlineState() {
   if (typeof globalThis.navigator === "undefined") return true;
   return globalThis.navigator.onLine !== false;
+}
+
+function readJsonStorage(key, fallback = null) {
+  try {
+    const raw = globalThis.localStorage?.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_error) {
+    return fallback;
+  }
+}
+
+function writeJsonStorage(key, value) {
+  try {
+    globalThis.localStorage?.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (_error) {
+    return false;
+  }
+}
+
+function isSaveQueueType(type) {
+  return type === "save_game" || type === "cloud_save_sync";
+}
+
+function pickLocalStage(state) {
+  return Number(
+    state?.progress?.currentStageId
+    ?? state?.progress?.highestStageCleared
+    ?? state?.progress?.stageId
+    ?? 0,
+  ) || 0;
+}
+
+function pickLocalPower(state) {
+  const team = Array.isArray(state?.team) ? state.team : [];
+  return team.reduce((total, hero) => total + (Number(hero?.power) || 0), 0);
+}
+
+export function buildSaveSummary(state, extras = {}) {
+  return {
+    label: extras.label || "",
+    stageId: pickLocalStage(state),
+    highestStageCleared: Number(state?.progress?.highestStageCleared ?? 0) || 0,
+    level: Number(state?.player?.level ?? state?.progress?.level ?? 0) || 0,
+    power: Number(extras.power ?? pickLocalPower(state)) || 0,
+    silver: Number(state?.resources?.silver ?? 0) || 0,
+    heroCount: Array.isArray(state?.team) ? state.team.length : 0,
+    updatedAt: Number(extras.updatedAt ?? Date.now()) || Date.now(),
+    saveVersion: Number(extras.saveVersion ?? 0) || 0,
+  };
+}
+
+function normalizeConflictPayload(data, localState) {
+  if (!data?.conflict) return null;
+  return {
+    reason: data.conflict.reason || "save_conflict",
+    serverSaveVersion: Number(data.serverSaveVersion ?? data.conflict.serverSaveVersion ?? 0) || 0,
+    nextSyncAfter: Number(data.nextSyncAfter ?? 0) || 0,
+    localSummary: buildSaveSummary(localState, {
+      label: "local",
+      updatedAt: Date.now(),
+    }),
+    serverSummary: {
+      ...(data.conflict.serverSummary || {}),
+      label: "server",
+    },
+  };
 }
 
 export class NetworkClient {
@@ -32,6 +106,21 @@ export class NetworkClient {
 
   setToken(token) {
     this.token = token || "";
+  }
+
+  async ensureGuestSession() {
+    if (this.token) {
+      return this.token;
+    }
+
+    const save = await loadSave();
+    if (save.meta?.authToken) {
+      this.setToken(save.meta.authToken);
+      return this.token;
+    }
+
+    const session = await this.guestLogin(save.meta?.deviceId);
+    return session.token;
   }
 
   /**
@@ -69,6 +158,22 @@ export class NetworkClient {
         return result;
       } catch (error) {
         lastError = error;
+        if (error.response?.code === 40101 && attempt < retries) {
+          this.setToken("");
+          const save = await loadSave();
+          await saveGame({
+            ...save,
+            meta: {
+              ...save.meta,
+              authToken: "",
+            },
+          }, {
+            enqueue: false,
+            keepVersion: true,
+          });
+          await this.ensureGuestSession();
+          continue;
+        }
         if (attempt < retries) {
           // 短暂等待后重试
           await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
@@ -126,20 +231,35 @@ export class NetworkClient {
       body,
     });
     this.setToken(result.data.token);
+    const save = await loadSave();
+    await saveGame({
+      ...save,
+      meta: {
+        ...save.meta,
+        playerId: result.data.playerId || save.meta.playerId,
+        guestId: result.data.guestId || save.meta.guestId,
+        deviceId: body.deviceId || save.meta.deviceId,
+        authToken: result.data.token || "",
+      },
+    }, {
+      enqueue: false,
+      keepVersion: true,
+    });
     return result.data;
   }
 
   async fetchManifest() {
-    const result = await this.request("/api/config/manifest");
+    const result = await this.requestWithRetry("/api/config/manifest");
     return result.data;
   }
 
   async fetchLatestSave() {
-    const result = await this.request("/api/save/latest");
+    await this.ensureGuestSession();
+    const result = await this.requestWithRetry("/api/save/latest");
     return result.data;
   }
 
-  async syncCloudSave() {
+  async syncCloudSave(options = {}) {
     if (!getOnlineState()) {
       const save = await loadSave();
       return this.queue.enqueue("cloud_save_sync", buildCloudSnapshot(save), {
@@ -148,16 +268,18 @@ export class NetworkClient {
     }
 
     const save = await loadSave();
+    await this.ensureGuestSession();
+    const outgoingSaveVersion = Number(options.forceSaveVersion ?? save.meta.saveVersion ?? 1) || 1;
     const body = {
       opId: createId("save"),
-      saveVersion: save.meta.saveVersion,
+      saveVersion: outgoingSaveVersion,
       clientSaveTime: save.meta.clientTime,
       snapshot: buildCloudSnapshot(save),
       queue: this.queue.list(),
       integrityHash: save.meta.integrityHash,
     };
 
-    const result = await this.request("/api/save/sync", {
+    const result = await this.requestWithRetry("/api/save/sync", {
       method: "POST",
       body,
     });
@@ -169,6 +291,7 @@ export class NetworkClient {
 
   async submitLeaderboard(candidate) {
     const save = await loadSave();
+    await this.ensureGuestSession();
     const body = {
       opId: candidate.opId || createId("rank"),
       leaderboardId: candidate.leaderboardId,
@@ -186,9 +309,93 @@ export class NetworkClient {
       });
     }
 
-    const result = await this.request("/api/leaderboard/submit", {
+    const result = await this.requestWithRetry("/api/leaderboard/submit", {
       method: "POST",
       body,
+    });
+    return result.data;
+  }
+
+  async fetchShopProducts() {
+    const result = await this.requestWithRetry("/api/shop/products", {
+      method: "GET",
+      retries: 1,
+    });
+    return result.data;
+  }
+
+  async createPayOrder({ productId, provider = "sandbox", quantity = 1, requestId = "", returnUrl = "" } = {}) {
+    await this.ensureGuestSession();
+    const result = await this.requestWithRetry("/api/pay/order/create", {
+      method: "POST",
+      body: { productId, provider, quantity, returnUrl },
+      requestId: requestId || createId("pay"),
+      retries: 1,
+    });
+    return result.data;
+  }
+
+  async queryPayOrder(orderId) {
+    await this.ensureGuestSession();
+    const encoded = encodeURIComponent(orderId);
+    try {
+      const result = await this.requestWithRetry(`/api/pay/order/${encoded}`, {
+        method: "GET",
+        retries: 1,
+      });
+      return result.data;
+    } catch (error) {
+      if (error.response?.code !== 40001 && error.response?.code !== 40401) throw error;
+      const fallback = await this.requestWithRetry(`/api/pay/order/query?orderId=${encoded}`, {
+        method: "GET",
+        retries: 1,
+      });
+      return fallback.data;
+    }
+  }
+
+  async reconcilePayOrder(orderId) {
+    await this.ensureGuestSession();
+    const encoded = encodeURIComponent(orderId);
+    const body = { orderId };
+    const candidates = [
+      ["/api/pay/order/reconcile", body],
+      [`/api/pay/order/${encoded}/reconcile`, {}],
+      ["/api/pay/order/resend", body],
+    ];
+    let lastError;
+    for (const [path, payload] of candidates) {
+      try {
+        const result = await this.requestWithRetry(path, {
+          method: "POST",
+          body: payload,
+          retries: 1,
+        });
+        return result.data;
+      } catch (error) {
+        lastError = error;
+        if (error.response?.code !== 40001 && error.response?.code !== 40401) throw error;
+      }
+    }
+    throw lastError;
+  }
+
+  async recoverPayOrders(requestId = "") {
+    await this.ensureGuestSession();
+    const result = await this.requestWithRetry("/api/pay/orders/recover", {
+      method: "POST",
+      body: {},
+      requestId: requestId || createId("pay_recover"),
+      retries: 1,
+    });
+    return result.data;
+  }
+
+  async fetchPlayerEntitlements() {
+    await this.ensureGuestSession();
+    const result = await this.requestWithRetry("/api/player/entitlements", {
+      method: "GET",
+      retries: 1,
     });
     return result.data;
   }
@@ -207,6 +414,20 @@ export class NetworkClient {
           await this.request("/api/leaderboard/submit", {
             method: "POST",
             body: item.payload,
+            requestId: item.opId,
+          });
+        } else if (isSaveQueueType(item.type)) {
+          const latestSave = await loadSave();
+          await this.request("/api/save/sync", {
+            method: "POST",
+            body: {
+              opId: item.opId,
+              saveVersion: latestSave.meta?.saveVersion || item.baseSaveVersion || 1,
+              clientSaveTime: latestSave.meta?.clientTime || item.clientTime,
+              snapshot: buildCloudSnapshot(latestSave),
+              queue: [],
+              integrityHash: latestSave.meta?.integrityHash || item.payloadHash,
+            },
             requestId: item.opId,
           });
         } else {
@@ -232,35 +453,84 @@ export class NetworkClient {
 
     return { flushed, remaining: this.queue.list().length, offline: false };
   }
+
+  async recoverAfterReconnect() {
+    if (!getOnlineState()) {
+      return { flushed: 0, remaining: this.queue.list().length, offline: true, recoveredOrders: 0 };
+    }
+
+    const queueResult = await this.flushQueue();
+    let recoveredOrders = 0;
+    try {
+      const recoverResult = await this.recoverPayOrders(createId("pay_recover"));
+      recoveredOrders = Number(recoverResult?.recoveredCount || 0);
+    } catch (_error) {
+      recoveredOrders = 0;
+    }
+    return {
+      ...queueResult,
+      recoveredOrders,
+      online: true,
+    };
+  }
 }
 
 export const networkClient = new NetworkClient();
+
+export function loadCachedRankings() {
+  const cached = readJsonStorage(LEADERBOARD_CACHE_KEY, null);
+  if (!cached || !Array.isArray(cached.items)) return null;
+  return {
+    items: cached.items,
+    updatedAt: Number(cached.updatedAt) || 0,
+    source: cached.source || "cache",
+    stale: true,
+    offline: false,
+    error: "",
+  };
+}
+
+function saveCachedRankings(items = [], source = "server") {
+  const payload = {
+    items: Array.isArray(items) ? items : [],
+    updatedAt: Date.now(),
+    source,
+  };
+  writeJsonStorage(LEADERBOARD_CACHE_KEY, payload);
+  return payload;
+}
 
 // --- 独立导出函数 ---
 
 /**
  * 上传存档到服务器
  */
-export async function uploadSave(state) {
-  const account = getAccount();
+export async function uploadSave(state, options = {}) {
   try {
-    const payload = {
-      state,
-      timestamp: Date.now(),
-      version: 1,
-      deviceId: account.deviceId,
-      guestId: account.guestId,
-      playerName: account.playerName,
-      saveSize: JSON.stringify(state).length
-    };
-    const result = await networkClient.requestWithRetry("/api/save", {
-      method: "POST",
-      body: payload,
+    saveToLocal(state, { source: "manual_upload" });
+    const result = await networkClient.syncCloudSave({
+      forceSaveVersion: options.forceSaveVersion,
     });
-    return { ...result, _meta: { saveTime: Date.now(), saveSize: payload.saveSize, serverTime: result?.serverTime } };
+    return {
+      code: 0,
+      message: "ok",
+      data: result,
+      _meta: {
+        saveTime: Date.now(),
+        saveSize: JSON.stringify(state).length,
+        serverTime: result?.serverTime || result?.serverSaveVersion || null,
+        forced: !!options.forceSaveVersion,
+      },
+    };
   } catch (error) {
     console.error("[network] uploadSave failed:", error.message);
-    return null;
+    return {
+      code: error.response?.code || 50000,
+      message: error.message || "upload_failed",
+      data: error.response?.data || null,
+      conflict: normalizeConflictPayload(error.response?.data, state),
+      error,
+    };
   }
 }
 
@@ -270,10 +540,34 @@ export async function uploadSave(state) {
 export async function downloadSave() {
   const account = getAccount();
   try {
-    const result = await networkClient.requestWithRetry("/api/save?deviceId=" + encodeURIComponent(account.deviceId), {
-      method: "GET",
-    });
-    return result;
+    const latest = await networkClient.fetchLatestSave();
+    const envelope = parseSaveEnvelope(latest?.latest?.snapshot?.envelope)
+      || parseSaveEnvelope(
+        latest?.latest?.snapshot?.gameState
+          ? createSaveEnvelope(latest.latest.snapshot.gameState, {
+              timestamp: latest.latest.clientSaveTime || latest.latest.serverSaveTime || Date.now(),
+              version: latest.serverSaveVersion || latest.latest.saveVersion || 1,
+              source: "cloud",
+            })
+          : null,
+      );
+
+    if (!envelope) {
+      const legacyResult = await networkClient.requestWithRetry(`/api/save?deviceId=${encodeURIComponent(account.deviceId)}`, {
+        method: "GET",
+      }).catch(() => null);
+      if (!legacyResult?.data) {
+        return null;
+      }
+      return legacyResult;
+    }
+
+    return {
+      code: 0,
+      message: "ok",
+      serverTime: latest?.latest?.serverSaveTime || Date.now(),
+      data: envelope,
+    };
   } catch (error) {
     console.error("[network] downloadSave failed:", error.message);
     return null;
@@ -314,10 +608,48 @@ export async function getRankings() {
     const result = await networkClient.requestWithRetry("/api/leaderboard", {
       method: "GET",
     });
-    return result;
+    const list = Array.isArray(result?.data) ? result.data : (result?.data?.rankings || result?.data?.list || []);
+    const cache = saveCachedRankings(list, "server");
+    return {
+      code: 0,
+      message: "ok",
+      data: {
+        items: list,
+        updatedAt: cache.updatedAt,
+        source: "server",
+        stale: false,
+        offline: false,
+        error: "",
+      },
+    };
   } catch (error) {
     console.error("[network] getRankings failed:", error.message);
-    return null;
+    const cached = loadCachedRankings();
+    if (cached) {
+      return {
+        code: 0,
+        message: "cached",
+        data: {
+          ...cached,
+          source: "cache",
+          stale: true,
+          offline: !getOnlineState(),
+          error: error.message || "leaderboard_unavailable",
+        },
+      };
+    }
+    return {
+      code: error.response?.code || 50000,
+      message: error.message || "leaderboard_unavailable",
+      data: {
+        items: [],
+        updatedAt: 0,
+        source: "empty",
+        stale: true,
+        offline: !getOnlineState(),
+        error: error.message || "leaderboard_unavailable",
+      },
+    };
   }
 }
 
@@ -345,4 +677,3 @@ if (typeof globalThis !== "undefined" && typeof globalThis.window !== "undefined
     checkConnection,
   });
 }
-

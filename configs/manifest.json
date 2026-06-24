@@ -1,28 +1,58 @@
 {
-  "configVersion": "v1.7.0-mvp",
+  "clientVersion": "1.5.6",
   "minClientVersion": "1.5.6",
-  "generatedAt": "2026-05-21T10:37:19.715Z",
+  "configVersion": "v1.7.0",
+  "currentConfigVersion": "v1.7.0",
+  "minConfigVersion": "v1.7.0",
+  "generatedAt": 1780672683977,
+  "generatedAtIso": "2026-06-05T15:18:03.977Z",
   "sourceWorkbook": "水浒好汉传-数值平衡表V1.7.xlsx",
   "files": [
     {
       "name": "heroes.json",
-      "hash": "43d6e9cbe42a84ba5435310e904064f63a34aae5e418a92ddfed048685666f6e",
-      "size": 40551
+      "url": "/src/config/heroes.json",
+      "hash": "190bd1aae1314b7640d2df8d920da572cb9337a70c673aff33fcb921fc9ace6e",
+      "size": 10432
+    },
+    {
+      "name": "equipment.json",
+      "url": "/src/config/equipment.json",
+      "hash": "16591bd2f5b7890c05f3d95a25ff592b942573aeead27529fbef25563b40c0d6",
+      "size": 4275
     },
     {
       "name": "stages.json",
-      "hash": "00e824d31ec651bb1b4729327f0e5ce3c6ad9f47f1b3ac85a9bb49f29c3a965c",
-      "size": 5229
-    },
-    {
-      "name": "economy.json",
-      "hash": "27f7c852af1485018a4f3272795455cd63e2f0d0a97d89f317a1eaff7e01c295",
-      "size": 20244
+      "url": "/src/config/stages.json",
+      "hash": "1271fb41406bb26523970f53b0926a91abf298500b3b343328e12fba0b9a132b",
+      "size": 4085
     },
     {
       "name": "pets.json",
-      "hash": "6c606157c2500408768fa34740a0b7de625852234a1a483fd2a29b6d83172166",
-      "size": 21088
+      "url": "/src/config/pets.json",
+      "hash": "b379031270d6a491cbf8c04de2fb3539e7991fbf54cc6a24ea810cd175a2455a",
+      "size": 13104
+    },
+    {
+      "name": "resonance.json",
+      "url": "/src/config/resonance.json",
+      "hash": "160cc964e7528e494e8c149040ff94ebeb0dea91853cb830435c277a3d52aab5",
+      "size": 5162
+    },
+    {
+      "name": "economy.json",
+      "url": "/src/config/economy.json",
+      "hash": "191eaa3c69994d0086711044ef4afd95044468cf3c9ff0e65562e38eaae9b0d2",
+      "size": 18425
+    },
+    {
+      "name": "products.json",
+      "url": "/src/config/products.json",
+      "hash": "commerce-products-v2",
+      "size": 6635
     }
-  ]
+  ],
+  "gray": {
+    "channel": "dev",
+    "rolloutPercent": 100
+  }
 }

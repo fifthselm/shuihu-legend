@@ -1,0 +1,116 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - main [ref=e113]:
+      - generic [ref=e114]:
+        - generic [ref=e115]:
+          - paragraph [ref=e116]: 梁山新客 · Lv.8
+          - heading "第 1 关" [level=1] [ref=e117]
+        - generic [ref=e118]:
+          - button "🏗️ 建设" [ref=e119] [cursor=pointer]
+          - button "📊 排行" [ref=e120] [cursor=pointer]
+          - button "☁️ 存档" [ref=e121] [cursor=pointer]
+      - region "资源栏" [ref=e122]:
+        - generic [ref=e123]:
+          - generic [ref=e124]: 银两
+          - strong [ref=e125]: 13,360
+        - generic [ref=e126]:
+          - generic [ref=e127]: 粮草
+          - strong [ref=e128]: "420"
+        - generic [ref=e129]:
+          - generic [ref=e130]: 将魂
+          - strong [ref=e131]: "36"
+        - generic [ref=e132]:
+          - generic [ref=e133]: 体力
+          - strong [ref=e134]: "88"
+        - generic [ref=e135]:
+          - generic [ref=e136]: 体力恢复
+          - strong [ref=e137]: 88/120
+      - generic [ref=e139]:
+        - generic [ref=e140]:
+          - generic [ref=e141]:
+            - generic [ref=e142]:
+              - text: Lv.
+              - strong [ref=e143]: "8"
+            - generic [ref=e144]: 梁山好汉
+          - generic [ref=e145]:
+            - button "开通月卡 +50%" [ref=e146] [cursor=pointer]
+            - button "终身卡 +30%" [ref=e147] [cursor=pointer]
+        - generic [ref=e148]:
+          - generic [ref=e149]:
+            - text: 第
+            - strong [ref=e150]: "1"
+            - text: 关 · 推荐战力
+            - strong [ref=e151]: "550"
+            - text: ✓ 达标
+          - button "⚔️ 出 征" [ref=e152] [cursor=pointer]
+          - generic [ref=e153]:
+            - text: 最高通关：第
+            - strong [ref=e154]: "0"
+            - text: 关
+        - generic [ref=e155]:
+          - generic [ref=e156]:
+            - text: 离线
+            - strong [ref=e157]: "0"
+            - text: 分钟 · 银两 +
+            - strong [ref=e158]: "920"
+            - text: /时
+          - button "💰 领取离线收益" [ref=e159] [cursor=pointer]
+          - generic [ref=e160]: 粮草 +28 · 将魂 +0
+        - generic [ref=e161]:
+          - generic [ref=e162]: 📋 每日任务
+          - generic [ref=e163]:
+            - generic [ref=e164]:
+              - generic [ref=e165]: 征战四方
+              - generic [ref=e167]: 0/10
+            - generic [ref=e168]:
+              - generic [ref=e169]: 聚财纳宝
+              - generic [ref=e171]: 0/5000
+            - generic [ref=e172]:
+              - generic [ref=e173]: 强将精兵
+              - generic [ref=e175]: 0/1
+        - generic [ref=e176]:
+          - button "🏅 里程碑 2/10 ▶" [ref=e177] [cursor=pointer]
+          - generic [ref=e178]: "|"
+          - button "🏆 成就 0/12 ▶" [ref=e179] [cursor=pointer]
+          - generic [ref=e180]: "|"
+          - button "🎯 训练：未选择 ▶" [ref=e181] [cursor=pointer]
+      - navigation "底部导航" [ref=e182]:
+        - button "山寨" [ref=e183] [cursor=pointer]:
+          - generic [ref=e184]: 🏠
+          - strong [ref=e185]: 山寨
+        - button "战斗" [ref=e186] [cursor=pointer]:
+          - generic [ref=e187]: ⚔️
+          - strong [ref=e188]: 战斗
+        - button "好汉" [ref=e189] [cursor=pointer]:
+          - generic [ref=e190]: 👤
+          - strong [ref=e191]: 好汉
+        - button "装备" [ref=e192] [cursor=pointer]:
+          - generic [ref=e193]: 🛡️
+          - strong [ref=e194]: 装备
+        - button "灵兽" [ref=e195] [cursor=pointer]:
+          - generic [ref=e196]: 🐉
+          - strong [ref=e197]: 灵兽
+        - button "更多" [ref=e198] [cursor=pointer]:
+          - generic [ref=e199]:
+            - text: 📋
+            - generic: "2"
+          - strong [ref=e200]: 更多
+    - generic [ref=e202]:
+      - button "✕" [ref=e203] [cursor=pointer]
+      - heading "📜 剧情章节 · 第1关" [level=2] [ref=e204]
+      - generic [ref=e206]:
+        - generic [ref=e207]: 📖 第一回 · 洪太尉误走妖魔
+        - generic [ref=e208]:
+          - paragraph [ref=e209]: 仁宗嘉祐三年，瘟疫盛行。天子命太尉洪信前往江西龙虎山，宣请张天师祈禳瘟疫。
+          - paragraph [ref=e210]: 洪太尉游山之时，闯入伏魔之殿，见石碑后凿着「遇洪而开」四字，执意命人掘开。
+          - paragraph [ref=e211]: 一声响亮，黑气冲天，化作百十道金光，四散而去。此乃三十六员天罡星、七十二座地煞星，降临凡间。
+          - paragraph [ref=e212]: 乱自上作，官逼民反。天下英雄，从此聚义梁山！
+        - generic [ref=e213]:
+          - generic [ref=e214]:
+            - generic [ref=e215]: 💰 银两
+            - strong [ref=e216]: "+500"
+          - generic [ref=e217]:
+            - generic [ref=e218]: 🎁
+            - strong [ref=e219]: 英雄碎片
+      - button "继续征程" [ref=e221] [cursor=pointer]
+  - generic [ref=e21]: 在线

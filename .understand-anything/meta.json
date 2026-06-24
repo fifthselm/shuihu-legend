@@ -1,0 +1,31 @@
+{
+  "lastAnalyzedAt": "2026-06-10T12:42:00.690Z",
+  "gitCommitHash": "673ae95df6e2fc9938195bd09e3b8f3760a5e861",
+  "version": "1.0.0",
+  "analyzedFiles": 200,
+  "mode": "full-local-script-assisted",
+  "outputLanguage": "zh",
+  "stats": {
+    "totalNodes": 1063,
+    "totalEdges": 2752,
+    "totalLayers": 8,
+    "tourSteps": 6,
+    "nodeTypes": {
+      "config": 18,
+      "file": 117,
+      "document": 60,
+      "table": 5,
+      "function": 861,
+      "class": 2
+    },
+    "edgeTypes": {
+      "contains": 863,
+      "imports": 257,
+      "calls": 1632
+    }
+  },
+  "warnings": {
+    "validationWarnings": 89,
+    "note": "未调用多 agent 子分析器；本次使用 understand-anything 本地扫描/导入/结构/指纹脚本，并由 Codex 组装中文层级与导览。"
+  }
+}

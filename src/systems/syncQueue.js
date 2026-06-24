@@ -132,7 +132,14 @@ export const syncQueue = new SyncQueue();
 
 // --- 独立导出函数 ---
 
-const DEFAULT_SERVER = "http://localhost:8787";
+function defaultServer() {
+  if (typeof location !== "undefined" && location?.origin) {
+    return location.origin;
+  }
+  return "http://localhost:8787";
+}
+
+const DEFAULT_SERVER = defaultServer();
 
 /**
  * 将操作加入离线同步队列
@@ -202,4 +209,3 @@ export function getQueueLength() {
     return 0;
   }
 }
-

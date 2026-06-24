@@ -193,20 +193,20 @@
     },
     {
       "id": "resource_009",
-      "name": "挂机银两产出曲线（PLACEHOLDER）",
-      "type": null,
-      "mainSources": [],
-      "mainSinks": [],
+      "name": "挂机银两产出曲线",
+      "type": "currency",
+      "mainSources": ["idle_reward", "stage_clear", "daily_quests", "events"],
+      "mainSinks": ["hero_star_up", "equipment_enhance", "building_upgrade", "pet_feed"],
       "dailyEstimateNormal": {
-        "min": 0,
-        "max": 0
+        "min": 2000,
+        "max": 5000
       },
       "dailyEstimateHeavy": {
-        "min": 0,
-        "max": 0
+        "min": 8000,
+        "max": 18000
       },
-      "scarcity": null,
-      "note": ""
+      "scarcity": "适中",
+      "note": "日均产消比目标 2:1~5:1，活跃玩家90天累计约120万银两"
     },
     {
       "id": "resource_010",
@@ -420,20 +420,20 @@
     },
     {
       "id": "resource_020",
-      "name": "主要消耗项银两标准（PLACEHOLDER）",
-      "type": null,
+      "name": "主要消耗项银两标准",
+      "type": "currency_sink",
       "mainSources": [],
-      "mainSinks": [],
+      "mainSinks": ["hero_star_up", "equipment_enhance", "building_upgrade", "pet_feed", "skill_upgrade", "enchant"],
       "dailyEstimateNormal": {
-        "min": 0,
-        "max": 0
+        "min": 1500,
+        "max": 4000
       },
       "dailyEstimateHeavy": {
-        "min": 0,
-        "max": 0
+        "min": 6000,
+        "max": 15000
       },
-      "scarcity": null,
-      "note": ""
+      "scarcity": "高",
+      "note": "消耗基准：6星天罡升级约需8万银两/次，满配好汉日均消耗约1.2万"
     },
     {
       "id": "resource_021",

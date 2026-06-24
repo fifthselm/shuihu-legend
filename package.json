@@ -5,12 +5,20 @@
   "scripts": {
     "start": "node server/index.cjs",
     "config:export": "node scripts/export_config.js",
+    "data:init": "node --no-warnings scripts/migrate_json_to_database.cjs --init-only",
+    "data:migrate": "node --no-warnings scripts/migrate_json_to_database.cjs",
+    "data:migrate:rollback": "node --no-warnings scripts/migrate_json_to_database.cjs --rollback-latest",
+    "data:migrate-snapshot": "node scripts/migrate_json_to_snapshot.cjs",
     "simulate:v156": "node scripts/simulate_v156.js",
+    "test:runtime-config": "node tests/runtime_config.cjs",
+    "test:migration": "node --no-warnings tests/migration_sqlite.cjs",
+    "test:acceptance": "node tests/acceptance_regression.cjs",
     "test:server": "node -e \"const http=require('http');http.get('http://localhost:8787/api/health',r=>{let d='';r.on('data',c=>d+=c);r.on('end',()=>console.log(d))})\""
   },
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "pg": "^8.21.0",
     "xlsx": "^0.18.5"
   }
 }

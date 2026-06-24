@@ -1,0 +1,1794 @@
+{
+  "projectName": "shuihu-haohan",
+  "projectDescription": "# 🎉 水浒好汉传 — 项目收官 **完成时间：** 2026-05-21 **GDD版本：** V1.5 → V1.5.6 **审计：** 31/31 (100%) --- ## 今日完整成果 ### 📝 核心交付 | 文件 | 状态 | |------|------| | `水浒好汉传-游戏设计方案.md` | V1.5.6，21章+15个子章节 | | `水浒好汉传-数值平衡表V1.7.xlsx` | 20 Sheet（含版本索引+90/180天仿真） | | `水浒好汉传-V1.5.6-90-180天仿真报告.md` | 经济/碎片/将魂/战力仿真 | | `水浒好汉传-统合审计报告-V1.5.md` | 31/31 ✅ | | `水浒好汉传-V2.0设计启动文档.md` | 4大系统方向 | | `水浒好汉传-V1.5.6-发布说明.md` | Changelog+风险+Pl",
+  "rawDescription": "# 🎉 水浒好汉传 — 项目收官\n\n**完成时间：** 2026-05-21  \n**GDD版本：** V1.5 → V1.5.6  \n**审计：** 31/31 (100%)  \n\n---\n\n## 今日完整成果\n\n### 📝 核心交付\n| 文件 | 状态 |\n|------|------|\n| `水浒好汉传-游戏设计方案.md` | V1.5.6，21章+15个子章节 |\n| `水浒好汉传-数值平衡表V1.7.xlsx` | 20 Sheet（含版本索引+90/180天仿真） |\n| `水浒好汉传-V1.5.6-90-180天仿真报告.md` | 经济/碎片/将魂/战力仿真 |\n| `水浒好汉传-统合审计报告-V1.5.md` | 31/31 ✅ |\n| `水浒好汉传-V2.0设计启动文档.md` | 4大系统方向 |\n| `水浒好汉传-V1.5.6-发布说明.md` | Changelog+风险+Playtest |\n| `研发文档/` | 手机端H5轻联网研发落地文档包（12份+索引） |\n\n### 🗂️ 归档文件\n| 目录 | 内容 |\n|------|------|\n| `归档/历史数值表/` | V1.2/V1.4/V1.5/V1.6 数值表历史版本 |\n| `归档/审计原始材料/` | GDD原始审计报告 |\n\n### 📱 研发落地文档\n| 文档包 | 内容 |\n|------|------|\n| `研发文档/README.md` | 12份研发文档索引 |\n| `研发文档/01-移动端技术方案书.md` | H5/小程序、手机适配、资源加载、低端机预算 |\n| `研发文档/02-轻联网架构与同步协议.md` | 离线可玩、联网补传、云同步、排行榜、充值边界 |\n| `研发文档/03-本地存档与云存档冲突规则.md` | 本地存档、云存档、多设备冲突、游客转正 |\n| `研发文档/04-客户端模块拆分与MVP开发说明.md` | 客户端模块、MVP范围、V2.0排除项 |\n| `研发文档/05-API接口与数据契约.md` | API、错误码、鉴权、幂等、支付回调 |\n| `研发文档/06-配置表规范与热更新.md` | Excel到JSON、manifest、灰度、回滚 |\n| `研发文档/07-战斗与离线收益服务端校验.md` | 战斗轻校验、离线收益上限、异常检测 |\n| `研发文档/08-移动端性能与资源预算.md` | 首屏、帧率、内存、资源、接口预算 |\n| `研发文档/09-埋点与Playtest数据字典.md` | 核心漏斗、事件名、参数、离线埋点 |\n| `研发文档/10-QA测试用例与验收清单.md` | 手机适配、断网、存档、支付、热更测试 |\n| `研发文档/11-发布与运维手册.md` | 环境、发布、CDN、监控、回滚、客服 |\n| `研发文档/12-美术资源规格与UI组件规范.md` | 像素资源尺寸、命名、组件、动效、压缩 |\n\n### 🔧 审计修复统计\n| 阶段 | 级别 | 数量 | 状态 |\n|------|------|------|------|\n| 一 | P0 立即 | 9 | ✅ |\n| 二 | P1 一周 | 11 | ✅ |\n| 三 | P2 两周 | 7 | ✅ |\n| 四 | P3 一月 | 4 | ✅ |\n\n### 📊 关键数值变化\n- 属性叠加：14.3x → 4.73x\n- 宠物倍率：×10 → ×7\n- 天罡成长：1.8 → 2.5\n- 卡叠加：×1.95 → +80%\n- 零氪周期：200天 → 3月\n- 鲸鱼消费：300 → 900元/月\n\n### 🚀 下一步\nV1.5.6冻结版开发者对接 → Playtest准备 → 根据仿真与实测再展开V2.0\n",
+  "languages": [
+    "json",
+    "yaml",
+    "markdown",
+    "xlsx",
+    "html",
+    "mermaid",
+    "javascript",
+    "css",
+    "txt"
+  ],
+  "frameworks": [
+    "ES Modules",
+    "Express",
+    "HTML/CSS",
+    "Node.js"
+  ],
+  "files": [
+    {
+      "path": ".codebuddy/settings.local.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-05-25T01-08-27-393Z.yml",
+      "language": "yaml",
+      "sizeLines": 2,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".understand-anything/config.json",
+      "language": "json",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".understand-anything/knowledge-graph.json",
+      "language": "json",
+      "sizeLines": 48,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".understand-anything/meta.json",
+      "language": "json",
+      "sizeLines": 11,
+      "fileCategory": "config"
+    },
+    {
+      "path": "挂机文字游戏特色功能调研报告.md",
+      "language": "markdown",
+      "sizeLines": 360,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "归档/历史数值表/水浒好汉传-数值平衡表V1.2.xlsx",
+      "language": "xlsx",
+      "sizeLines": 91,
+      "fileCategory": "code"
+    },
+    {
+      "path": "归档/历史数值表/水浒好汉传-数值平衡表V1.4.xlsx",
+      "language": "xlsx",
+      "sizeLines": 126,
+      "fileCategory": "code"
+    },
+    {
+      "path": "归档/历史数值表/水浒好汉传-数值平衡表V1.5.xlsx",
+      "language": "xlsx",
+      "sizeLines": 158,
+      "fileCategory": "code"
+    },
+    {
+      "path": "归档/历史数值表/水浒好汉传-数值平衡表V1.6.xlsx",
+      "language": "xlsx",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "归档/审计原始材料/水浒好汉传-GDD审计报告.md",
+      "language": "markdown",
+      "sizeLines": 458,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "水浒好汉传-深度设计审计-上线就绪评估.md",
+      "language": "markdown",
+      "sizeLines": 503,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "水浒好汉传-数值平衡表V1.7.xlsx",
+      "language": "xlsx",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "水浒好汉传-统合审计报告-V1.5.md",
+      "language": "markdown",
+      "sizeLines": 300,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "水浒好汉传-游戏设计方案.md",
+      "language": "markdown",
+      "sizeLines": 5144,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "水浒好汉传-UI流程图.html",
+      "language": "html",
+      "sizeLines": 855,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "水浒好汉传-V1.5.6-90-180天仿真报告.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "水浒好汉传-V1.5.6-发布说明.md",
+      "language": "markdown",
+      "sizeLines": 111,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "水浒好汉传-V2.0设计启动文档.md",
+      "language": "markdown",
+      "sizeLines": 189,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/01-移动端技术方案书.md",
+      "language": "markdown",
+      "sizeLines": 69,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/02-轻联网架构与同步协议.md",
+      "language": "markdown",
+      "sizeLines": 97,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/03-本地存档与云存档冲突规则.md",
+      "language": "markdown",
+      "sizeLines": 89,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/04-客户端模块拆分与MVP开发说明.md",
+      "language": "markdown",
+      "sizeLines": 68,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/05-API接口与数据契约.md",
+      "language": "markdown",
+      "sizeLines": 180,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/06-配置表规范与热更新.md",
+      "language": "markdown",
+      "sizeLines": 105,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/07-战斗与离线收益服务端校验.md",
+      "language": "markdown",
+      "sizeLines": 88,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/08-移动端性能与资源预算.md",
+      "language": "markdown",
+      "sizeLines": 66,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/09-埋点与Playtest数据字典.md",
+      "language": "markdown",
+      "sizeLines": 116,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/10-QA测试用例与验收清单.md",
+      "language": "markdown",
+      "sizeLines": 113,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/11-发布与运维手册.md",
+      "language": "markdown",
+      "sizeLines": 105,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/12-美术资源规格与UI组件规范.md",
+      "language": "markdown",
+      "sizeLines": 88,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/项目问题TODO.md",
+      "language": "markdown",
+      "sizeLines": 25,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/真机联调固定流程.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/ARCH-架构设计与任务分解-V1.5.6.md",
+      "language": "markdown",
+      "sizeLines": 192,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/ARCH-P2-打磨方案.md",
+      "language": "markdown",
+      "sizeLines": 625,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/ARCH-PhaseD-模块拆分方案.md",
+      "language": "markdown",
+      "sizeLines": 848,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/ARCH-Sprint14-任务分解.md",
+      "language": "markdown",
+      "sizeLines": 524,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/ARCH-Sprint2-任务分解.md",
+      "language": "markdown",
+      "sizeLines": 440,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/ARCH-Sprint3-任务分解.md",
+      "language": "markdown",
+      "sizeLines": 449,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/ARCH-Sprint4-方案.md",
+      "language": "markdown",
+      "sizeLines": 478,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/CODE-REVIEW-V1.7.0.md",
+      "language": "markdown",
+      "sizeLines": 83,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/MVP-多Agent开发组织方案.md",
+      "language": "markdown",
+      "sizeLines": 478,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/MVP-多Agent任务板.md",
+      "language": "markdown",
+      "sizeLines": 71,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/MVP-多Agent任务分发表.md",
+      "language": "markdown",
+      "sizeLines": 208,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/PM-完善方案-Sprint2.md",
+      "language": "markdown",
+      "sizeLines": 545,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/PM-Sprint14-GDD对照方案.md",
+      "language": "markdown",
+      "sizeLines": 187,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/PM-Sprint3-方案.md",
+      "language": "markdown",
+      "sizeLines": 668,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/PRD-增量-V1.5.6.md",
+      "language": "markdown",
+      "sizeLines": 536,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-测试报告-M2.md",
+      "language": "markdown",
+      "sizeLines": 184,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-测试报告-M3.md",
+      "language": "markdown",
+      "sizeLines": 238,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-P2.md",
+      "language": "markdown",
+      "sizeLines": 160,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-PhaseD.md",
+      "language": "markdown",
+      "sizeLines": 197,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint10.md",
+      "language": "markdown",
+      "sizeLines": 382,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint11.md",
+      "language": "markdown",
+      "sizeLines": 347,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint12.md",
+      "language": "markdown",
+      "sizeLines": 467,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint14.md",
+      "language": "markdown",
+      "sizeLines": 226,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint3.md",
+      "language": "markdown",
+      "sizeLines": 247,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint4.md",
+      "language": "markdown",
+      "sizeLines": 300,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint5.md",
+      "language": "markdown",
+      "sizeLines": 280,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint6.md",
+      "language": "markdown",
+      "sizeLines": 263,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint7.md",
+      "language": "markdown",
+      "sizeLines": 251,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint8.md",
+      "language": "markdown",
+      "sizeLines": 419,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归-Sprint9.md",
+      "language": "markdown",
+      "sizeLines": 203,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-回归测试-P0.md",
+      "language": "markdown",
+      "sizeLines": 207,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-全量回归-Sprint2.md",
+      "language": "markdown",
+      "sizeLines": 172,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/QA-终验-Sprint3P1.md",
+      "language": "markdown",
+      "sizeLines": 112,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "研发文档/README.md",
+      "language": "markdown",
+      "sizeLines": 33,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "configs/economy.json",
+      "language": "json",
+      "sizeLines": 938,
+      "fileCategory": "config"
+    },
+    {
+      "path": "configs/heroes.json",
+      "language": "json",
+      "sizeLines": 1732,
+      "fileCategory": "config"
+    },
+    {
+      "path": "configs/manifest.json",
+      "language": "json",
+      "sizeLines": 52,
+      "fileCategory": "config"
+    },
+    {
+      "path": "configs/pets.json",
+      "language": "json",
+      "sizeLines": 822,
+      "fileCategory": "config"
+    },
+    {
+      "path": "configs/stages.json",
+      "language": "json",
+      "sizeLines": 192,
+      "fileCategory": "config"
+    },
+    {
+      "path": "docs/class-diagram.mermaid",
+      "language": "mermaid",
+      "sizeLines": 190,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/sequence-diagram.mermaid",
+      "language": "mermaid",
+      "sizeLines": 96,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/system_design.md",
+      "language": "markdown",
+      "sizeLines": 575,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "index.html",
+      "language": "html",
+      "sizeLines": 26,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "overview.md",
+      "language": "markdown",
+      "sizeLines": 62,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "scripts/balance_sim.js",
+      "language": "javascript",
+      "sizeLines": 135,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/export_config.js",
+      "language": "javascript",
+      "sizeLines": 376,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/qa_browser_test_m2.cjs",
+      "language": "javascript",
+      "sizeLines": 342,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/qa_m3_new_features.js",
+      "language": "javascript",
+      "sizeLines": 604,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/qa_regression_m3.js",
+      "language": "javascript",
+      "sizeLines": 600,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/qa_regression_test.js",
+      "language": "javascript",
+      "sizeLines": 302,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/qa_test_m2.js",
+      "language": "javascript",
+      "sizeLines": 433,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/run_acceptance_regression.cjs",
+      "language": "javascript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/simulate_v156.js",
+      "language": "javascript",
+      "sizeLines": 403,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/index.cjs",
+      "language": "javascript",
+      "sizeLines": 2338,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/manifest.json",
+      "language": "json",
+      "sizeLines": 52,
+      "fileCategory": "config"
+    },
+    {
+      "path": "server/public/dashboard.html",
+      "language": "html",
+      "sizeLines": 71,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "src/config/economy.json",
+      "language": "json",
+      "sizeLines": 774,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/config/equipment.json",
+      "language": "json",
+      "sizeLines": 183,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/config/heroes.json",
+      "language": "json",
+      "sizeLines": 446,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/config/loader.js",
+      "language": "javascript",
+      "sizeLines": 215,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/config/pets.json",
+      "language": "json",
+      "sizeLines": 486,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/config/resonance.json",
+      "language": "json",
+      "sizeLines": 186,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/config/skillTypes.js",
+      "language": "javascript",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/config/stages.json",
+      "language": "json",
+      "sizeLines": 138,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/main.js",
+      "language": "javascript",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/account.js",
+      "language": "javascript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/achievements.js",
+      "language": "javascript",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/analytics.js",
+      "language": "javascript",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/bag.js",
+      "language": "javascript",
+      "sizeLines": 154,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/battle.js",
+      "language": "javascript",
+      "sizeLines": 858,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/battlePass.js",
+      "language": "javascript",
+      "sizeLines": 184,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/biography.js",
+      "language": "javascript",
+      "sizeLines": 228,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/bonds.js",
+      "language": "javascript",
+      "sizeLines": 151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/buildings.js",
+      "language": "javascript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/cap.js",
+      "language": "javascript",
+      "sizeLines": 329,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/chat.js",
+      "language": "javascript",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/collection.js",
+      "language": "javascript",
+      "sizeLines": 124,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/combat.js",
+      "language": "javascript",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/council.js",
+      "language": "javascript",
+      "sizeLines": 321,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/dailyQuests.js",
+      "language": "javascript",
+      "sizeLines": 84,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/dungeon.js",
+      "language": "javascript",
+      "sizeLines": 423,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/enchant.js",
+      "language": "javascript",
+      "sizeLines": 292,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/equipExp.js",
+      "language": "javascript",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/equipFusion.js",
+      "language": "javascript",
+      "sizeLines": 240,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/equipSets.js",
+      "language": "javascript",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/equipSmelt.js",
+      "language": "javascript",
+      "sizeLines": 402,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/equipStar.js",
+      "language": "javascript",
+      "sizeLines": 132,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/events.js",
+      "language": "javascript",
+      "sizeLines": 303,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/exchange.js",
+      "language": "javascript",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/formation.js",
+      "language": "javascript",
+      "sizeLines": 185,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/friends.js",
+      "language": "javascript",
+      "sizeLines": 194,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/guild.js",
+      "language": "javascript",
+      "sizeLines": 226,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/idle.js",
+      "language": "javascript",
+      "sizeLines": 255,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/idleReports.js",
+      "language": "javascript",
+      "sizeLines": 273,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/mail.js",
+      "language": "javascript",
+      "sizeLines": 161,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/microDecisions.js",
+      "language": "javascript",
+      "sizeLines": 452,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/milestones.js",
+      "language": "javascript",
+      "sizeLines": 96,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/network.js",
+      "language": "javascript",
+      "sizeLines": 422,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/networkStatus.js",
+      "language": "javascript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/partyRaid.js",
+      "language": "javascript",
+      "sizeLines": 272,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/pets.js",
+      "language": "javascript",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/prestige.js",
+      "language": "javascript",
+      "sizeLines": 301,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/pvp.js",
+      "language": "javascript",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/rebirth.js",
+      "language": "javascript",
+      "sizeLines": 323,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/reforge.js",
+      "language": "javascript",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/roles.js",
+      "language": "javascript",
+      "sizeLines": 223,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/save.js",
+      "language": "javascript",
+      "sizeLines": 388,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/saveBootstrap.js",
+      "language": "javascript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/shop.js",
+      "language": "javascript",
+      "sizeLines": 148,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/skills.js",
+      "language": "javascript",
+      "sizeLines": 284,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/skins.js",
+      "language": "javascript",
+      "sizeLines": 111,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/state.js",
+      "language": "javascript",
+      "sizeLines": 564,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/statusEffects.js",
+      "language": "javascript",
+      "sizeLines": 321,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/story.js",
+      "language": "javascript",
+      "sizeLines": 574,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/syncQueue.js",
+      "language": "javascript",
+      "sizeLines": 211,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/titles.js",
+      "language": "javascript",
+      "sizeLines": 298,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/trainingPlans.js",
+      "language": "javascript",
+      "sizeLines": 188,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/treasure.js",
+      "language": "javascript",
+      "sizeLines": 259,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/vip.js",
+      "language": "javascript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/systems/worldBoss.js",
+      "language": "javascript",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui.js",
+      "language": "javascript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/bindEvents.js",
+      "language": "javascript",
+      "sizeLines": 2072,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/components.js",
+      "language": "javascript",
+      "sizeLines": 373,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/achievements.js",
+      "language": "javascript",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/bag.js",
+      "language": "javascript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/battle.js",
+      "language": "javascript",
+      "sizeLines": 467,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/battlePass.js",
+      "language": "javascript",
+      "sizeLines": 173,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/biography.js",
+      "language": "javascript",
+      "sizeLines": 296,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/bonds.js",
+      "language": "javascript",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/buildings.js",
+      "language": "javascript",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/chat.js",
+      "language": "javascript",
+      "sizeLines": 124,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/checkin.js",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/cloud.js",
+      "language": "javascript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/collection.js",
+      "language": "javascript",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/council.js",
+      "language": "javascript",
+      "sizeLines": 222,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/dungeon.js",
+      "language": "javascript",
+      "sizeLines": 279,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/equipment.js",
+      "language": "javascript",
+      "sizeLines": 154,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/events.js",
+      "language": "javascript",
+      "sizeLines": 217,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/exchange.js",
+      "language": "javascript",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/formation.js",
+      "language": "javascript",
+      "sizeLines": 174,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/friends.js",
+      "language": "javascript",
+      "sizeLines": 217,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/guild.js",
+      "language": "javascript",
+      "sizeLines": 512,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/heroes.js",
+      "language": "javascript",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/home.js",
+      "language": "javascript",
+      "sizeLines": 228,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/leaderboard.js",
+      "language": "javascript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/mail.js",
+      "language": "javascript",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/more.js",
+      "language": "javascript",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/pets.js",
+      "language": "javascript",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/prestige.js",
+      "language": "javascript",
+      "sizeLines": 126,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/pvp.js",
+      "language": "javascript",
+      "sizeLines": 276,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/rumors.js",
+      "language": "javascript",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/shop.js",
+      "language": "javascript",
+      "sizeLines": 77,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/skins.js",
+      "language": "javascript",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/treasure.js",
+      "language": "javascript",
+      "sizeLines": 292,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/panels/worldBoss.js",
+      "language": "javascript",
+      "sizeLines": 91,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/render.js",
+      "language": "javascript",
+      "sizeLines": 236,
+      "fileCategory": "code"
+    },
+    {
+      "path": "styles.css",
+      "language": "css",
+      "sizeLines": 1939,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "tests/acceptance_regression_result.txt",
+      "language": "txt",
+      "sizeLines": 14,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tests/acceptance_regression.cjs",
+      "language": "javascript",
+      "sizeLines": 420,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/combat-v2.test.js",
+      "language": "javascript",
+      "sizeLines": 523,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/regression_result.txt",
+      "language": "txt",
+      "sizeLines": 19,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tests/regression_runner.cjs",
+      "language": "javascript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/regression_v2.mjs",
+      "language": "javascript",
+      "sizeLines": 247,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/run_test.cjs",
+      "language": "javascript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_reforge.js",
+      "language": "javascript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 200,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "large",
+  "stats": {
+    "filesScanned": 200,
+    "byCategory": {
+      "config": 18,
+      "code": 118,
+      "docs": 60,
+      "markup": 4
+    },
+    "byLanguage": {
+      "json": 17,
+      "yaml": 1,
+      "unknown": 1,
+      "markdown": 58,
+      "xlsx": 5,
+      "html": 3,
+      "mermaid": 2,
+      "javascript": 110,
+      "css": 1,
+      "txt": 2
+    }
+  },
+  "package": {
+    "name": "shuihu-haohan",
+    "version": "1.7.0",
+    "scripts": {
+      "start": "node server/index.cjs",
+      "config:export": "node scripts/export_config.js",
+      "simulate:v156": "node scripts/simulate_v156.js",
+      "test:server": "node -e \"const http=require('http');http.get('http://localhost:8787/api/health',r=>{let d='';r.on('data',c=>d+=c);r.on('end',()=>console.log(d))})\""
+    },
+    "dependencies": {
+      "cors": "^2.8.6",
+      "express": "^5.2.1",
+      "xlsx": "^0.18.5"
+    }
+  },
+  "importMap": {
+    ".codebuddy/settings.local.json": [],
+    ".playwright-cli/page-2026-05-25T01-08-27-393Z.yml": [],
+    ".understand-anything/.understandignore": [],
+    ".understand-anything/config.json": [],
+    ".understand-anything/knowledge-graph.json": [],
+    ".understand-anything/meta.json": [],
+    "挂机文字游戏特色功能调研报告.md": [],
+    "归档/历史数值表/水浒好汉传-数值平衡表V1.2.xlsx": [],
+    "归档/历史数值表/水浒好汉传-数值平衡表V1.4.xlsx": [],
+    "归档/历史数值表/水浒好汉传-数值平衡表V1.5.xlsx": [],
+    "归档/历史数值表/水浒好汉传-数值平衡表V1.6.xlsx": [],
+    "归档/审计原始材料/水浒好汉传-GDD审计报告.md": [],
+    "水浒好汉传-深度设计审计-上线就绪评估.md": [],
+    "水浒好汉传-数值平衡表V1.7.xlsx": [],
+    "水浒好汉传-统合审计报告-V1.5.md": [],
+    "水浒好汉传-游戏设计方案.md": [],
+    "水浒好汉传-UI流程图.html": [],
+    "水浒好汉传-V1.5.6-90-180天仿真报告.md": [],
+    "水浒好汉传-V1.5.6-发布说明.md": [],
+    "水浒好汉传-V2.0设计启动文档.md": [],
+    "研发文档/01-移动端技术方案书.md": [],
+    "研发文档/02-轻联网架构与同步协议.md": [],
+    "研发文档/03-本地存档与云存档冲突规则.md": [],
+    "研发文档/04-客户端模块拆分与MVP开发说明.md": [],
+    "研发文档/05-API接口与数据契约.md": [],
+    "研发文档/06-配置表规范与热更新.md": [],
+    "研发文档/07-战斗与离线收益服务端校验.md": [],
+    "研发文档/08-移动端性能与资源预算.md": [],
+    "研发文档/09-埋点与Playtest数据字典.md": [],
+    "研发文档/10-QA测试用例与验收清单.md": [],
+    "研发文档/11-发布与运维手册.md": [],
+    "研发文档/12-美术资源规格与UI组件规范.md": [],
+    "研发文档/项目问题TODO.md": [],
+    "研发文档/真机联调固定流程.md": [],
+    "研发文档/ARCH-架构设计与任务分解-V1.5.6.md": [],
+    "研发文档/ARCH-P2-打磨方案.md": [],
+    "研发文档/ARCH-PhaseD-模块拆分方案.md": [],
+    "研发文档/ARCH-Sprint14-任务分解.md": [],
+    "研发文档/ARCH-Sprint2-任务分解.md": [],
+    "研发文档/ARCH-Sprint3-任务分解.md": [],
+    "研发文档/ARCH-Sprint4-方案.md": [],
+    "研发文档/CODE-REVIEW-V1.7.0.md": [],
+    "研发文档/MVP-多Agent开发组织方案.md": [],
+    "研发文档/MVP-多Agent任务板.md": [],
+    "研发文档/MVP-多Agent任务分发表.md": [],
+    "研发文档/PM-完善方案-Sprint2.md": [],
+    "研发文档/PM-Sprint14-GDD对照方案.md": [],
+    "研发文档/PM-Sprint3-方案.md": [],
+    "研发文档/PRD-增量-V1.5.6.md": [],
+    "研发文档/QA-测试报告-M2.md": [],
+    "研发文档/QA-测试报告-M3.md": [],
+    "研发文档/QA-回归-P2.md": [],
+    "研发文档/QA-回归-PhaseD.md": [],
+    "研发文档/QA-回归-Sprint10.md": [],
+    "研发文档/QA-回归-Sprint11.md": [],
+    "研发文档/QA-回归-Sprint12.md": [],
+    "研发文档/QA-回归-Sprint14.md": [],
+    "研发文档/QA-回归-Sprint3.md": [],
+    "研发文档/QA-回归-Sprint4.md": [],
+    "研发文档/QA-回归-Sprint5.md": [],
+    "研发文档/QA-回归-Sprint6.md": [],
+    "研发文档/QA-回归-Sprint7.md": [],
+    "研发文档/QA-回归-Sprint8.md": [],
+    "研发文档/QA-回归-Sprint9.md": [],
+    "研发文档/QA-回归测试-P0.md": [],
+    "研发文档/QA-全量回归-Sprint2.md": [],
+    "研发文档/QA-终验-Sprint3P1.md": [],
+    "研发文档/README.md": [],
+    "configs/economy.json": [],
+    "configs/heroes.json": [],
+    "configs/manifest.json": [],
+    "configs/pets.json": [],
+    "configs/stages.json": [],
+    "docs/class-diagram.mermaid": [],
+    "docs/sequence-diagram.mermaid": [],
+    "docs/system_design.md": [],
+    "index.html": [],
+    "overview.md": [],
+    "package.json": [],
+    "scripts/balance_sim.js": [],
+    "scripts/export_config.js": [],
+    "scripts/qa_browser_test_m2.cjs": [],
+    "scripts/qa_m3_new_features.js": [],
+    "scripts/qa_regression_m3.js": [],
+    "scripts/qa_regression_test.js": [
+      "src/systems/battle.js",
+      "src/systems/bonds.js",
+      "src/systems/buildings.js",
+      "src/systems/pets.js",
+      "src/systems/state.js",
+      "src/systems/titles.js"
+    ],
+    "scripts/qa_test_m2.js": [],
+    "scripts/run_acceptance_regression.cjs": [],
+    "scripts/simulate_v156.js": [],
+    "server/index.cjs": [],
+    "server/manifest.json": [],
+    "server/public/dashboard.html": [],
+    "src/config/economy.json": [],
+    "src/config/equipment.json": [],
+    "src/config/heroes.json": [],
+    "src/config/loader.js": [],
+    "src/config/pets.json": [],
+    "src/config/resonance.json": [],
+    "src/config/skillTypes.js": [],
+    "src/config/stages.json": [],
+    "src/main.js": [
+      "src/config/loader.js",
+      "src/systems/battle.js",
+      "src/systems/idle.js",
+      "src/systems/network.js",
+      "src/systems/networkStatus.js",
+      "src/systems/save.js",
+      "src/systems/saveBootstrap.js",
+      "src/systems/state.js",
+      "src/ui.js"
+    ],
+    "src/systems/account.js": [],
+    "src/systems/achievements.js": [],
+    "src/systems/analytics.js": [],
+    "src/systems/bag.js": [
+      "src/config/heroes.json"
+    ],
+    "src/systems/battle.js": [
+      "src/config/skillTypes.js",
+      "src/systems/cap.js",
+      "src/systems/combat.js",
+      "src/systems/enchant.js",
+      "src/systems/equipSets.js",
+      "src/systems/formation.js",
+      "src/systems/roles.js",
+      "src/systems/skills.js",
+      "src/systems/state.js",
+      "src/systems/statusEffects.js"
+    ],
+    "src/systems/battlePass.js": [],
+    "src/systems/biography.js": [],
+    "src/systems/bonds.js": [],
+    "src/systems/buildings.js": [],
+    "src/systems/cap.js": [],
+    "src/systems/chat.js": [],
+    "src/systems/collection.js": [
+      "src/config/equipment.json"
+    ],
+    "src/systems/combat.js": [
+      "src/config/skillTypes.js",
+      "src/systems/roles.js",
+      "src/systems/statusEffects.js"
+    ],
+    "src/systems/council.js": [
+      "src/systems/bonds.js"
+    ],
+    "src/systems/dailyQuests.js": [],
+    "src/systems/dungeon.js": [
+      "src/systems/combat.js"
+    ],
+    "src/systems/enchant.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/equipExp.js": [],
+    "src/systems/equipFusion.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/equipSets.js": [],
+    "src/systems/equipSmelt.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/equipStar.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/events.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/exchange.js": [
+      "src/config/heroes.json"
+    ],
+    "src/systems/formation.js": [],
+    "src/systems/friends.js": [],
+    "src/systems/guild.js": [],
+    "src/systems/idle.js": [
+      "src/systems/buildings.js",
+      "src/systems/cap.js",
+      "src/systems/state.js"
+    ],
+    "src/systems/idleReports.js": [],
+    "src/systems/mail.js": [],
+    "src/systems/microDecisions.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/milestones.js": [],
+    "src/systems/network.js": [
+      "src/config/loader.js",
+      "src/systems/account.js",
+      "src/systems/save.js",
+      "src/systems/syncQueue.js"
+    ],
+    "src/systems/networkStatus.js": [
+      "src/systems/network.js"
+    ],
+    "src/systems/partyRaid.js": [
+      "src/systems/bonds.js",
+      "src/systems/combat.js"
+    ],
+    "src/systems/pets.js": [
+      "src/config/pets.json",
+      "src/systems/cap.js"
+    ],
+    "src/systems/prestige.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/pvp.js": [
+      "src/systems/network.js"
+    ],
+    "src/systems/rebirth.js": [
+      "src/systems/cap.js",
+      "src/systems/state.js"
+    ],
+    "src/systems/reforge.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/roles.js": [
+      "src/config/skillTypes.js"
+    ],
+    "src/systems/save.js": [
+      "src/systems/account.js",
+      "src/systems/syncQueue.js"
+    ],
+    "src/systems/saveBootstrap.js": [
+      "src/systems/network.js",
+      "src/systems/save.js",
+      "src/systems/state.js"
+    ],
+    "src/systems/shop.js": [
+      "src/config/heroes.json"
+    ],
+    "src/systems/skills.js": [],
+    "src/systems/skins.js": [],
+    "src/systems/state.js": [
+      "src/systems/battlePass.js",
+      "src/systems/cap.js",
+      "src/systems/collection.js",
+      "src/systems/vip.js"
+    ],
+    "src/systems/statusEffects.js": [
+      "src/config/skillTypes.js"
+    ],
+    "src/systems/story.js": [],
+    "src/systems/syncQueue.js": [],
+    "src/systems/titles.js": [],
+    "src/systems/trainingPlans.js": [
+      "src/systems/state.js"
+    ],
+    "src/systems/treasure.js": [],
+    "src/systems/vip.js": [],
+    "src/systems/worldBoss.js": [],
+    "src/ui.js": [],
+    "src/ui/bindEvents.js": [
+      "src/systems/account.js",
+      "src/systems/achievements.js",
+      "src/systems/analytics.js",
+      "src/systems/bag.js",
+      "src/systems/buildings.js",
+      "src/systems/dailyQuests.js",
+      "src/systems/enchant.js",
+      "src/systems/equipFusion.js",
+      "src/systems/equipSmelt.js",
+      "src/systems/exchange.js",
+      "src/systems/formation.js",
+      "src/systems/idle.js",
+      "src/systems/mail.js",
+      "src/systems/milestones.js",
+      "src/systems/network.js",
+      "src/systems/pets.js",
+      "src/systems/prestige.js",
+      "src/systems/rebirth.js",
+      "src/systems/reforge.js",
+      "src/systems/save.js",
+      "src/systems/saveBootstrap.js",
+      "src/systems/shop.js",
+      "src/systems/skins.js",
+      "src/systems/state.js",
+      "src/systems/story.js",
+      "src/systems/vip.js",
+      "src/systems/worldBoss.js",
+      "src/ui/components.js",
+      "src/ui/panels/bag.js",
+      "src/ui/panels/battle.js",
+      "src/ui/panels/battlePass.js",
+      "src/ui/panels/biography.js",
+      "src/ui/panels/chat.js",
+      "src/ui/panels/council.js",
+      "src/ui/panels/dungeon.js",
+      "src/ui/panels/events.js",
+      "src/ui/panels/friends.js",
+      "src/ui/panels/guild.js",
+      "src/ui/panels/heroes.js",
+      "src/ui/panels/mail.js",
+      "src/ui/panels/pvp.js",
+      "src/ui/panels/treasure.js"
+    ],
+    "src/ui/components.js": [
+      "src/systems/save.js",
+      "src/systems/state.js"
+    ],
+    "src/ui/panels/achievements.js": [
+      "src/systems/achievements.js"
+    ],
+    "src/ui/panels/bag.js": [
+      "src/systems/bag.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/battle.js": [
+      "src/systems/battle.js",
+      "src/systems/dailyQuests.js",
+      "src/systems/enchant.js",
+      "src/systems/microDecisions.js",
+      "src/systems/save.js",
+      "src/systems/state.js",
+      "src/systems/story.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/battlePass.js": [
+      "src/systems/battlePass.js",
+      "src/systems/save.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/biography.js": [
+      "src/systems/biography.js",
+      "src/systems/combat.js",
+      "src/systems/save.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/bonds.js": [
+      "src/systems/bonds.js"
+    ],
+    "src/ui/panels/buildings.js": [
+      "src/systems/buildings.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/chat.js": [
+      "src/systems/chat.js"
+    ],
+    "src/ui/panels/checkin.js": [
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/cloud.js": [
+      "src/systems/account.js"
+    ],
+    "src/ui/panels/collection.js": [
+      "src/systems/collection.js"
+    ],
+    "src/ui/panels/council.js": [
+      "src/systems/council.js",
+      "src/systems/save.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/dungeon.js": [
+      "src/systems/dungeon.js",
+      "src/systems/save.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/equipment.js": [
+      "src/systems/enchant.js",
+      "src/systems/equipExp.js",
+      "src/systems/equipFusion.js",
+      "src/systems/equipSmelt.js",
+      "src/systems/equipStar.js",
+      "src/systems/reforge.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/events.js": [
+      "src/systems/events.js",
+      "src/systems/save.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/exchange.js": [
+      "src/systems/exchange.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/formation.js": [
+      "src/systems/formation.js"
+    ],
+    "src/ui/panels/friends.js": [
+      "src/systems/friends.js",
+      "src/systems/save.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/guild.js": [
+      "src/systems/guild.js",
+      "src/systems/save.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/heroes.js": [
+      "src/systems/bonds.js",
+      "src/systems/skills.js",
+      "src/systems/skins.js",
+      "src/systems/state.js",
+      "src/systems/titles.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/home.js": [
+      "src/systems/buildings.js",
+      "src/systems/dailyQuests.js",
+      "src/systems/idle.js",
+      "src/systems/idleReports.js",
+      "src/systems/milestones.js",
+      "src/systems/rebirth.js",
+      "src/systems/state.js",
+      "src/systems/story.js",
+      "src/systems/trainingPlans.js",
+      "src/systems/vip.js",
+      "src/ui/components.js",
+      "src/ui/panels/checkin.js"
+    ],
+    "src/ui/panels/leaderboard.js": [
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/mail.js": [
+      "src/systems/mail.js",
+      "src/systems/save.js",
+      "src/systems/state.js"
+    ],
+    "src/ui/panels/more.js": [
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/pets.js": [
+      "src/systems/pets.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/prestige.js": [
+      "src/systems/prestige.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/pvp.js": [
+      "src/systems/pvp.js",
+      "src/systems/save.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/rumors.js": [],
+    "src/ui/panels/shop.js": [
+      "src/systems/shop.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/skins.js": [
+      "src/systems/skins.js",
+      "src/systems/state.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/treasure.js": [
+      "src/systems/treasure.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/panels/worldBoss.js": [
+      "src/systems/worldBoss.js",
+      "src/ui/components.js"
+    ],
+    "src/ui/render.js": [
+      "src/systems/achievements.js",
+      "src/systems/analytics.js",
+      "src/systems/mail.js",
+      "src/systems/rebirth.js",
+      "src/systems/state.js",
+      "src/systems/story.js",
+      "src/ui/bindEvents.js",
+      "src/ui/components.js",
+      "src/ui/panels/achievements.js",
+      "src/ui/panels/bag.js",
+      "src/ui/panels/battle.js",
+      "src/ui/panels/battlePass.js",
+      "src/ui/panels/biography.js",
+      "src/ui/panels/bonds.js",
+      "src/ui/panels/buildings.js",
+      "src/ui/panels/chat.js",
+      "src/ui/panels/cloud.js",
+      "src/ui/panels/collection.js",
+      "src/ui/panels/council.js",
+      "src/ui/panels/dungeon.js",
+      "src/ui/panels/equipment.js",
+      "src/ui/panels/events.js",
+      "src/ui/panels/exchange.js",
+      "src/ui/panels/formation.js",
+      "src/ui/panels/friends.js",
+      "src/ui/panels/guild.js",
+      "src/ui/panels/heroes.js",
+      "src/ui/panels/home.js",
+      "src/ui/panels/leaderboard.js",
+      "src/ui/panels/mail.js",
+      "src/ui/panels/more.js",
+      "src/ui/panels/pets.js",
+      "src/ui/panels/prestige.js",
+      "src/ui/panels/pvp.js",
+      "src/ui/panels/rumors.js",
+      "src/ui/panels/shop.js",
+      "src/ui/panels/skins.js",
+      "src/ui/panels/treasure.js",
+      "src/ui/panels/worldBoss.js"
+    ],
+    "styles.css": [],
+    "tests/acceptance_regression_result.txt": [],
+    "tests/acceptance_regression.cjs": [],
+    "tests/combat-v2.test.js": [
+      "src/config/heroes.json",
+      "src/config/skillTypes.js",
+      "src/systems/combat.js",
+      "src/systems/roles.js",
+      "src/systems/skills.js",
+      "src/systems/statusEffects.js"
+    ],
+    "tests/regression_result.txt": [],
+    "tests/regression_runner.cjs": [],
+    "tests/regression_v2.mjs": [],
+    "tests/run_test.cjs": [],
+    "tests/test_reforge.js": [
+      "src/systems/reforge.js"
+    ]
+  },
+  "importStats": {
+    "filesScanned": 200,
+    "filesWithImports": 67,
+    "totalEdges": 257
+  }
+}

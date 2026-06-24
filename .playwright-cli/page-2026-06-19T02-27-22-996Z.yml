@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: 忠
+      - paragraph [ref=e6]: 轻量 H5 原型
+      - heading "水浒好汉传" [level=1] [ref=e7]
+      - paragraph [ref=e8]: 单机优先 · 文字战斗 · 梁山养成
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - generic [ref=e11]: 当前存档
+        - strong [ref=e12]: 梁山新客
+      - generic [ref=e13]:
+        - generic [ref=e14]: 主线进度
+        - strong [ref=e15]: 第 0 关
+      - generic [ref=e16]:
+        - generic [ref=e17]: 离线时长
+        - strong [ref=e18]: 0 分钟
+      - button "进入梁山" [ref=e19] [cursor=pointer]
+  - generic [ref=e20]:
+    - generic [ref=e21]: 离线 - 游戏可继续，存档保存本地
+    - button "重试" [ref=e22] [cursor=pointer]

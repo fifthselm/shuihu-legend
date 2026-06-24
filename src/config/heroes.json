@@ -1,1086 +1,446 @@
 {
-  "schema_version": "2.0.0",
-  "generated_at": "2026-05-26T12:00:00.000Z",
+  "schema_version": "1.7.0",
+  "generated_at": "2026-06-05T15:18:03.968Z",
   "heroes": [
     {
-      "id": "song_jiang", "order": 1, "name": "宋江", "rarity": "天罡★★★",
-      "role": "指挥/辅助", "combatRole": "command", "crit": 15,
-      "base_force": 45, "base_constitution": 60, "base_intellect": 95, "base_charisma": 85,
-      "skills": {
-        "active": { "name": "及时雨", "type": "heal", "target": "ally_all", "value": 15, "cooldown": 5, "desc": "全队回复15%最大HP" },
-        "passive": { "name": "仁义之师", "type": "buff", "trigger": "on_ally_death", "value": 5, "desc": "己方每有1位好汉倒下，全队攻击+5%（最高5层）" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "lu_junyi", "order": 2, "name": "卢俊义", "rarity": "天罡★★★",
-      "role": "单体输出", "combatRole": "assault", "crit": 15,
-      "base_force": 95, "base_constitution": 80, "base_intellect": 65, "base_charisma": 70,
-      "skills": {
-        "active": { "name": "玉麒麟一刀", "desc": "对单个敌人造成武力×350%伤害，必定暴击", "cd": 3 },
-        "passive": { "name": "河北第一枪", "desc": "普通攻击有30%概率连击（再攻击一次）" }
-      },
-      "growthRate": 2.5, "maxStar": 10
-    },
-    {
-      "id": "wu_yong", "order": 3, "name": "吴用", "rarity": "天罡★★★",
-      "role": "控制/辅助", "combatRole": "command", "crit": 15,
-      "base_force": 45, "base_constitution": 55, "base_intellect": 98, "base_charisma": 75,
-      "skills": {
-        "active": { "name": "智取生辰纲", "type": "stun", "target": "aoe", "value": 2, "cooldown": 5, "desc": "使敌方2名随机单位眩晕2回合" },
-        "passive": { "name": "足智多谋", "type": "buff", "trigger": "passive", "value": 20, "desc": "我方技能冷却速度+20%" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "gongsun_sheng", "order": 4, "name": "公孙胜", "rarity": "天罡★★★",
-      "role": "法术输出", "combatRole": "magic", "crit": 15,
-      "base_force": 40, "base_constitution": 55, "base_intellect": 98, "base_charisma": 65,
-      "skills": {
-        "active": { "name": "呼风唤雨", "type": "debuff", "target": "aoe", "value": 20, "cooldown": 4, "desc": "全体敌方降低20%攻防，持续2回合" },
-        "passive": { "name": "道法自然", "type": "heal", "trigger": "passive", "value": 2, "desc": "每回合开始我方全体回复2%最大HP" }
-      },
-      "growthRate": 2.4, "maxStar": 10
-    },
-    {
-      "id": "guan_sheng", "order": 5, "name": "关胜", "rarity": "天罡★★★",
-      "role": "坦克/输出", "combatRole": "guard", "crit": 15,
-      "base_force": 92, "base_constitution": 90, "base_intellect": 60, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "青龙偃月", "desc": "对前2排敌方各造成武力×220%伤害，自身防御+20%持续2回合", "cd": 3 },
-        "passive": { "name": "虎将之威", "desc": "体质每超过敌方均值100点，攻击额外+5%" }
-      },
-      "growthRate": 2.5, "maxStar": 10
-    },
-    {
-      "id": "lin_chong", "order": 6, "name": "林冲", "rarity": "天罡★★★",
-      "role": "爆发输出", "combatRole": "assault", "crit": 15,
-      "base_force": 95, "base_constitution": 80, "base_intellect": 60, "base_charisma": 65,
-      "skills": {
-        "active": { "name": "豹子头枪刺", "type": "damage", "target": "single", "value": 400, "cooldown": 0, "desc": "对单个敌人造成武力×400%伤害（怒气驱动，受击+1层怒气，满3层释放）" },
-        "passive": { "name": "忍辱负重", "type": "berserk", "trigger": "on_low_hp", "value": 50, "desc": "HP<30%时攻击+50%" }
-      },
-      "growthRate": 2.4, "maxStar": 10
-    },
-    {
-      "id": "qin_ming", "order": 7, "name": "秦明", "rarity": "天罡★★★",
-      "role": "AOE输出", "combatRole": "assault", "crit": 15,
-      "base_force": 88, "base_constitution": 78, "base_intellect": 55, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "霹雳火横冲", "desc": "对全体敌方造成武力×150%伤害，并使目标「灼烧」（每回合损失3%HP），持续3回合", "cd": 4 },
-        "passive": { "name": "急先锋", "desc": "战斗开始时，速度+30%（先手优势）" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "huyan_zhuo", "order": 8, "name": "呼延灼", "rarity": "天罡★★★",
-      "role": "连击输出", "combatRole": "assault", "crit": 15,
-      "base_force": 90, "base_constitution": 82, "base_intellect": 58, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "双鞭连击", "desc": "对随机目标发动5次攻击，每次武力×80%（可多次打同一目标）", "cd": 3 },
-        "passive": { "name": "双鞭神将", "desc": "暴击伤害+40%" }
-      },
-      "growthRate": 2.4, "maxStar": 10
-    },
-    {
-      "id": "hua_rong", "order": 9, "name": "花荣", "rarity": "天罡★★★",
-      "role": "远程/精准", "combatRole": "assault", "crit": 15,
-      "base_force": 88, "base_constitution": 72, "base_intellect": 62, "base_charisma": 70,
-      "skills": {
-        "active": { "name": "神箭穿云", "desc": "无视防御，直接造成武力×300%伤害，并使目标「减速」-50%行动力，持续2回合", "cd": 3 },
-        "passive": { "name": "百步穿杨", "desc": "暴击率+25%，暴击时无视对方10%防御" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "chai_jin", "order": 10, "name": "柴进", "rarity": "天罡★★★",
-      "role": "资源/辅助", "combatRole": "command", "crit": 15,
-      "base_force": 55, "base_constitution": 65, "base_intellect": 78, "base_charisma": 92,
-      "skills": {
-        "active": { "name": "柴家庄款待", "desc": "使己方全体回复20%生命，并使下一回合己方技能伤害+30%", "cd": 5 },
-        "passive": { "name": "侠义散财", "desc": "战斗结束后，银两获取+20%" }
-      },
-      "growthRate": 2.1, "maxStar": 10
-    },
-    {
-      "id": "li_ying", "order": 11, "name": "李应", "rarity": "天罡★★★",
-      "role": "防御/反伤", "combatRole": "guard", "crit": 15,
-      "base_force": 72, "base_constitution": 92, "base_intellect": 60, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "铁棒格挡", "desc": "己方前排单位获得护盾（体质×200%数值），护盾存在时受击反伤20%", "cd": 4 },
-        "passive": { "name": "庄主之盾", "desc": "己方前排防御+15%" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "zhu_tong", "order": 12, "name": "朱仝", "rarity": "天罡★★★",
-      "role": "保护/辅助", "combatRole": "command", "crit": 15,
-      "base_force": 68, "base_constitution": 85, "base_intellect": 65, "base_charisma": 75,
-      "skills": {
-        "active": { "name": "义释宋江", "desc": "使己方生命最低的单位免疫下一次致命伤害，并回复30%生命", "cd": 5 },
-        "passive": { "name": "仗义执言", "desc": "附近友军每受到1次攻击，朱仝防御+3%（最多叠加10层）" }
-      },
-      "growthRate": 2.1, "maxStar": 10
-    },
-    {
-      "id": "lu_zhishen", "order": 13, "name": "鲁智深", "rarity": "天罡★★★",
-      "role": "前排坦克", "combatRole": "guard", "crit": 15,
-      "base_force": 92, "base_constitution": 95, "base_intellect": 55, "base_charisma": 65,
-      "skills": {
-        "active": { "name": "金刚不坏", "type": "shield", "target": "self", "value": 200, "cooldown": 3, "desc": "获得ATK×200%的护盾，持续2回合" },
-        "passive": { "name": "铁骨铜皮", "type": "buff", "trigger": "on_low_hp", "value": 20, "desc": "HP<30%时防御+20%" }
-      },
-      "growthRate": 2.5, "maxStar": 10
-    },
-    {
-      "id": "wu_song", "order": 14, "name": "武松", "rarity": "天罡★★★",
-      "role": "爆发输出", "combatRole": "assault", "crit": 15,
-      "base_force": 95, "base_constitution": 85, "base_intellect": 55, "base_charisma": 72,
-      "skills": {
-        "active": { "name": "景阳冈打虎", "type": "damage", "target": "single", "value": 150, "cooldown": 3, "desc": "对单个敌人造成150%×3段伤害" },
-        "passive": { "name": "行者之力", "type": "berserk", "trigger": "passive", "value": 15, "desc": "永久攻击+15%" }
-      },
-      "growthRate": 2.5, "maxStar": 10
-    },
-    {
-      "id": "dong_ping", "order": 15, "name": "董平", "rarity": "天罡★★★",
-      "role": "双刀连击", "combatRole": "assault", "crit": 15,
-      "base_force": 85, "base_constitution": 78, "base_intellect": 58, "base_charisma": 60,
-      "skills": {
-        "active": { "name": "双枪无敌", "desc": "对2个不同敌方各造成武力×250%伤害", "cd": 2 },
-        "passive": { "name": "并州双枪", "desc": "普通攻击固定攻击2个目标" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "zhang_qing", "order": 16, "name": "张清", "rarity": "天罡★★★",
-      "role": "远程控制", "combatRole": "command", "crit": 15,
-      "base_force": 82, "base_constitution": 72, "base_intellect": 65, "base_charisma": 65,
-      "skills": {
-        "active": { "name": "飞石打将", "desc": "对1个敌方造成武力×250%伤害，并使目标「眩晕」1回合（眩晕概率100%，无视免控）", "cd": 4 },
-        "passive": { "name": "石子专家", "desc": "战斗开始时对随机1个敌方先手「眩晕」1回合" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "yang_zhi", "order": 17, "name": "杨志", "rarity": "天罡★★★",
-      "role": "爆发/单挑", "combatRole": "assault", "crit": 15,
-      "base_force": 90, "base_constitution": 82, "base_intellect": 62, "base_charisma": 58,
-      "skills": {
-        "active": { "name": "青面兽逞威", "desc": "使自身进入「激斗」状态：攻击+50%、防御-20%，持续3回合。激斗期间使用普通攻击额外触发「斩铁」效果（无视20%防御）", "cd": 3 },
-        "passive": { "name": "杨家将后裔", "desc": "每次击杀一个敌方，攻击速度+10%（最多叠加3层）" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "xu_ning", "order": 18, "name": "徐宁", "rarity": "天罡★★★",
-      "role": "辅助/钩镰", "combatRole": "command", "crit": 15,
-      "base_force": 75, "base_constitution": 80, "base_intellect": 68, "base_charisma": 65,
-      "skills": {
-        "active": { "name": "钩镰枪阵", "desc": "使己方全体装备「钩镰阵型」：敌方骑兵类单位受到伤害+50%，持续4回合", "cd": 5 },
-        "passive": { "name": "钩镰传艺", "desc": "己方前排单位格挡率+15%" }
-      },
-      "growthRate": 2.1, "maxStar": 10
-    },
-    {
-      "id": "suo_chao", "order": 19, "name": "索超", "rarity": "天罡★★★",
-      "role": "突击先锋", "combatRole": "assault", "crit": 15,
-      "base_force": 88, "base_constitution": 82, "base_intellect": 55, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "急先锋冲阵", "desc": "对敌方前排造成武力×280%伤害，若目标为「精英/BOSS」伤害+50%", "cd": 3 },
-        "passive": { "name": "大刀气势", "desc": "战斗开始第一回合，己方全体攻击+20%" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "dai_zong", "order": 20, "name": "戴宗", "rarity": "天罡★★★",
-      "role": "加速/辅助", "combatRole": "command", "crit": 15,
-      "base_force": 60, "base_constitution": 65, "base_intellect": 72, "base_charisma": 78,
-      "skills": {
-        "active": { "name": "神行太保", "desc": "使己方全体本回合可额外行动1次（速度加成效果）", "cd": 6 },
-        "passive": { "name": "日行八百", "desc": "己方所有单位速度+15%" }
-      },
-      "growthRate": 2.0, "maxStar": 10
-    },
-    {
-      "id": "liu_tang", "order": 21, "name": "刘唐", "rarity": "天罡★★★",
-      "role": "爆发输出", "combatRole": "assault", "crit": 15,
-      "base_force": 88, "base_constitution": 78, "base_intellect": 58, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "红发鬼发威", "desc": "对单个敌方造成武力×320%伤害，若目标当前HP>50%则额外+50%伤害", "cd": 3 },
-        "passive": { "name": "剪径好汉", "desc": "暴击率+10%，对HP高于自己的敌方伤害+20%" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "li_kui", "order": 22, "name": "李逵", "rarity": "天罡★★★",
-      "role": "群体肉搏", "combatRole": "assault", "crit": 15,
-      "base_force": 95, "base_constitution": 90, "base_intellect": 35, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "黑旋风砍杀", "desc": "对随机3个敌方各造成武力×200%伤害，每次命中同一目标伤害叠加+20%", "cd": 2 },
-        "passive": { "name": "嗜杀之性", "desc": "每击杀1个敌方，攻击+15%（上限+60%，即最多叠4层）" }
-      },
-      "growthRate": 2.4, "maxStar": 10
-    },
-    {
-      "id": "shi_jin", "order": 23, "name": "史进", "rarity": "天罡★★★",
-      "role": "单体输出", "combatRole": "assault", "crit": 15,
-      "base_force": 85, "base_constitution": 78, "base_intellect": 55, "base_charisma": 72,
-      "skills": {
-        "active": { "name": "九纹龙", "desc": "对敌方造成武力×200%伤害，且自身每有一个增益状态，伤害+10%", "cd": 2 },
-        "passive": { "name": "龙纹刺青", "desc": "每获得一个增益效果，暴击率+5%（上限+25%）" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "mu_hong", "order": 24, "name": "穆弘", "rarity": "天罡★★★",
-      "role": "攻防一体", "combatRole": "assault", "crit": 15,
-      "base_force": 80, "base_constitution": 80, "base_intellect": 62, "base_charisma": 68,
-      "skills": {
-        "active": { "name": "无为军猛将", "desc": "使己方全体攻击+15%、防御+15%，持续3回合", "cd": 4 },
-        "passive": { "name": "门阀之威", "desc": "与穆春同时上阵时，两人互相为对方提供+20%所有属性" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "lei_heng", "order": 25, "name": "雷横", "rarity": "天罡★★★",
-      "role": "重击坦克", "combatRole": "guard", "crit": 15,
-      "base_force": 88, "base_constitution": 92, "base_intellect": 55, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "扑天雕重锤", "desc": "对单个敌方造成武力×300%伤害，若目标处于「眩晕」或「制服」状态则伤害×2", "cd": 3 },
-        "passive": { "name": "重甲武夫", "desc": "体质+20%，受到的暴击伤害降低30%" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "li_jun", "order": 26, "name": "李俊", "rarity": "天罡★★★",
-      "role": "水战统领", "combatRole": "magic", "crit": 15,
-      "base_force": 82, "base_constitution": 82, "base_intellect": 75, "base_charisma": 80,
-      "skills": {
-        "active": { "name": "混江龙出水", "desc": "对全体敌方造成武力×180%水攻伤害，水战关卡伤害翻倍", "cd": 4 },
-        "passive": { "name": "水军统领", "desc": "水战关卡中全队攻击+20%，自身每回合回复5%最大生命" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "ruan_xiaoer", "order": 27, "name": "阮小二", "rarity": "天罡★★★",
-      "role": "前排输出", "combatRole": "assault", "crit": 15,
-      "base_force": 82, "base_constitution": 80, "base_intellect": 58, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "渔民之怒", "desc": "对前排造成武力×180%伤害，并降低其速度15%", "cd": 3 },
-        "passive": { "name": "阮氏水战", "desc": "水战关卡中全属性+20%，与阮小五/阮小七同时上阵时额外+10%" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "zhang_heng", "order": 28, "name": "张横", "rarity": "天罡★★★",
-      "role": "水战强袭", "combatRole": "magic", "crit": 15,
-      "base_force": 82, "base_constitution": 78, "base_intellect": 55, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "浔阳江船夫", "desc": "对敌方后排造成伤害并有概率击沉", "cd": 3 },
-        "passive": { "name": "江上霸王", "desc": "水战关卡中自身攻击+40%" }
-      },
-      "growthRate": 2.1, "maxStar": 10
-    },
-    {
-      "id": "ruan_xiaowu", "order": 29, "name": "阮小五", "rarity": "天罡★★★",
-      "role": "水战中坚", "combatRole": "magic", "crit": 15,
-      "base_force": 78, "base_constitution": 78, "base_intellect": 58, "base_charisma": 58,
-      "skills": {
-        "active": { "name": "翻江鬼掀浪", "desc": "对敌方前排造成武力×200%水攻伤害，并使其命中降低20%持续2回合", "cd": 3 },
-        "passive": { "name": "三阮齐力", "desc": "与阮小二/阮小七同场上阵时，三人各获得+15%攻击与防御" }
-      },
-      "growthRate": 2.1, "maxStar": 10
-    },
-    {
-      "id": "zhang_shun", "order": 30, "name": "张顺", "rarity": "天罡★★★",
-      "role": "水战刺客", "combatRole": "magic", "crit": 15,
-      "base_force": 85, "base_constitution": 78, "base_intellect": 62, "base_charisma": 70,
-      "skills": {
-        "active": { "name": "浪里白条", "desc": "对敌方单体造成武力×350%水攻伤害", "cd": 3 },
-        "passive": { "name": "水性天下第一", "desc": "水战关卡中暴击率+40%" }
-      },
-      "growthRate": 2.3, "maxStar": 10
-    },
-    {
-      "id": "ruan_xiaoqi", "order": 31, "name": "阮小七", "rarity": "天罡★★★",
-      "role": "水战快攻", "combatRole": "magic", "crit": 15,
-      "base_force": 80, "base_constitution": 75, "base_intellect": 60, "base_charisma": 62,
-      "skills": {
-        "active": { "name": "活阎罗突击", "desc": "对敌方单体造成武力×280%伤害，若目标速度低于自身则伤害+40%", "cd": 3 },
-        "passive": { "name": "渔家凶狠", "desc": "对生命低于50%的敌方伤害+30%" }
-      },
-      "growthRate": 2.1, "maxStar": 10
-    },
-    {
-      "id": "yang_xiong", "order": 32, "name": "杨雄", "rarity": "天罡★★★",
-      "role": "攻守兼备", "combatRole": "assault", "crit": 15,
-      "base_force": 82, "base_constitution": 80, "base_intellect": 60, "base_charisma": 60,
-      "skills": {
-        "active": { "name": "病关索逞威", "desc": "对单个敌方造成武力×280%伤害，自身获得「护体」状态（减伤20%持续2回合）", "cd": 3 },
-        "passive": { "name": "刽子手历练", "desc": "对生命低于30%的敌方伤害+40%" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "shi_xiu", "order": 33, "name": "石秀", "rarity": "天罡★★★",
-      "role": "单刀突刺", "combatRole": "assault", "crit": 15,
-      "base_force": 80, "base_constitution": 75, "base_intellect": 65, "base_charisma": 65,
-      "skills": {
-        "active": { "name": "拼命三郎斩", "desc": "对单个敌方造成武力×300%伤害，自身损失10%当前生命作为代价", "cd": 3 },
-        "passive": { "name": "孤胆英雄", "desc": "场上友军少于敌方时，自身攻击+30%" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "xie_zhen", "order": 34, "name": "解珍", "rarity": "天罡★★★",
-      "role": "兄弟联动", "combatRole": "assault", "crit": 15,
-      "base_force": 82, "base_constitution": 78, "base_intellect": 62, "base_charisma": 62,
-      "skills": {
-        "active": { "name": "钢叉刺猎", "desc": "对单个敌方造成武力×250%伤害，若解宝在场则同时对另一个敌方发动相同攻击", "cd": 3 },
-        "passive": { "name": "兄弟同心", "desc": "与解宝同时在场时，两人互相提供+25%攻击" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "xie_bao", "order": 35, "name": "解宝", "rarity": "天罡★★★",
-      "role": "兄弟联动", "combatRole": "assault", "crit": 15,
-      "base_force": 80, "base_constitution": 75, "base_intellect": 58, "base_charisma": 58,
-      "skills": {
-        "active": { "name": "猎叉合击", "desc": "对单个敌方造成武力×250%伤害，若解珍在场则使目标受到的下次攻击伤害+30%", "cd": 3 },
-        "passive": { "name": "猎户本能", "desc": "对野兽类敌方伤害+30%，与解珍同时在场时两人攻击+25%" }
-      },
-      "growthRate": 2.1, "maxStar": 10
-    },
-    {
-      "id": "yan_qing", "order": 36, "name": "燕青", "rarity": "天罡★★★",
-      "role": "辅助/控制", "combatRole": "command", "crit": 15,
-      "base_force": 80, "base_constitution": 72, "base_intellect": 75, "base_charisma": 90,
-      "skills": {
-        "active": { "name": "相扑绝技", "desc": "使1个敌方进入「制服」状态：无法行动且受到伤害+30%，持续2回合", "cd": 4 },
-        "passive": { "name": "巧舌如簧", "desc": "己方好汉每有1层羁绊激活，全队魅力+5%（银两收益+）" }
-      },
-      "growthRate": 2.2, "maxStar": 10
-    },
-    {
-      "id": "zhu_wu", "order": 37, "name": "朱武", "rarity": "地煞★★",
-      "role": "阵法辅助", "combatRole": "command", "crit": 15,
-      "base_force": 55, "base_constitution": 60, "base_intellect": 82, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "三奇阵法", "desc": "随机发动攻/守/乱阵之一：攻=全队攻击+30% 守=全队防御+30% 乱=敌方随机1人混乱", "cd": 3 },
-        "passive": { "name": "阵法推演", "desc": "每隔2回合，系统自动优化一次当前阵型，给予小额随机buff" }
-      },
-      "growthRate": 1.8, "maxStar": 15
-    },
-    {
-      "id": "huang_xin", "order": 38, "name": "黄信", "rarity": "地煞★★",
-      "role": "毒系输出", "combatRole": "magic", "crit": 15,
-      "base_force": 70, "base_constitution": 65, "base_intellect": 55, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "五虎断魂刀", "desc": "对单体造成武力×200%伤害，附带中毒（每回合损失4%HP），持续4回合", "cd": 3 },
-        "passive": { "name": "毒刀秘法", "desc": "毒系效果持续时间+1回合" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "sun_li", "order": 39, "name": "孙立", "rarity": "地煞★★",
-      "role": "武将平衡", "combatRole": "assault", "crit": 15,
-      "base_force": 72, "base_constitution": 70, "base_intellect": 55, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "病尉迟雷霆", "desc": "对前排造成武力×160%伤害", "cd": 3 },
-        "passive": { "name": "神威天将", "desc": "每次被攻击20%概率还击" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "xuan_zan", "order": 40, "name": "宣赞", "rarity": "地煞★★",
-      "role": "铁血坦克", "combatRole": "guard", "crit": 15,
-      "base_force": 65, "base_constitution": 82, "base_intellect": 50, "base_charisma": 45,
-      "skills": {
-        "active": { "name": "钢盾铁壁", "desc": "为己方前排施加护盾", "cd": 4 },
-        "passive": { "name": "丑郡马威", "desc": "生命高于80%时防御+30%" }
-      },
-      "growthRate": 1.7, "maxStar": 15
-    },
-    {
-      "id": "hao_siwen", "order": 41, "name": "郝思文", "rarity": "地煞★★",
-      "role": "水战特化", "combatRole": "magic", "crit": 15,
-      "base_force": 68, "base_constitution": 72, "base_intellect": 52, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "井木犴水战", "desc": "水战关卡中攻击+50%", "cd": 3 },
-        "passive": { "name": "水军将领", "desc": "水战闪避+20%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "han_tao", "order": 42, "name": "韩滔", "rarity": "地煞★★",
-      "role": "远程弓手", "combatRole": "assault", "crit": 15,
-      "base_force": 70, "base_constitution": 65, "base_intellect": 55, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "穿云箭阵", "desc": "对敌方后排所有单位造成伤害", "cd": 4 },
-        "passive": { "name": "指哪打哪", "desc": "对后排单位伤害+30%" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "peng_qi", "order": 43, "name": "彭玘", "rarity": "地煞★★",
-      "role": "三叉戟将", "combatRole": "assault", "crit": 15,
-      "base_force": 70, "base_constitution": 68, "base_intellect": 52, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "三尖两刃戟", "desc": "对3个连续敌方各造成伤害", "cd": 3 },
-        "passive": { "name": "三叉专注", "desc": "技能命中后目标防御-5%" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "shan_tinggui", "order": 44, "name": "单廷珪", "rarity": "地煞★★",
-      "role": "水战骑兵", "combatRole": "magic", "crit": 15,
-      "base_force": 68, "base_constitution": 72, "base_intellect": 55, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "水面神驹", "desc": "水战关卡中攻防加成", "cd": 4 },
-        "passive": { "name": "水上无敌", "desc": "水战全队防御+20%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "wei_dingguo", "order": 45, "name": "魏定国", "rarity": "地煞★★",
-      "role": "火系法师", "combatRole": "magic", "crit": 15,
-      "base_force": 45, "base_constitution": 55, "base_intellect": 82, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "火焰阵", "desc": "对敌方全体造成火焰伤害", "cd": 5 },
-        "passive": { "name": "火阵大师", "desc": "火焰类伤害+25%" }
-      },
-      "growthRate": 1.8, "maxStar": 15
-    },
-    {
-      "id": "xiao_rang", "order": 46, "name": "萧让", "rarity": "地煞★★",
-      "role": "文书辅助", "combatRole": "command", "crit": 15,
-      "base_force": 40, "base_constitution": 45, "base_intellect": 75, "base_charisma": 65,
-      "skills": {
-        "active": { "name": "圣手书生", "desc": "为己方全体附加笔墨buff", "cd": 5 },
-        "passive": { "name": "文采风流", "desc": "所有技能冷却-5%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "pei_xuan", "order": 47, "name": "裴宣", "rarity": "地煞★★",
-      "role": "执法辅助", "combatRole": "command", "crit": 15,
-      "base_force": 55, "base_constitution": 55, "base_intellect": 70, "base_charisma": 62,
-      "skills": {
-        "active": { "name": "铁面无私", "desc": "消除己方负面状态", "cd": 5 },
-        "passive": { "name": "法度严明", "desc": "受到控制效果持续时间-30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "ou_peng", "order": 48, "name": "欧鹏", "rarity": "地煞★★",
-      "role": "敏捷突击", "combatRole": "assault", "crit": 15,
-      "base_force": 68, "base_constitution": 62, "base_intellect": 50, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "摩云金翅", "desc": "对随机1个敌方造成高额伤害", "cd": 3 },
-        "passive": { "name": "快马加鞭", "desc": "自身速度+25%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "deng_fei", "order": 49, "name": "邓飞", "rarity": "地煞★★",
-      "role": "护盾坦克", "combatRole": "guard", "crit": 15,
-      "base_force": 60, "base_constitution": 78, "base_intellect": 48, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "火眼狻猊", "desc": "为己方全体施加护盾", "cd": 4 },
-        "passive": { "name": "忠勇护主", "desc": "生命最低单位受击时格挡率+10%" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "yan_shun", "order": 50, "name": "燕顺", "rarity": "地煞★★",
-      "role": "盗匪输出", "combatRole": "assault", "crit": 15,
-      "base_force": 68, "base_constitution": 65, "base_intellect": 50, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "白面郎君", "desc": "对生命最低单位造成伤害", "cd": 3 },
-        "passive": { "name": "清风山寇", "desc": "对生命低于50%敌方伤害+40%" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "yang_lin", "order": 51, "name": "杨林", "rarity": "地煞★★",
-      "role": "游走刺客", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 60, "base_intellect": 55, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "锦豹子突袭", "desc": "对敌方后排随机1人造成伤害", "cd": 3 },
-        "passive": { "name": "江湖游侠", "desc": "攻击后排单位时暴击率+20%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "ling_zhen", "order": 52, "name": "凌振", "rarity": "地煞★★",
-      "role": "炮兵AOE", "combatRole": "assault", "crit": 15,
-      "base_force": 50, "base_constitution": 55, "base_intellect": 72, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "轰天雷火炮", "desc": "对敌方全体造成伤害（无视防御30%）", "cd": 5 },
-        "passive": { "name": "火炮专精", "desc": "自身攻击距离+50%" }
-      },
-      "growthRate": 1.8, "maxStar": 15
-    },
-    {
-      "id": "jiang_jing", "order": 53, "name": "蒋敬", "rarity": "地煞★★",
-      "role": "会计师", "combatRole": "command", "crit": 15,
-      "base_force": 40, "base_constitution": 45, "base_intellect": 72, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "神算子理财", "desc": "立即获得银两（关卡数×1000）", "cd": 6 },
-        "passive": { "name": "精打细算", "desc": "挂机银两收益+15%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "lv_fang", "order": 54, "name": "吕方", "rarity": "地煞★★",
-      "role": "双戟武将", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 62, "base_intellect": 50, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "小温侯双戟", "desc": "对前排2人各造成伤害", "cd": 3 },
-        "passive": { "name": "温侯再世", "desc": "与郭盛同时上阵时攻防各+25%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "guo_sheng", "order": 55, "name": "郭盛", "rarity": "地煞★★",
-      "role": "双戟武将", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 62, "base_intellect": 50, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "赛仁贵双戟", "desc": "对前排2人各造成伤害", "cd": 3 },
-        "passive": { "name": "仁贵传承", "desc": "与吕方同时上阵时攻防各+25%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "an_daoquan", "order": 56, "name": "安道全", "rarity": "地煞★★",
-      "role": "治疗医者", "combatRole": "command", "crit": 15,
-      "base_force": 35, "base_constitution": 45, "base_intellect": 72, "base_charisma": 70,
-      "skills": {
-        "active": { "name": "妙手回春", "desc": "治疗己方生命最低单位", "cd": 3 },
-        "passive": { "name": "医术通神", "desc": "所有单位生命回复效果+30%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "huangfu_duan", "order": 57, "name": "皇甫端", "rarity": "地煞★★",
-      "role": "兽医辅助", "combatRole": "command", "crit": 15,
-      "base_force": 40, "base_constitution": 48, "base_intellect": 65, "base_charisma": 58,
-      "skills": {
-        "active": { "name": "兽医之术", "desc": "治疗己方全体并附加兽力buff", "cd": 4 },
-        "passive": { "name": "相马名家", "desc": "所有召唤物属性+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "wang_ying", "order": 58, "name": "王英", "rarity": "地煞★★",
-      "role": "好色突击", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 60, "base_intellect": 40, "base_charisma": 45,
-      "skills": {
-        "active": { "name": "矮脚虎冲锋", "desc": "对敌方后排女性单位造成伤害", "cd": 3 },
-        "passive": { "name": "色心不改", "desc": "敌方有女性单位时自身攻击+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "hu_sanniang", "order": 59, "name": "扈三娘", "rarity": "地煞★★",
-      "role": "女将输出", "combatRole": "assault", "crit": 15,
-      "base_force": 68, "base_constitution": 62, "base_intellect": 55, "base_charisma": 72,
-      "skills": {
-        "active": { "name": "一丈青飞刀", "desc": "对敌方单体造成伤害并减速", "cd": 3 },
-        "passive": { "name": "女将之风", "desc": "敌方男性单位对其伤害-15%" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "bao_xu", "order": 60, "name": "鲍旭", "rarity": "地煞★★",
-      "role": "嗜杀狂战", "combatRole": "assault", "crit": 15,
-      "base_force": 72, "base_constitution": 68, "base_intellect": 40, "base_charisma": 45,
-      "skills": {
-        "active": { "name": "鲍山吼", "desc": "对敌方全体造成伤害，击杀回复生命", "cd": 3 },
-        "passive": { "name": "亡命之徒", "desc": "生命低于30%时攻击+60%" }
-      },
-      "growthRate": 1.6, "maxStar": 15
-    },
-    {
-      "id": "fan_rui", "order": 61, "name": "樊瑞", "rarity": "地煞★★",
-      "role": "法师AOE", "combatRole": "magic", "crit": 15,
-      "base_force": 45, "base_constitution": 55, "base_intellect": 80, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "混世魔王法阵", "desc": "对敌方全体造成法术伤害", "cd": 4 },
-        "passive": { "name": "妖法传承", "desc": "法术伤害20%概率双重施法" }
-      },
-      "growthRate": 1.8, "maxStar": 15
-    },
-    {
-      "id": "kong_ming", "order": 62, "name": "孔明", "rarity": "地煞★★",
-      "role": "武师输出", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 60, "base_intellect": 50, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "毛头星幻术", "desc": "对敌方单体造成伤害并复制buff", "cd": 4 },
-        "passive": { "name": "孔家武学", "desc": "与孔亮同时上阵时暴击率各+20%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "kong_liang", "order": 63, "name": "孔亮", "rarity": "地煞★★",
-      "role": "武师副坦", "combatRole": "guard", "crit": 15,
-      "base_force": 60, "base_constitution": 65, "base_intellect": 50, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "独火星护体", "desc": "为自身施加护盾并反震", "cd": 3 },
-        "passive": { "name": "兄弟同心", "desc": "与孔明同时上阵时暴击率各+20%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "xiang_chong", "order": 64, "name": "项充", "rarity": "地煞★★",
-      "role": "团牌护卫", "combatRole": "guard", "crit": 15,
-      "base_force": 60, "base_constitution": 72, "base_intellect": 48, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "八臂哪吒", "desc": "为己方前排施加团牌护卫", "cd": 4 },
-        "passive": { "name": "牌刀护卫", "desc": "己方前排格挡率+20%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "li_gun", "order": 65, "name": "李衮", "rarity": "地煞★★",
-      "role": "团牌输出", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 60, "base_intellect": 50, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "飞天大圣", "desc": "对敌方前排造成伤害并流血", "cd": 3 },
-        "passive": { "name": "灵活如猴", "desc": "自身受到AOE伤害-30%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "jin_dajian", "order": 66, "name": "金大坚", "rarity": "地煞★★",
-      "role": "金石辅助", "combatRole": "command", "crit": 15,
-      "base_force": 45, "base_constitution": 50, "base_intellect": 65, "base_charisma": 60,
-      "skills": {
-        "active": { "name": "玉臂匠刻印", "desc": "为己方全体附加暴击伤害buff", "cd": 5 },
-        "passive": { "name": "金石为开", "desc": "己方暴击伤害+15%（常驻）" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "ma_lin", "order": 67, "name": "马麟", "rarity": "地煞★★",
-      "role": "铁扇护卫", "combatRole": "guard", "crit": 15,
-      "base_force": 60, "base_constitution": 62, "base_intellect": 52, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "铁扇子护阵", "desc": "为己方后排附加铁扇护卫", "cd": 4 },
-        "passive": { "name": "见机行事", "desc": "己方后排生命+15%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "tong_wei", "order": 68, "name": "童威", "rarity": "地煞★★",
-      "role": "水鬼刺客", "combatRole": "magic", "crit": 15,
-      "base_force": 65, "base_constitution": 60, "base_intellect": 50, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "出洞蛟偷袭", "desc": "对敌方后排随机1人造成伤害并偷取属性", "cd": 4 },
-        "passive": { "name": "水性极佳", "desc": "水战关卡中自身闪避+40%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "tong_meng", "order": 69, "name": "童猛", "rarity": "地煞★★",
-      "role": "水鬼副攻", "combatRole": "magic", "crit": 15,
-      "base_force": 62, "base_constitution": 58, "base_intellect": 48, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "翻江蜃辅助", "desc": "对敌方前排造成伤害并降低命中", "cd": 3 },
-        "passive": { "name": "兄弟连手", "desc": "与童威同时上阵时两人攻速各+20%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "meng_kang", "order": 70, "name": "孟康", "rarity": "地煞★★",
-      "role": "造船辅助", "combatRole": "command", "crit": 15,
-      "base_force": 50, "base_constitution": 55, "base_intellect": 62, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "玉幡竿造船", "desc": "为己方全体附加船舶buff", "cd": 5 },
-        "passive": { "name": "造船大师", "desc": "挂机获得装备概率+10%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "hou_jian", "order": 71, "name": "侯健", "rarity": "地煞★★",
-      "role": "裁缝辅助", "combatRole": "command", "crit": 15,
-      "base_force": 45, "base_constitution": 50, "base_intellect": 60, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "通臂猿缝衣", "desc": "为己方全体修补装备并加防御", "cd": 5 },
-        "passive": { "name": "针线精通", "desc": "所有装备耐久消耗-50%" }
-      },
-      "growthRate": 1.3, "maxStar": 15
-    },
-    {
-      "id": "chen_da", "order": 72, "name": "陈达", "rarity": "地煞★★",
-      "role": "少华山寇", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 62, "base_intellect": 45, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "跳涧虎扑杀", "desc": "对敌方单体造成伤害并概率击晕", "cd": 3 },
-        "passive": { "name": "山贼之勇", "desc": "对生命高于自己的敌方伤害+25%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "yang_chun", "order": 73, "name": "杨春", "rarity": "地煞★★",
-      "role": "白花蛇毒", "combatRole": "magic", "crit": 15,
-      "base_force": 60, "base_constitution": 58, "base_intellect": 52, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "白花蛇毒牙", "desc": "对敌方单体造成伤害并附带剧毒", "cd": 3 },
-        "passive": { "name": "蛇毒精通", "desc": "毒系伤害20%概率双重施毒" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "tao_zongwang", "order": 74, "name": "陶宗旺", "rarity": "地煞★★",
-      "role": "村夫坦克", "combatRole": "guard", "crit": 15,
-      "base_force": 58, "base_constitution": 75, "base_intellect": 42, "base_charisma": 45,
-      "skills": {
-        "active": { "name": "九尾龟铁锹", "desc": "对前排造成伤害并为自身回血", "cd": 3 },
-        "passive": { "name": "庄稼汉子", "desc": "自身生命+20%，防御+15%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "song_wan", "order": 75, "name": "宋万", "rarity": "地煞★★",
-      "role": "开山始祖", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 70, "base_intellect": 48, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "云里金刚", "desc": "对敌方单体造成伤害并降低攻击", "cd": 3 },
-        "passive": { "name": "梁山元老", "desc": "与杜迁同时上阵时生命各+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "jiao_ting", "order": 76, "name": "焦挺", "rarity": "地煞★★",
-      "role": "相扑力士", "combatRole": "assault", "crit": 15,
-      "base_force": 68, "base_constitution": 68, "base_intellect": 42, "base_charisma": 45,
-      "skills": {
-        "active": { "name": "没面目摔跤", "desc": "对敌方单体造成伤害并使其无法行动", "cd": 3 },
-        "passive": { "name": "相扑专精", "desc": "对坦克类单位伤害+50%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "shi_yong", "order": 77, "name": "石勇", "rarity": "地煞★★",
-      "role": "赌徒输出", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 62, "base_intellect": 40, "base_charisma": 45,
-      "skills": {
-        "active": { "name": "石将军豪赌", "desc": "随机造成伤害（赌大小）", "cd": 3 },
-        "passive": { "name": "亡命之徒", "desc": "生命低于50%时攻击+40%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "sun_xin", "order": 78, "name": "孙新", "rarity": "地煞★★",
-      "role": "小尉迟", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 62, "base_intellect": 50, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "小尉迟双鞭", "desc": "对前排2人各造成伤害", "cd": 3 },
-        "passive": { "name": "兄弟齐心", "desc": "与顾大嫂/孙二娘同时上阵攻击+20%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "gu_dasao", "order": 79, "name": "顾大嫂", "rarity": "地煞★★",
-      "role": "母大虫", "combatRole": "assault", "crit": 15,
-      "base_force": 68, "base_constitution": 65, "base_intellect": 48, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "母大虫撕咬", "desc": "对敌方前排造成伤害并流血", "cd": 3 },
-        "passive": { "name": "悍妇之怒", "desc": "生命低于50%时反击率+50%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "zhang_qing_di", "order": 80, "name": "张青", "rarity": "地煞★★",
-      "role": "菜园子", "combatRole": "assault", "crit": 15,
-      "base_force": 60, "base_constitution": 60, "base_intellect": 52, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "无遮拦突袭", "desc": "对敌方单体造成伤害并偷取buff", "cd": 4 },
-        "passive": { "name": "十字坡老板", "desc": "敌方有增益buff时对其伤害+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "sun_erniang", "order": 81, "name": "孙二娘", "rarity": "地煞★★",
-      "role": "母夜叉", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 60, "base_intellect": 55, "base_charisma": 60,
-      "skills": {
-        "active": { "name": "药酒迷魂", "desc": "对敌方单体造成伤害并使其昏睡", "cd": 4 },
-        "passive": { "name": "黑店老板娘", "desc": "敌方受中毒/昏睡效果时持续时间+1回合" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "zou_yuan", "order": 82, "name": "邹渊", "rarity": "地煞★★",
-      "role": "登山豹子", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 62, "base_intellect": 48, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "登云山寇", "desc": "对敌方后排造成伤害并恐惧", "cd": 3 },
-        "passive": { "name": "山寨豪杰", "desc": "敌方有恐惧效果时己方全体攻击+15%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "zou_run", "order": 83, "name": "邹润", "rarity": "地煞★★",
-      "role": "独角龙", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 65, "base_intellect": 48, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "独角冲撞", "desc": "对敌方前排造成伤害并击退", "cd": 3 },
-        "passive": { "name": "犟牙必报", "desc": "受到暴击时反击一次" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "zhu_gui", "order": 84, "name": "朱贵", "rarity": "地煞★★",
-      "role": "旱地忽律", "combatRole": "assault", "crit": 15,
-      "base_force": 58, "base_constitution": 62, "base_intellect": 62, "base_charisma": 58,
-      "skills": {
-        "active": { "name": "水浒谍影", "desc": "探测敌方1个单位全部属性", "cd": 5 },
-        "passive": { "name": "梁山耳目", "desc": "对暴露状态敌人伤害+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "zhu_fu", "order": 85, "name": "朱富", "rarity": "地煞★★",
-      "role": "笑面虎", "combatRole": "assault", "crit": 15,
-      "base_force": 55, "base_constitution": 58, "base_intellect": 60, "base_charisma": 60,
-      "skills": {
-        "active": { "name": "美酒陷坑", "desc": "对敌方全体造成伤害并醉酒", "cd": 4 },
-        "passive": { "name": "酿酒大师", "desc": "己方受到控制效果持续时间-20%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "cai_fu", "order": 86, "name": "蔡福", "rarity": "地煞★★",
-      "role": "铁臂膊", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 62, "base_intellect": 48, "base_charisma": 45,
-      "skills": {
-        "active": { "name": "押狱行刑", "desc": "对敌方单体造成伤害并使其无法使用技能", "cd": 4 },
-        "passive": { "name": "刽子手", "desc": "对受枷锁敌人伤害+50%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "cai_qing", "order": 87, "name": "蔡庆", "rarity": "地煞★★",
-      "role": "一枝花", "combatRole": "assault", "crit": 15,
-      "base_force": 60, "base_constitution": 58, "base_intellect": 50, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "情义一刀", "desc": "对敌方生命最低单位造成必杀伤害", "cd": 3 },
-        "passive": { "name": "一枝花护兄", "desc": "与蔡福同时上阵时暴击伤害各+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "li_li", "order": 88, "name": "李立", "rarity": "地煞★★",
-      "role": "催命判官", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 60, "base_intellect": 50, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "揭阳镇黑店", "desc": "对敌方单体造成伤害并附带诅咒", "cd": 3 },
-        "passive": { "name": "索命无常", "desc": "敌方有单位死亡时自身攻击+20%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "li_yun", "order": 89, "name": "李云", "rarity": "地煞★★",
-      "role": "青眼兽", "combatRole": "assault", "crit": 15,
-      "base_force": 60, "base_constitution": 62, "base_intellect": 52, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "奔走如飞", "desc": "为己方全体加速", "cd": 4 },
-        "passive": { "name": "神行术辅助", "desc": "己方所有单位速度+10%" }
-      },
-      "growthRate": 1.3, "maxStar": 15
-    },
-    {
-      "id": "shi_qian", "order": 90, "name": "时迁", "rarity": "地煞★★",
-      "role": "鼓上蚤", "combatRole": "assault", "crit": 15,
-      "base_force": 65, "base_constitution": 58, "base_intellect": 55, "base_charisma": 62,
-      "skills": {
-        "active": { "name": "潜行偷袭", "desc": "对敌方后排随机1人造成伤害（必暴击），并窃取目标1个增益buff", "cd": 4 },
-        "passive": { "name": "身轻如燕", "desc": "开场前3回合闪避率+50%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "duan_jingzhu", "order": 91, "name": "段景住", "rarity": "地煞★★",
-      "role": "金毛犬", "combatRole": "assault", "crit": 15,
-      "base_force": 55, "base_constitution": 55, "base_intellect": 50, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "盗马贼", "desc": "窃取敌方1个单位的坐骑buff", "cd": 5 },
-        "passive": { "name": "马术精通", "desc": "己方所有骑兵单位属性+20%" }
-      },
-      "growthRate": 1.3, "maxStar": 15
-    },
-    {
-      "id": "zhou_tong", "order": 92, "name": "周通", "rarity": "地煞★★",
-      "role": "小霸王", "combatRole": "assault", "crit": 15,
-      "base_force": 60, "base_constitution": 60, "base_intellect": 45, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "桃花山匪", "desc": "对敌方后排造成伤害并降低攻击", "cd": 3 },
-        "passive": { "name": "山大王", "desc": "己方山贼类好汉攻击+15%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "bai_sheng", "order": 93, "name": "白胜", "rarity": "地煞★★",
-      "role": "白日鼠", "combatRole": "assault", "crit": 15,
-      "base_force": 40, "base_constitution": 42, "base_intellect": 55, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "安乐村卖酒", "desc": "对敌方全体造成伤害并使其迷醉", "cd": 4 },
-        "passive": { "name": "智取生辰纲", "desc": "与晁盖/吴用等2人同时上阵时全队速度+20%" }
-      },
-      "growthRate": 1.3, "maxStar": 15
-    },
-    {
-      "id": "du_xing", "order": 94, "name": "杜兴", "rarity": "地煞★★",
-      "role": "鬼脸儿", "combatRole": "command", "crit": 15,
-      "base_force": 55, "base_constitution": 58, "base_intellect": 55, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "李应心腹", "desc": "为己方全体附加商队buff", "cd": 5 },
-        "passive": { "name": "理财能手", "desc": "挂机银两收益+20%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "wang_dingliu", "order": 95, "name": "王定六", "rarity": "地煞★★",
-      "role": "活闪婆", "combatRole": "assault", "crit": 15,
-      "base_force": 58, "base_constitution": 55, "base_intellect": 48, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "江河帮闲", "desc": "对敌方后排造成伤害并降低命中", "cd": 3 },
-        "passive": { "name": "市井狂徒", "desc": "对精英/BOSS单位伤害+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "yu_baosi", "order": 96, "name": "郁保四", "rarity": "地煞★★",
-      "role": "险道神", "combatRole": "guard", "crit": 15,
-      "base_force": 65, "base_constitution": 75, "base_intellect": 38, "base_charisma": 42,
-      "skills": {
-        "active": { "name": "青州壮汉", "desc": "对敌方前排造成伤害并使其无法被治疗", "cd": 3 },
-        "passive": { "name": "力大无穷", "desc": "自身生命+25%但速度-15%" }
-      },
-      "growthRate": 1.5, "maxStar": 15
-    },
-    {
-      "id": "zhang_heng_di", "order": 97, "name": "张横", "rarity": "地煞★★",
-      "role": "船火儿", "combatRole": "magic", "crit": 15,
-      "base_force": 80, "base_constitution": 78, "base_intellect": 55, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "浔阳江船夫", "desc": "对敌方后排造成伤害并有概率击沉", "cd": 3 },
-        "passive": { "name": "江上霸王", "desc": "水战关卡中自身攻击+40%" }
-      },
-      "growthRate": 2.1, "maxStar": 15
-    },
-    {
-      "id": "mu_hong_di", "order": 98, "name": "穆弘", "rarity": "地煞★★",
-      "role": "没遮拦", "combatRole": "assault", "crit": 15,
-      "base_force": 80, "base_constitution": 80, "base_intellect": 62, "base_charisma": 68,
-      "skills": {
-        "active": { "name": "江州豪杰", "desc": "对敌方全体造成伤害并附加威慑", "cd": 4 },
-        "passive": { "name": "江州穆家", "desc": "与穆春同时上阵时两人各+25%攻击" }
-      },
-      "growthRate": 2.2, "maxStar": 15
-    },
-    {
-      "id": "mu_chun", "order": 99, "name": "穆春", "rarity": "地煞★★",
-      "role": "小遮拦", "combatRole": "assault", "crit": 15,
-      "base_force": 60, "base_constitution": 62, "base_intellect": 48, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "穆弘之弟", "desc": "对敌方前排造成伤害并降低攻击", "cd": 3 },
-        "passive": { "name": "穆家次子", "desc": "与穆弘同时上阵时两人各+25%防御" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "cao_zheng", "order": 100, "name": "曹正", "rarity": "地煞★★",
-      "role": "操刀鬼", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 62, "base_intellect": 50, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "林冲徒弟", "desc": "对敌方前排造成伤害并降低格挡率", "cd": 3 },
-        "passive": { "name": "屠户世家", "desc": "己方所有好汉对格挡状态敌人伤害+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "song_qing", "order": 101, "name": "宋清", "rarity": "地煞★★",
-      "role": "铁扇子", "combatRole": "command", "crit": 15,
-      "base_force": 42, "base_constitution": 48, "base_intellect": 58, "base_charisma": 62,
-      "skills": {
-        "active": { "name": "梁山宴席", "desc": "为己方全体回复生命并附加宴席buff", "cd": 5 },
-        "passive": { "name": "梁山内务", "desc": "挂机收益+10%" }
-      },
-      "growthRate": 1.3, "maxStar": 15
-    },
-    {
-      "id": "xue_yong", "order": 102, "name": "薛永", "rarity": "地煞★★",
-      "role": "病大虫", "combatRole": "assault", "crit": 15,
-      "base_force": 62, "base_constitution": 60, "base_intellect": 48, "base_charisma": 50,
-      "skills": {
-        "active": { "name": "江湖卖艺人", "desc": "对敌方后排随机1人造成伤害并击退", "cd": 3 },
-        "passive": { "name": "江湖儿女", "desc": "对生命低于30%的敌方伤害+50%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "shi_en", "order": 103, "name": "施恩", "rarity": "地煞★★",
-      "role": "金眼彪", "combatRole": "assault", "crit": 15,
-      "base_force": 58, "base_constitution": 60, "base_intellect": 52, "base_charisma": 55,
-      "skills": {
-        "active": { "name": "快活林老板", "desc": "为己方前排附加快活林buff", "cd": 4 },
-        "passive": { "name": "义气少年", "desc": "与武松同时上阵时武松攻击+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "li_zhong", "order": 104, "name": "李忠", "rarity": "地煞★★",
-      "role": "打虎将", "combatRole": "assault", "crit": 15,
-      "base_force": 60, "base_constitution": 60, "base_intellect": 45, "base_charisma": 48,
-      "skills": {
-        "active": { "name": "江湖卖艺", "desc": "对敌方单体造成伤害并附带挫志", "cd": 3 },
-        "passive": { "name": "江湖老油条", "desc": "自身生命低于50%时闪避率+30%" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "zheng_tianshou", "order": 105, "name": "郑天寿", "rarity": "地煞★★",
-      "role": "白面郎君", "combatRole": "assault", "crit": 15,
-      "base_force": 58, "base_constitution": 58, "base_intellect": 48, "base_charisma": 52,
-      "skills": {
-        "active": { "name": "浙西狂客", "desc": "对敌方单体造成伤害并降低防御", "cd": 3 },
-        "passive": { "name": "清风山旧部", "desc": "与燕顺/王英同时上阵时三人各+15%攻击" }
-      },
-      "growthRate": 1.4, "maxStar": 15
-    },
-    {
-      "id": "xue_ba", "order": 106, "name": "薛霸", "rarity": "地煞★★",
-      "role": "恶差役", "combatRole": "assault", "crit": 15,
-      "base_force": 55, "base_constitution": 55, "base_intellect": 42, "base_charisma": 35,
-      "skills": {
-        "active": { "name": "押解林冲者", "desc": "对敌方单体造成伤害并使其无法使用技能", "cd": 4 },
-        "passive": { "name": "官场老油条", "desc": "敌方有官员标签时对其伤害+50%" }
-      },
-      "growthRate": 1.3, "maxStar": 15
-    },
-    {
-      "id": "dong_chao", "order": 107, "name": "董超", "rarity": "地煞★★",
-      "role": "恶差役", "combatRole": "assault", "crit": 15,
-      "base_force": 55, "base_constitution": 55, "base_intellect": 42, "base_charisma": 35,
-      "skills": {
-        "active": { "name": "押解林冲者", "desc": "对敌方单体造成伤害并使其无法使用技能", "cd": 4 },
-        "passive": { "name": "官场同伙", "desc": "与薛霸同时上阵时两人攻击各+20%" }
-      },
-      "growthRate": 1.3, "maxStar": 15
-    },
-    {
-      "id": "zhang_shun_di", "order": 108, "name": "张顺", "rarity": "地煞★★",
-      "role": "浪里白条", "combatRole": "magic", "crit": 15,
-      "base_force": 85, "base_constitution": 78, "base_intellect": 62, "base_charisma": 70,
-      "skills": {
-        "active": { "name": "浪里白条", "desc": "对敌方单体造成武力×350%水攻伤害", "cd": 3 },
-        "passive": { "name": "水性天下第一", "desc": "水战关卡中暴击率+40%" }
-      },
-      "growthRate": 2.3, "maxStar": 15
+      "id": "song_jiang",
+      "order": 1,
+      "name": "宋江",
+      "rarity": "天罡★★★",
+      "role": "指挥/辅助",
+      "base_force": 520,
+      "base_constitution": 580,
+      "base_intellect": 680,
+      "base_charisma": 780
+    },
+    {
+      "id": "lu_junyi",
+      "order": 2,
+      "name": "卢俊义",
+      "rarity": "天罡★★★",
+      "role": "单体输出",
+      "base_force": 820,
+      "base_constitution": 750,
+      "base_intellect": 400,
+      "base_charisma": 450
+    },
+    {
+      "id": "wu_yong",
+      "order": 3,
+      "name": "吴用",
+      "rarity": "天罡★★★",
+      "role": "控制/辅助",
+      "base_force": 380,
+      "base_constitution": 420,
+      "base_intellect": 880,
+      "base_charisma": 560
+    },
+    {
+      "id": "gongsun_sheng",
+      "order": 4,
+      "name": "公孙胜",
+      "rarity": "天罡★★★",
+      "role": "法术输出",
+      "base_force": 350,
+      "base_constitution": 440,
+      "base_intellect": 920,
+      "base_charisma": 480
+    },
+    {
+      "id": "guan_sheng",
+      "order": 5,
+      "name": "关胜",
+      "rarity": "天罡★★★",
+      "role": "坦克/输出",
+      "base_force": 800,
+      "base_constitution": 820,
+      "base_intellect": 420,
+      "base_charisma": 400
+    },
+    {
+      "id": "lin_chong",
+      "order": 6,
+      "name": "林冲",
+      "rarity": "天罡★★★",
+      "role": "爆发输出",
+      "base_force": 850,
+      "base_constitution": 700,
+      "base_intellect": 380,
+      "base_charisma": 420
+    },
+    {
+      "id": "qin_ming",
+      "order": 7,
+      "name": "秦明",
+      "rarity": "天罡★★★",
+      "role": "AOE输出",
+      "base_force": 760,
+      "base_constitution": 680,
+      "base_intellect": 410,
+      "base_charisma": 380
+    },
+    {
+      "id": "huyan_zhuo",
+      "order": 8,
+      "name": "呼延灼",
+      "rarity": "天罡★★★",
+      "role": "连击输出",
+      "base_force": 780,
+      "base_constitution": 720,
+      "base_intellect": 390,
+      "base_charisma": 360
+    },
+    {
+      "id": "hua_rong",
+      "order": 9,
+      "name": "花荣",
+      "rarity": "天罡★★★",
+      "role": "远程精准",
+      "base_force": 750,
+      "base_constitution": 640,
+      "base_intellect": 420,
+      "base_charisma": 460
+    },
+    {
+      "id": "chai_jin",
+      "order": 10,
+      "name": "柴进",
+      "rarity": "天罡★★★",
+      "role": "资源/辅助",
+      "base_force": 440,
+      "base_constitution": 560,
+      "base_intellect": 640,
+      "base_charisma": 820
+    },
+    {
+      "id": "li_ying",
+      "order": 11,
+      "name": "李应",
+      "rarity": "天罡★★★",
+      "role": "防御/反伤",
+      "base_force": 600,
+      "base_constitution": 880,
+      "base_intellect": 430,
+      "base_charisma": 380
+    },
+    {
+      "id": "zhu_tong",
+      "order": 12,
+      "name": "朱仝",
+      "rarity": "天罡★★★",
+      "role": "保护/辅助",
+      "base_force": 580,
+      "base_constitution": 780,
+      "base_intellect": 520,
+      "base_charisma": 560
+    },
+    {
+      "id": "lu_zhishen",
+      "order": 13,
+      "name": "鲁智深",
+      "rarity": "天罡★★★",
+      "role": "前排坦克",
+      "base_force": 820,
+      "base_constitution": 900,
+      "base_intellect": 360,
+      "base_charisma": 440
+    },
+    {
+      "id": "wu_song",
+      "order": 14,
+      "name": "武松",
+      "rarity": "天罡★★★",
+      "role": "爆发输出",
+      "base_force": 840,
+      "base_constitution": 760,
+      "base_intellect": 380,
+      "base_charisma": 520
+    },
+    {
+      "id": "dong_ping",
+      "order": 15,
+      "name": "董平",
+      "rarity": "天罡★★★",
+      "role": "双刀连击",
+      "base_force": 770,
+      "base_constitution": 680,
+      "base_intellect": 400,
+      "base_charisma": 400
+    },
+    {
+      "id": "zhang_qing",
+      "order": 16,
+      "name": "张清",
+      "rarity": "天罡★★★",
+      "role": "远程控制",
+      "base_force": 700,
+      "base_constitution": 620,
+      "base_intellect": 460,
+      "base_charisma": 440
+    },
+    {
+      "id": "yang_zhi",
+      "order": 17,
+      "name": "杨志",
+      "rarity": "天罡★★★",
+      "role": "爆发/单挑",
+      "base_force": 800,
+      "base_constitution": 720,
+      "base_intellect": 420,
+      "base_charisma": 400
+    },
+    {
+      "id": "xu_ning",
+      "order": 18,
+      "name": "徐宁",
+      "rarity": "天罡★★★",
+      "role": "辅助/钩镰",
+      "base_force": 650,
+      "base_constitution": 700,
+      "base_intellect": 560,
+      "base_charisma": 480
+    },
+    {
+      "id": "suo_chao",
+      "order": 19,
+      "name": "索超",
+      "rarity": "天罡★★★",
+      "role": "突击先锋",
+      "base_force": 790,
+      "base_constitution": 740,
+      "base_intellect": 380,
+      "base_charisma": 360
+    },
+    {
+      "id": "dai_zong",
+      "order": 20,
+      "name": "戴宗",
+      "rarity": "天罡★★★",
+      "role": "加速/辅助",
+      "base_force": 480,
+      "base_constitution": 520,
+      "base_intellect": 580,
+      "base_charisma": 620
+    },
+    {
+      "id": "liu_tang",
+      "order": 21,
+      "name": "刘唐",
+      "rarity": "天罡★★★",
+      "role": "爆发输出",
+      "base_force": 780,
+      "base_constitution": 680,
+      "base_intellect": 390,
+      "base_charisma": 390
+    },
+    {
+      "id": "li_kui",
+      "order": 22,
+      "name": "李逵",
+      "rarity": "天罡★★★",
+      "role": "群体肉搏",
+      "base_force": 860,
+      "base_constitution": 820,
+      "base_intellect": 320,
+      "base_charisma": 380
+    },
+    {
+      "id": "yan_qing",
+      "order": 23,
+      "name": "燕青",
+      "rarity": "天罡★★★",
+      "role": "辅助/控制",
+      "base_force": 680,
+      "base_constitution": 620,
+      "base_intellect": 580,
+      "base_charisma": 780
+    },
+    {
+      "id": "hero_024",
+      "order": 24,
+      "name": "朱武",
+      "rarity": "天罡★★★",
+      "role": "阵法师",
+      "base_force": 520,
+      "base_constitution": 540,
+      "base_intellect": 780,
+      "base_charisma": 500
+    },
+    {
+      "id": "hero_025",
+      "order": 25,
+      "name": "黄信",
+      "rarity": "天罡★★★",
+      "role": "毒系输出",
+      "base_force": 720,
+      "base_constitution": 660,
+      "base_intellect": 480,
+      "base_charisma": 420
+    },
+    {
+      "id": "hero_026",
+      "order": 26,
+      "name": "孙立",
+      "rarity": "天罡★★★",
+      "role": "武将/平衡",
+      "base_force": 740,
+      "base_constitution": 700,
+      "base_intellect": 440,
+      "base_charisma": 400
+    },
+    {
+      "id": "hero_027",
+      "order": 27,
+      "name": "韩滔",
+      "rarity": "天罡★★★",
+      "role": "远程弓手",
+      "base_force": 700,
+      "base_constitution": 640,
+      "base_intellect": 440,
+      "base_charisma": 400
+    },
+    {
+      "id": "hero_028",
+      "order": 28,
+      "name": "彭玘",
+      "rarity": "天罡★★★",
+      "role": "三叉戟",
+      "base_force": 720,
+      "base_constitution": 680,
+      "base_intellect": 420,
+      "base_charisma": 380
+    },
+    {
+      "id": "hero_029",
+      "order": 29,
+      "name": "单廷珪",
+      "rarity": "天罡★★★",
+      "role": "水战特化",
+      "base_force": 680,
+      "base_constitution": 720,
+      "base_intellect": 460,
+      "base_charisma": 420
+    },
+    {
+      "id": "hero_030",
+      "order": 30,
+      "name": "魏定国",
+      "rarity": "天罡★★★",
+      "role": "火系法师",
+      "base_force": 360,
+      "base_constitution": 460,
+      "base_intellect": 900,
+      "base_charisma": 480
+    },
+    {
+      "id": "hero_031",
+      "order": 31,
+      "name": "时迁",
+      "rarity": "天罡★★★",
+      "role": "潜行/偷袭",
+      "base_force": 640,
+      "base_constitution": 580,
+      "base_intellect": 480,
+      "base_charisma": 580
+    },
+    {
+      "id": "hero_032",
+      "order": 32,
+      "name": "龚旺",
+      "rarity": "天罡★★★",
+      "role": "三头枪",
+      "base_force": 720,
+      "base_constitution": 660,
+      "base_intellect": 400,
+      "base_charisma": 380
+    },
+    {
+      "id": "hero_033",
+      "order": 33,
+      "name": "丁得孙",
+      "rarity": "天罡★★★",
+      "role": "毒弩手",
+      "base_force": 680,
+      "base_constitution": 640,
+      "base_intellect": 460,
+      "base_charisma": 400
+    },
+    {
+      "id": "mu_hong",
+      "order": 34,
+      "name": "穆弘",
+      "rarity": "天罡★★★",
+      "role": "攻防一体",
+      "base_force": 700,
+      "base_constitution": 700,
+      "base_intellect": 420,
+      "base_charisma": 460
+    },
+    {
+      "id": "lei_heng",
+      "order": 35,
+      "name": "雷横",
+      "rarity": "天罡★★★",
+      "role": "重击坦克",
+      "base_force": 780,
+      "base_constitution": 860,
+      "base_intellect": 380,
+      "base_charisma": 360
+    },
+    {
+      "id": "xie_zhen",
+      "order": 36,
+      "name": "解珍",
+      "rarity": "天罡★★★",
+      "role": "兄弟联动",
+      "base_force": 720,
+      "base_constitution": 660,
+      "base_intellect": 440,
+      "base_charisma": 420
+    },
+    {
+      "id": "hero_037",
+      "order": 37,
+      "name": "朱仝(地煞示例)",
+      "rarity": "地煞★★",
+      "role": "坦克",
+      "base_force": 600,
+      "base_constitution": 820,
+      "base_intellect": 440,
+      "base_charisma": 480
+    },
+    {
+      "id": "hero_038",
+      "order": 38,
+      "name": "扈三娘",
+      "rarity": "地煞★★",
+      "role": "敏捷输出",
+      "base_force": 660,
+      "base_constitution": 600,
+      "base_intellect": 420,
+      "base_charisma": 580
+    },
+    {
+      "id": "xie_bao",
+      "order": 39,
+      "name": "解宝",
+      "rarity": "地煞★★",
+      "role": "兄弟联动",
+      "base_force": 680,
+      "base_constitution": 640,
+      "base_intellect": 400,
+      "base_charisma": 380
+    },
+    {
+      "id": "shi_xiu",
+      "order": 40,
+      "name": "石秀",
+      "rarity": "地煞★★",
+      "role": "单刀突刺",
+      "base_force": 640,
+      "base_constitution": 600,
+      "base_intellect": 450,
+      "base_charisma": 440
     }
   ]
 }

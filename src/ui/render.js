@@ -18,11 +18,13 @@ import { renderFormation } from "./panels/formation.js";
 import { renderPvp } from "./panels/pvp.js";
 import { renderRumors } from "./panels/rumors.js";
 import { renderAchievements } from "./panels/achievements.js";
+import { renderMilestones } from "./panels/milestones.js";
 import { renderMore } from "./panels/more.js";
 import { renderDungeon } from "./panels/dungeon.js";
 import { renderShop } from "./panels/shop.js";
 import { renderGuild } from "./panels/guild.js";
 import { renderMail } from "./panels/mail.js";
+import { renderCheckin } from "./panels/checkin.js";
 import { renderFriends } from "./panels/friends.js";
 import { sendMail } from "../systems/mail.js";
 import { renderBattlePass } from "./panels/battlePass.js";
@@ -38,11 +40,26 @@ import { renderEvents } from "./panels/events.js";
 import { checkAchievements } from "../systems/achievements.js";
 import { getEndingTracePanel } from "../systems/story.js";
 import { renderPrestigePanel } from "./panels/prestige.js";
+import { loadCachedRankings } from "../systems/network.js";
 
 export function createGameApp(root, options = {}) {
+  const cachedRankings = loadCachedRankings();
+  const injectedConfigNotice = typeof window !== "undefined" ? window.ShuihuGame?.configStatusNotice || null : null;
   const app = {
     root, state: normalizeState(options.state), activeTab: "home", booted: false, autoTimer: null, staminaTimer: null,
-    cloudSyncTime: null, cloudSynced: false, rankings: null, _pendingTab: null,
+    cloudSyncTime: null, cloudSynced: false, cloudConflict: null, cloudActionNotice: null, rankings: cachedRankings, _pendingTab: null,
+    configStatusNotice: injectedConfigNotice,
+    shopState: {
+      loading: false,
+      initialized: false,
+      online: true,
+      error: "",
+      products: [],
+      entitlements: [],
+      orders: [],
+      updatedAt: 0,
+      currentProductId: "",
+    },
     setState(next) {
       this.state = normalizeState({ ...this.state, ...next });
       this.render();
@@ -201,17 +218,19 @@ function renderTabPanel(app, activeTab) {
   else if (activeTab === "bag") content = renderBag(state, app);
   else if (activeTab === "heroes") content = renderHeroes(state, app);
   else if (activeTab === "equip") content = renderEquipment(state);
-  else if (activeTab === "mail") content = renderMail(state);
+  else if (activeTab === "mail") content = renderMail(state, app);
+  else if (activeTab === "checkin") content = renderCheckin(state, app);
   else if (activeTab === "buildings") content = renderBuildings(state);
   else if (activeTab === "pets") content = renderPets(state);
   else if (activeTab === "bonds") content = renderBonds(state);
-  else if (activeTab === "leaderboard") content = renderLeaderboard(state, app.rankings);
+  else if (activeTab === "leaderboard") content = renderLeaderboard(state, app.rankings, app);
   else if (activeTab === "cloud") content = renderCloudSave(state, app);
   else if (activeTab === "exchange") content = renderExchange(state, app);
   else if (activeTab === "formation") content = renderFormation(state);
   else if (activeTab === "pvp") content = renderPvp(state, app);
   else if (activeTab === "rumors") content = renderRumors(state);
   else if (activeTab === "achievements") content = renderAchievements(state, app);
+  else if (activeTab === "milestones") content = renderMilestones(state, app);
   else if (activeTab === "dungeon") content = renderDungeon(state, app);
   else if (activeTab === "shop") content = renderShop(state, app);
   else if (activeTab === "guild") content = renderGuild(state, app);

@@ -1,0 +1,23 @@
+=== Shuihu acceptance regression ===
+PORT=27565
+PAYMENT_PORT=27566
+[PASS] server startup - health ready on :27565
+[PASS] health check - api/health + /health both returned code=0
+[PASS] config manifest - 7 config assets reachable and present on disk
+[PASS] version gate - rejected client<1.5.6 and config<v1.7.0
+[PASS] admin auth - admin routes rejected missing/wrong token before allowing admin access
+[PASS] guest auth - playerId=guest_1782278014299_dcce0cfbcc995
+[PASS] guest auth reuse - same device returned the same guest session
+[PASS] guest auth auto idempotency - requestId replay with auto-generated deviceId returned the same guest identity
+[PASS] cloud save chain - auth -> save/sync -> save/latest returned expected snapshot summary
+[PASS] leaderboard chain - submit -> anomaly filters -> single review -> batch review -> batch clear risk all behaved
+[PASS] local save chain - save replay returned cached result and did not duplicate local history
+[PASS] analytics chain - analytics batches now persist once and requestId replay does not duplicate writes
+[PASS] auxiliary runtime chain - world boss, pvp, friend gift, mail claim requestId replay, and chat send/idempotency/rate-limit all behaved without duplicate side effects
+[PASS] admin idempotency - admin mail send requestId replay returned cached result without duplicate side effects
+[PASS] write rate limit - core admin write endpoint returns 429 when burst exceeds scoped bucket and recovers after window
+[PASS] config version chain - manifest 7 files validated, products upgraded to v2, admin config versions verified
+[PASS] payment delivery chain - wechat notify, alipay notify replay, restricted recovery guard, and reconcile fallback all behaved
+[PASS] restart persistence - player session, local/cloud save, leaderboard, world boss, friend profile, order, and entitlements survived restart
+
+Summary: passed=18, failed=0

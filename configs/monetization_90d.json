@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "configVersion": "v1.7.0-commercial-beta",
+  "name": "Shuihu Heroes 90-day commercial beta slice",
+  "season": {
+    "id": "commercial_beta_s1",
+    "days": 90,
+    "goal": "Validate stage growth, resource flow, and paid entitlements without progression blockers.",
+    "stageRange": {
+      "start": 1,
+      "targetByDay90": 180,
+      "chapterCadenceDays": 10
+    }
+  },
+  "guardrails": {
+    "minSilverFlowRatio": 1.08,
+    "maxSilverFlowRatio": 4.5,
+    "minPowerRatio": 0.86,
+    "maxPaidPowerShare": 0.24,
+    "minPaidEntitlementValueRatio": 1.0,
+    "allowExclusivePower": false
+  },
+  "currencies": [
+    { "id": "silver", "kind": "soft", "starting": 5000 },
+    { "id": "hero_soul", "kind": "growth", "starting": 0 },
+    { "id": "wine_meat", "kind": "consumable", "starting": 20 },
+    { "id": "refine_stone", "kind": "equipment", "starting": 0 },
+    { "id": "advanced_refine_stone", "kind": "premium_equipment", "starting": 0 },
+    { "id": "paid_jade", "kind": "paid", "starting": 0 }
+  ],
+  "progressionModel": {
+    "baseTeamPower": 3500,
+    "dailyFreePower": 980,
+    "stagePowerBase": 3000,
+    "stagePowerGrowth": 0.028,
+    "stageStridePerDay": {
+      "light": 1.45,
+      "medium": 1.85,
+      "heavy": 2.08,
+      "paid": 2.15
+    },
+    "catchupPowerPerBlockedDay": 360,
+    "powerFromResources": {
+      "silverPerPower": 850,
+      "heroSoulPerPower": 3.1,
+      "wineMeatPerPower": 2.4,
+      "refineStonePerPower": 1.1,
+      "advancedRefineStonePerPower": 0.42
+    }
+  },
+  "resourceModel": {
+    "dailyBase": {
+      "silver": 76000,
+      "hero_soul": 42,
+      "wine_meat": 54,
+      "refine_stone": 22,
+      "advanced_refine_stone": 3
+    },
+    "activityMultipliers": {
+      "light": 0.72,
+      "medium": 1.0,
+      "heavy": 1.32,
+      "paid": 1.18
+    },
+    "weeklyEventBonus": {
+      "silver": 220000,
+      "hero_soul": 120,
+      "wine_meat": 80,
+      "refine_stone": 60,
+      "advanced_refine_stone": 8
+    },
+    "monthlyEventBonus": {
+      "silver": 900000,
+      "hero_soul": 480,
+      "wine_meat": 220,
+      "refine_stone": 180,
+      "advanced_refine_stone": 28
+    },
+    "dailySinks": {
+      "silver": 61000,
+      "hero_soul": 28,
+      "wine_meat": 44,
+      "refine_stone": 18,
+      "advanced_refine_stone": 2
+    },
+    "sinkMultipliers": {
+      "light": 0.58,
+      "medium": 0.95,
+      "heavy": 1.18,
+      "paid": 1.08
+    }
+  },
+  "shopProducts": [
+    {
+      "id": "monthly_card_liangshan",
+      "type": "subscription_30d",
+      "priceCny": 30,
+      "durationDays": 30,
+      "purchaseLimitPer90d": 3,
+      "valueTag": "retention",
+      "entitlements": {
+        "daily": { "silver": 36000, "paid_jade": 60, "wine_meat": 10 },
+        "multipliers": { "idleSilver": 0.18 },
+        "exclusivePower": false
+      }
+    },
+    {
+      "id": "battle_pass_s1",
+      "type": "season_pass_30d",
+      "priceCny": 68,
+      "durationDays": 30,
+      "purchaseLimitPer90d": 3,
+      "valueTag": "activity",
+      "entitlements": {
+        "total": {
+          "silver": 1500000,
+          "hero_soul": 900,
+          "refine_stone": 360,
+          "advanced_refine_stone": 45
+        },
+        "multipliers": {},
+        "exclusivePower": false
+      }
+    },
+    {
+      "id": "growth_fund_90d",
+      "type": "milestone",
+      "priceCny": 98,
+      "durationDays": 90,
+      "purchaseLimitPer90d": 1,
+      "valueTag": "stage_milestone",
+      "entitlements": {
+        "milestones": [
+          { "stage": 30, "rewards": { "silver": 500000, "hero_soul": 180 } },
+          { "stage": 60, "rewards": { "silver": 800000, "hero_soul": 260, "wine_meat": 80 } },
+          { "stage": 90, "rewards": { "silver": 1200000, "hero_soul": 360, "refine_stone": 120 } },
+          { "stage": 120, "rewards": { "silver": 1600000, "hero_soul": 520, "advanced_refine_stone": 30 } },
+          { "stage": 150, "rewards": { "silver": 2100000, "hero_soul": 680, "advanced_refine_stone": 45 } }
+        ],
+        "multipliers": {},
+        "exclusivePower": false
+      }
+    },
+    {
+      "id": "starter_pack_7d",
+      "type": "one_time",
+      "priceCny": 6,
+      "durationDays": 7,
+      "purchaseLimitPer90d": 1,
+      "valueTag": "conversion",
+      "entitlements": {
+        "total": { "silver": 240000, "hero_soul": 120, "wine_meat": 80 },
+        "multipliers": {},
+        "exclusivePower": false
+      }
+    },
+    {
+      "id": "daily_supply_small",
+      "type": "daily_pack",
+      "priceCny": 12,
+      "durationDays": 1,
+      "purchaseLimitPer90d": 20,
+      "valueTag": "resource_topup",
+      "entitlements": {
+        "total": {
+          "silver": 180000,
+          "hero_soul": 80,
+          "refine_stone": 35,
+          "advanced_refine_stone": 5
+        },
+        "multipliers": {},
+        "exclusivePower": false
+      }
+    }
+  ],
+  "playerProfiles": [
+    {
+      "id": "light",
+      "name": "Light F2P",
+      "dailyMinutes": 22,
+      "activity": "light",
+      "purchasePlan": [],
+      "targetStageDay90": 130
+    },
+    {
+      "id": "medium",
+      "name": "Medium F2P",
+      "dailyMinutes": 48,
+      "activity": "medium",
+      "purchasePlan": [],
+      "targetStageDay90": 166
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy F2P",
+      "dailyMinutes": 95,
+      "activity": "heavy",
+      "purchasePlan": [],
+      "targetStageDay90": 180
+    },
+    {
+      "id": "paid",
+      "name": "Paying engaged",
+      "dailyMinutes": 65,
+      "activity": "paid",
+      "purchasePlan": [
+        { "productId": "starter_pack_7d", "day": 1, "count": 1 },
+        { "productId": "monthly_card_liangshan", "day": 1, "count": 3 },
+        { "productId": "battle_pass_s1", "day": 1, "count": 3 },
+        { "productId": "growth_fund_90d", "day": 3, "count": 1 },
+        { "productId": "daily_supply_small", "day": 15, "count": 10 }
+      ],
+      "targetStageDay90": 184
+    }
+  ]
+}

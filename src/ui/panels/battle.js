@@ -15,6 +15,10 @@ const TICK_FAST = 1000;
 const TICK_SPEED = { 1: 1000, 2: 500, 4: 250 };
 const TICK_PAUSE = 2000;
 
+function getCurrentStamina(state) {
+  return Number(state?.resources?.stamina || 0);
+}
+
 function getSpeedTick(app) {
   const s = app._battleSpeed || 1;
   return TICK_SPEED[s] || TICK_FAST;
@@ -60,7 +64,7 @@ export function renderBattle(state, _app) {
   const speed = app._battleSpeed || 1;
   const bossClass = (stage % 10 === 0) ? ' boss-theme' : '';
   const prevStage = Math.max(1, stage - 1);
-  const stamina = app.state.player?.stamina || 0;
+  const stamina = getCurrentStamina(app.state);
   return `<section class="panel battle-panel${bossClass}">
     ${powerWarningHtml}
     <div class="panel-heading"><div><h2>${isBoss ? '👑 ' : ''}${enemyName}</h2><p>第${stage}关 · ${wave}/${total}波 ${b.status === "auto" ? "⚡自动" : ""}${getSpeedLabel(app)}</p></div></div>
@@ -345,7 +349,7 @@ export function updateResourceBar(app) {
   const silverChanged = newSilver !== _prevSilver;
   _prevSilver = newSilver;
   bar.innerHTML = `<span class="res-item${silverChanged ? ' number-jump' : ''}"><span class="res-icon">💰</span>${fmt(r.silver)}</span>
-    <span class="res-item"><span class="res-icon">⚡</span>${app.state.player?.stamina || 0}</span>`;
+    <span class="res-item"><span class="res-icon">⚡</span>${getCurrentStamina(app.state)}</span>`;
   if (silverChanged) {
     const el = bar.querySelector('.res-item.number-jump');
     if (el) {

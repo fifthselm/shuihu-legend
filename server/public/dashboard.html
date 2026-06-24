@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>水浒好汉传 V1.5.6 — 项目知识图谱</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+.header{background:linear-gradient(135deg,#1e293b,#0f172a);padding:24px 32px;border-bottom:2px solid #fbbf24}
+.header h1{font-size:24px;color:#fbbf24;margin-bottom:4px}
+.header p{color:#94a3b8;font-size:13px}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+.card{background:#1e293b;border-radius:8px;padding:16px;border-left:3px solid #fbbf24}
+.card h3{font-size:15px;color:#fbbf24;margin-bottom:8px}
+.card p,.card li{font-size:13px;color:#cbd5e1}
+.card ul{list-style:none;padding-left:0}
+.card ul li{padding:3px 0;border-bottom:1px solid #334155}
+.card ul li:last-child{border-bottom:none}
+.section-title{font-size:18px;color:#fbbf24;margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid #334155}
+.gate{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1e293b;border-radius:6px;margin-bottom:6px;font-size:13px}
+.gate.pass{border-left:3px solid #22c55e}
+.gate.pending{border-left:3px solid #f59e0b}
+.flow{background:#1e293b;border-radius:8px;padding:16px;margin-bottom:12px}
+.flow h4{color:#60a5fa;font-size:14px;margin-bottom:8px}
+.flow-steps{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#cbd5e1}
+.flow-steps span{background:#334155;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.flow-steps .arrow{background:none;color:#fbbf24;font-weight:700}
+.risk{background:#1e293b;border-radius:8px;padding:12px;margin-bottom:8px;font-size:13px}
+.risk.low{border-left:3px solid #22c55e}
+.risk.medium{border-left:3px solid #f59e0b}
+.footer{text-align:center;color:#64748b;font-size:11px;padding:32px 0 16px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>水浒好汉传 — 项目知识图谱</h1>
+<p>V1.5.6 | 94 文件 | 52 系统模块 | 32 UI 面板 | 验收 10/10</p>
+</div>
+<div class="container">
+<h2 class="section-title">架构分层</h2>
+<div class="cards">
+<div class="card"><h3>入口层</h3><p>main.js boot() → resolveStartupSave(云优先) → createGameApp</p></div>
+<div class="card"><h3>UI 渲染层</h3><p>render.js 管理主循环，32 个面板动态加载</p></div>
+<div class="card"><h3>系统逻辑层</h3><p>50+ 模块：combat/battle/save/bonds/pets/rebirth…</p></div>
+<div class="card"><h3>配置数据层</h3><p>Excel V1.7 → export_config.js → manifest → loader</p></div>
+<div class="card"><h3>服务端层</h3><p>Express 21 端点，限流 + 校验 + 版本门禁</p></div>
+</div>
+<h2 class="section-title">核心流程</h2>
+<div class="flow"><h4>启动</h4><div class="flow-steps"><span>HTML加载</span><span class="arrow">→</span><span>loadManifest</span><span class="arrow">→</span><span>resolveStartupSave</span><span class="arrow">→</span><span>createGameApp</span><span class="arrow">→</span><span>render</span></div></div>
+<div class="flow"><h4>战斗</h4><div class="flow-steps"><span>推关</span><span class="arrow">→</span><span>generateEnemies</span><span class="arrow">→</span><span>回合制战斗</span><span class="arrow">→</span><span>结算</span><span class="arrow">→</span><span>存档</span></div></div>
+<div class="flow"><h4>存档同步</h4><div class="flow-steps"><span>saveToLocal(5s)</span><span class="arrow">→</span><span>uploadSave</span><span class="arrow">→</span><span>markCloudSynced</span><span class="arrow">→</span><span>冲突裁决</span></div></div>
+<div class="flow"><h4>离线收益</h4><div class="flow-steps"><span>start</span><span class="arrow">→</span><span>检测间隔</span><span class="arrow">→</span><span>&gt;60s弹窗</span><span class="arrow">→</span><span>领奖</span></div></div>
+<h2 class="section-title">质量门禁</h2>
+<div class="gate pass">✅ 94 文件语法 — 全绿</div>
+<div class="gate pass">✅ 32 面板导入链 — 验证通过</div>
+<div class="gate pass">✅ 验收 10/10 — 通过</div>
+<div class="gate pass">✅ 回归测试 — 全绿</div>
+<div class="gate pass">✅ Bond × Hero 跨表 — 0 错误</div>
+<div class="gate pass">✅ 经济数据 — PLACEHOLDER 已清除</div>
+<div class="gate pending">⏳ 真机验收 — 待人工</div>
+<h2 class="section-title">风险清单</h2>
+<div class="risk low"> 三女将 bond V2.0 占位</div>
+<div class="risk low"> innerHTML 受控模板无 XSS</div>
+<div class="risk medium"> 服务端防作弊校验待补（公开外测前）</div>
+<div class="risk low"> .git/index.lock 残留</div>
+<div class="footer">/understand --language zh | 水浒好汉传 V1.5.6 | 2026-06-06</div>
+</div>
+</body>
+</html>

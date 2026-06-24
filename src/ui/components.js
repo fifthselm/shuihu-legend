@@ -24,6 +24,7 @@ export const MORE_FEATURES = [
   { id: "shop", label: "商城", icon: "🛒", desc: "道具购买" },
   { id: "dungeon", label: "活动副本", icon: "🏯", desc: "每日/每周挑战" },
   { id: "achievements", label: "成就", icon: "🏆", desc: "里程碑奖励" },
+  { id: "milestones", label: "里程碑", icon: "🎯", desc: "阶段达成奖励" },
   { id: "guild", label: "梁山公会", icon: "🏰", desc: "兄弟齐聚" },
   { id: "rumors", label: "江湖传闻", icon: "📜", desc: "每日八卦" },
   { id: "bag", label: "背包", icon: "🎒", desc: "道具管理" },
@@ -38,7 +39,6 @@ export const MORE_FEATURES = [
   { id: "treasure", label: "宝箱", icon: "📦", desc: "水浒宝箱" },
   { id: "collection", label: "图鉴", icon: "📖", desc: "装备收集" },
   { id: "events", label: "活动", icon: "🎪", desc: "限时活动" },
-  { id: "endingTrace", label: "结局追溯", icon: "🔮", desc: "命运抉择" },
   { id: "prestige", label: "聚义堂", icon: "🏛️", desc: "声望重置" },
   { id: "checkin", label: "签到", icon: "📅", desc: "每日签到" },
 ];

@@ -12,6 +12,20 @@ import { getStoryList, getStoryChapter, isStoryTrigger, isStoryRead } from "../.
 import { getVipConfig, getVipProgress, calcVipBenefits } from "../../systems/vip.js";
 import { checkMilestones, getMilestones } from "../../systems/milestones.js";
 
+function renderHomeRewardNotice(app) {
+  const notice = app?._homeRewardNotice;
+  if (!notice) return "";
+  const tone = notice.type === "error" ? "#f87171" : notice.type === "warning" ? "#fbbf24" : "#4ade80";
+  return `<section style="margin:4px 8px;padding:8px 12px;background:rgba(15,23,42,0.72);border-left:4px solid ${tone};border-radius:8px">
+    <div style="font-size:12px;color:${tone};font-weight:bold">${notice.title}</div>
+    <div style="font-size:11px;color:#cbd5e1;line-height:1.6;margin-top:4px">${notice.message}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      ${app._homeRewardRetry ? `<button type="button" data-action="home-reward-retry-last" style="padding:4px 10px;background:#1f2937;color:#f8fafc;border:1px solid #334155;border-radius:6px;font-size:11px;cursor:pointer">重试刚才操作</button>` : ""}
+      <button type="button" data-tab="home" style="padding:4px 10px;background:#1f2937;color:#f8fafc;border:1px solid #334155;border-radius:6px;font-size:11px;cursor:pointer">留在首页</button>
+    </div>
+  </section>`;
+}
+
 export function renderHome(state, app) {
   const power = getPlayerPower(state);
   const offlineMs = Date.now() - (state.idle?.lastTickAt || Date.now());
@@ -59,7 +73,7 @@ export function renderHome(state, app) {
   return `${renderWelcomeBar(state, rebirthTitle, vipLevel, vipCfg)}
 ${renderStageCTA(currentStage, highestStage, recommendedPower, power)}
 ${renderOfflineSection(state, offlineMin, idleReport, offlineMul, cardBonus)}
-${renderDailyQuestsInline(state)}
+${renderDailyQuestsInline(state, app)}
 ${ownedCount > 0 ? renderBuildingRow(ownedCount, totalCount, bonus) : ''}
 ${newStoryHtml}
 ${renderCompactFooter(msReached, msTotal, achUnlocked, achTotal, activePlan)}`;
@@ -151,11 +165,11 @@ function renderOfflineSection(state, offlineMin, idleReport, offlineMul, cardBon
 }
 
 // ── 模块4：每日任务（3项内联横排） ──
-function renderDailyQuestsInline(state) {
+function renderDailyQuestsInline(state, app) {
   const allQuests = getDailyQuests();
   const { quests, allDone, allClaimed } = checkQuestCompletion(state);
   if (allClaimed) {
-    return `<section style="margin:4px 8px;padding:6px 12px;background:linear-gradient(135deg,#1a2e1a,#162e1a);border:1px solid #4ade80;border-radius:8px;text-align:center;font-size:12px;color:#4ade80">
+    return `${renderHomeRewardNotice(app)}<section style="margin:4px 8px;padding:6px 12px;background:linear-gradient(135deg,#1a2e1a,#162e1a);border:1px solid #4ade80;border-radius:8px;text-align:center;font-size:12px;color:#4ade80">
       📋 每日任务 · 全部完成 ✅
     </section>`;
   }
@@ -197,7 +211,7 @@ function renderDailyQuestsInline(state) {
     </div>`;
   }).join("");
 
-  return `<section style="margin:4px 8px;padding:6px 12px;background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid #78350f;border-radius:8px">
+  return `${renderHomeRewardNotice(app)}<section style="margin:4px 8px;padding:6px 12px;background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid #78350f;border-radius:8px">
     <div style="font-size:12px;color:#f59e0b;font-weight:bold;margin-bottom:4px">📋 每日任务${allDone ? ' <span style="color:#4ade80;font-size:10px">全部达成</span>' : ''}</div>
     ${claimAllBtn}
     <div style="display:flex;gap:6px">${items}</div>
